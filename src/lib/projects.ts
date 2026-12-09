@@ -1,7 +1,18 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { warnIfOversized } from "./assets";
 
 /** Proyecto validado (la imagen ya llega como `ImageMetadata` gracias a `image()`). */
 export type Project = CollectionEntry<"projects">["data"];
+
+/** Anchos generados para las capturas (Astro omite los mayores que el original). */
+export const cardImageWidths = [320, 480, 640, 960, 1280];
+
+/**
+ * Ancho que ocupa la captura según la rejilla de `Projects.astro`: 1 columna en móvil,
+ * 2 desde 48rem y 3 (contenedor de 72rem) desde 64rem.
+ */
+export const cardImageSizes =
+  "(min-width: 64rem) 22rem, (min-width: 48rem) 50vw, 100vw";
 
 /** Textos visibles de las tarjetas de proyecto. */
 export const projectLabels = {
@@ -39,6 +50,7 @@ export async function getProjects(): Promise<Project[]> {
       throw new Error(`${where} → order: ${data.order} ya lo usa "${other}".`);
     }
     orders.set(data.order, data.slug);
+    if (data.image) warnIfOversized(data.image, `${where} → image`);
   }
 
   return entries

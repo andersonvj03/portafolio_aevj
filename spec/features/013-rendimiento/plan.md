@@ -23,6 +23,13 @@ Medir primero (Lighthouse en la URL publicada y en `npm run preview`) y corregir
 - **Optimización de imágenes de Astro** — incluida en el framework; se descartan servicios externos de imágenes.
 - **Presupuesto de 500 KB** — límite concreto y verificable para un sitio de una página con varias capturas.
 
+## Notas de implementación
+
+- `<Picture formats={["avif", "webp"]}>` en `About` y `ProjectCard`; el respaldo usa el formato original.
+- La foto usa `priority` de Astro (`loading="eager"`, `decoding="sync"`, `fetchpriority="high"`).
+- `cardImageWidths` y `cardImageSizes` viven en `src/lib/projects.ts`, junto a la descripción de la rejilla que reflejan.
+- `warnIfOversized()` (en `src/lib/assets.ts`) avisa si un original supera 2000px; se aplica a la foto y a las capturas.
+
 ## Riesgos
 
 - **Muchos proyectos con capturas** aumentan el peso — la carga diferida mantiene ligera la primera carga.

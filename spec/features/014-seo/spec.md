@@ -1,6 +1,6 @@
 # 014 · SEO y vista previa al compartir
 
-**Estado:** propuesta
+**Estado:** en curso
 
 ## Qué hace
 

@@ -132,7 +132,10 @@ export const profileSchema = z
     /** Nombre de archivo de la foto dentro de `src/assets/`. */
     photo: text.optional(),
     photoAlt: text.optional(),
-    description: text.optional(),
+    /** Meta descripción para buscadores y vistas previas. */
+    description: text
+      .max(160, { error: "debe tener como máximo 160 caracteres" })
+      .optional(),
     location: text.optional(),
     email: z.email({ error: "no es un correo válido" }),
     links: z.array(

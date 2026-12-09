@@ -18,6 +18,22 @@ export interface Profile {
   photo?: string;
   /** Texto alternativo de la foto; obligatorio si hay `photo`. */
   photoAlt?: string;
+  /** Correo de contacto (se muestra como enlace `mailto:` en el footer). */
+  email: string;
+  /** Perfiles externos (GitHub, LinkedIn…). */
+  links: ProfileLink[];
+}
+
+/** Iconos disponibles en `Icon.astro`. */
+export type LinkIcon = "github" | "linkedin" | "email" | "web";
+
+/** Enlace a un perfil externo. */
+export interface ProfileLink {
+  /** Texto visible del enlace. */
+  label: string;
+  /** URL absoluta con `https://`. */
+  url: string;
+  icon: LinkIcon;
 }
 
 /** Categorías cerradas de habilidades (en este orden se muestran). */

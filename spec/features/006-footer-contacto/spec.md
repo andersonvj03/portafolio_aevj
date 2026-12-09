@@ -1,6 +1,6 @@
 # 006 · Footer de contacto
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,14 +12,14 @@ La misión define el footer como la pieza que hace fácil contactarme. Sin un co
 
 ## Criterios de aceptación
 
-- [ ] El `<footer>` muestra el correo como enlace `mailto:`.
-- [ ] Se muestra un enlace por cada elemento de `links` en `profile.json` (GitHub, LinkedIn, etc.).
-- [ ] Correo y enlaces se leen de `src/content/profile.json`; el componente no contiene datos personales fijos.
-- [ ] Cada enlace tiene texto visible o `aria-label` descriptivo (no solo un icono).
-- [ ] Los enlaces externos abren en pestaña nueva con `rel="noopener noreferrer"`.
-- [ ] El año del copyright se calcula en el build.
-- [ ] Los enlaces tienen un área táctil cómoda (≥ 44×44px) en móvil.
-- [ ] Se ve correctamente a 320px, 768px y 1440px.
+- [x] El `<footer>` muestra el correo como enlace `mailto:`.
+- [x] Se muestra un enlace por cada elemento de `links` en `profile.json` (GitHub, LinkedIn, etc.).
+- [x] Correo y enlaces se leen de `src/content/profile.json`; el componente no contiene datos personales fijos.
+- [x] Cada enlace tiene texto visible o `aria-label` descriptivo (no solo un icono).
+- [x] Los enlaces externos abren en pestaña nueva con `rel="noopener noreferrer"`.
+- [x] El año del copyright se calcula en el build.
+- [x] Los enlaces tienen un área táctil cómoda (≥ 44×44px) en móvil.
+- [x] Se ve correctamente a 320px, 768px y 1440px.
 
 ## Fuera de alcance
 

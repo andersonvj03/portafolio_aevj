@@ -1,6 +1,6 @@
 # 004 · Habilidades
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,13 +12,13 @@ Es una de las primeras cosas que busca un reclutador. El principio _Claridad pri
 
 ## Criterios de aceptación
 
-- [ ] La sección `#habilidades` tiene un `<h2>` "Habilidades".
-- [ ] Las habilidades se leen de `src/content/skills.json`; el componente no contiene texto fijo.
-- [ ] Se muestran agrupadas por `category` (`lenguaje`, `framework`, `herramienta`, `otro`), cada grupo con su título.
-- [ ] Una categoría sin habilidades no se muestra.
-- [ ] Si una habilidad tiene `level`, se muestra como texto (p. ej. "Intermedio"), no solo con color o barras.
-- [ ] Cada grupo se marca como lista (`<ul>`) para lectores de pantalla.
-- [ ] Las etiquetas se reacomodan sin desbordar a 320px, 768px y 1440px.
+- [x] La sección `#habilidades` tiene un `<h2>` "Habilidades".
+- [x] Las habilidades se leen de `src/content/skills.json`; el componente no contiene texto fijo.
+- [x] Se muestran agrupadas por `category` (`lenguaje`, `framework`, `herramienta`, `otro`), cada grupo con su título.
+- [x] Una categoría sin habilidades no se muestra.
+- [x] Si una habilidad tiene `level`, se muestra como texto (p. ej. "Intermedio"), no solo con color o barras.
+- [x] Cada grupo se marca como lista (`<ul>`) para lectores de pantalla.
+- [x] Las etiquetas se reacomodan sin desbordar a 320px, 768px y 1440px.
 
 ## Fuera de alcance
 

@@ -1,0 +1,76 @@
+---
+import { levelLabels, type SkillGroup } from "../lib/skills";
+import type { Section } from "../lib/sections";
+
+interface Props {
+  section: Section;
+  groups: SkillGroup[];
+}
+
+const { section, groups } = Astro.props;
+
+const headingId = `${section.id}-titulo`;
+---
+
+<section id={section.id} class="section" aria-labelledby={headingId}>
+  <div class="container">
+    <h2 id={headingId}>{section.title}</h2>
+    <div class="groups">
+      {groups.map((group) => {
+        const groupId = `${section.id}-${group.category}`;
+        return (
+          <div class="group">
+            <h3 id={groupId}>{group.label}</h3>
+            <ul class="chips" aria-labelledby={groupId}>
+              {group.skills.map((skill) => (
+                <li class="chip">
+                  {skill.name}
+                  {skill.level && (
+                    <span class="level"> ({levelLabels[skill.level]})</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: var(--space-8);
+    margin-top: var(--space-6);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .level {
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8) var(--space-12);
+    }
+  }
+</style>

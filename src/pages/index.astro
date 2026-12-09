@@ -2,19 +2,19 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import About from "../components/About.astro";
+import Skills from "../components/Skills.astro";
 import Footer from "../components/Footer.astro";
 import profile from "../content/profile.json";
+import skillsData from "../content/skills.json";
 import { sections } from "../lib/sections";
+import { groupByCategory, parseSkills } from "../lib/skills";
 import type { Profile } from "../types";
 
 const { name, role, tagline, summary, photo, photoAlt }: Profile = profile;
+const skillGroups = groupByCategory(parseSkills(skillsData));
 
-// Secciones aún vacías; su contenido llega en las features 004, 005 y 009.
-const pendingSections = [
-  sections.skills,
-  sections.projects,
-  sections.experience,
-];
+// Secciones aún vacías; su contenido llega en las features 005 y 009.
+const pendingSections = [sections.projects, sections.experience];
 ---
 
 <BaseLayout title={name}>
@@ -26,6 +26,7 @@ const pendingSections = [
       photo={photo}
       photoAlt={photoAlt}
     />
+    <Skills section={sections.skills} groups={skillGroups} />
     {pendingSections.map(({ id }) => (
       <section id={id} class="section">
         <div class="container" />

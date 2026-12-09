@@ -19,3 +19,19 @@ export interface Profile {
   /** Texto alternativo de la foto; obligatorio si hay `photo`. */
   photoAlt?: string;
 }
+
+/** Categorías cerradas de habilidades (en este orden se muestran). */
+export type SkillCategory = "lenguaje" | "framework" | "herramienta" | "otro";
+
+/** Nivel opcional de una habilidad; se muestra como texto, nunca como barra. */
+export type SkillLevel = "basico" | "intermedio" | "avanzado";
+
+/** Una habilidad de `src/content/skills.json`. */
+export interface Skill {
+  /** Slug único (p. ej. `google-apps-script`). */
+  id: string;
+  /** Nombre oficial; los proyectos lo referencian tal cual en `technologies`. */
+  name: string;
+  category: SkillCategory;
+  level?: SkillLevel;
+}

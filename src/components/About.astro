@@ -1,6 +1,6 @@
 ---
 import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { loadAsset } from "../lib/assets";
 import type { Section } from "../lib/sections";
 import type { Profile } from "../lib/profile";
@@ -23,12 +23,13 @@ const headingId = `${section.id}-titulo`;
 <section id={section.id} class="section" aria-labelledby={headingId}>
   <div class:list={["container", "about", { "about--photo": photoSrc }]}>
     {photoSrc && (
-      <Image
+      <Picture
         src={photoSrc}
+        formats={["avif", "webp"]}
         alt={photoAlt ?? ""}
         width={256}
         densities={[1.5, 2]}
-        loading="eager"
+        priority
         class="photo"
       />
     )}

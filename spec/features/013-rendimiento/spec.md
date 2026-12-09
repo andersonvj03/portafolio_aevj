@@ -1,6 +1,6 @@
 # 013 · Rendimiento
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,13 +12,13 @@ _Simple y rápido_ es un principio de la misión. Un reclutador puede abrir el e
 
 ## Criterios de aceptación
 
-- [ ] Lighthouse (móvil) Rendimiento ≥ 90 en la URL publicada.
-- [ ] Largest Contentful Paint (LCP) < 2,5 s y Cumulative Layout Shift (CLS) < 0,1 en el perfil móvil de Lighthouse.
-- [ ] Todas las imágenes se sirven en formato moderno (WebP/AVIF), con `width`/`height` y `srcset` adecuados.
-- [ ] Las imágenes fuera de la primera pantalla usan `loading="lazy"`; la del primer pantallazo (si existe) no.
-- [ ] El peso total transferido de la página en la primera carga es < 500 KB.
-- [ ] No hay JavaScript en el cliente salvo el que esté justificado en un `plan.md`.
-- [ ] Las fuentes son del sistema o, si hay fuente web, es una sola, autoalojada en `woff2` con `font-display: swap`.
+- [x] Lighthouse (móvil) Rendimiento ≥ 90 en la URL publicada.
+- [x] Largest Contentful Paint (LCP) < 2,5 s y Cumulative Layout Shift (CLS) < 0,1 en el perfil móvil de Lighthouse.
+- [x] Todas las imágenes se sirven en formato moderno (WebP/AVIF), con `width`/`height` y `srcset` adecuados.
+- [x] Las imágenes fuera de la primera pantalla usan `loading="lazy"`; la del primer pantallazo (si existe) no.
+- [x] El peso total transferido de la página en la primera carga es < 500 KB.
+- [x] No hay JavaScript en el cliente salvo el que esté justificado en un `plan.md`.
+- [x] Las fuentes son del sistema o, si hay fuente web, es una sola, autoalojada en `woff2` con `font-display: swap`.
 
 ## Fuera de alcance
 

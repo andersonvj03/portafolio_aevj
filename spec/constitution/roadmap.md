@@ -21,12 +21,13 @@ _Features completadas, en orden de implementación._
 11. **010 · Vínculo habilidad ↔ proyecto** — cada habilidad importante enlaza a los proyectos que la demuestran. _(Mostrar, no solo decir)_ → `features/010-habilidad-proyecto/`
 12. **011 · Navegación interna** — menú con enlaces a cada sección y desplazamiento suave; usable en móvil. → `features/011-navegacion/`
 13. **012 · Accesibilidad** — HTML semántico, contraste adecuado, textos alternativos, navegación por teclado. _(Se ve bien en cualquier dispositivo)_ → `features/012-accesibilidad/`
+14. **013 · Rendimiento** — imágenes optimizadas, carga diferida y verificación con Lighthouse. _(Simple y rápido)_ → `features/013-rendimiento/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **013 · Rendimiento** — imágenes optimizadas, carga diferida y verificación con Lighthouse. _(Simple y rápido)_ → `features/013-rendimiento/`
+1. **014 · SEO y vista previa al compartir** — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
 
 ## Planificado 🗺️
 
@@ -43,8 +44,6 @@ _Objetivo: respaldar lo que digo y que actualizar el portafolio sea sencillo._
 ### Fase 3 — Calidad y pulido
 
 _Objetivo: que el sitio sea rápido, accesible y encontrable._
-
-14. **014 · SEO y vista previa al compartir** — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
 
 ## Backlog / ideas 💡
 

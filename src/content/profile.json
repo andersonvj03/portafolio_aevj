@@ -1,5 +1,10 @@
 {
   "name": "Anderson Velásquez",
-  "role": "Analista de Sistemas",
-  "tagline": "Análisis de problemas y levantamiento de requerimientos."
+  "role": "Analista de Sistemas Junior",
+  "tagline": "Requerimientos, Scrum y automatización de procesos",
+  "summary": [
+    "Soy estudiante de Ingeniería de Sistemas Informáticos en la Universidad de El Salvador. Mi fortaleza es el análisis de problemas y el levantamiento de requerimientos: entender qué necesita el usuario y traducirlo en una solución clara.",
+    "Trabajo con Scrum, modelado con diagramas UML y automatización de procesos con Google Apps Script. En mi servicio social en ATS Group llevé a producción un script que extrae y organiza documentos tributarios electrónicos (DTE) desde Gmail. Me apoyo en herramientas de IA como Claude, Gemini y ChatGPT para analizar y resolver problemas.",
+    "Busco una oportunidad como analista de sistemas junior donde pueda aportar en el levantamiento de requerimientos y la automatización de procesos, y seguir creciendo dentro de un equipo de desarrollo."
+  ]
 }

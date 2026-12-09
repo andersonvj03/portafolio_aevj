@@ -22,13 +22,14 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 - `src/pages/index.astro` — única página; compone encabezado, cuerpo y footer.
 - `src/layouts/BaseLayout.astro` — `<html>`, `<head>` (metaetiquetas, SEO, Open Graph, favicon) y estilos globales.
 - `src/components/` — una pieza por sección: `Header.astro`, `About.astro`, `Skills.astro`, `Projects.astro`, `ProjectCard.astro`, `Experience.astro`, `Footer.astro`, `Nav.astro`; y auxiliares `Icon.astro` (SVG en línea) y `SEO.astro` (metaetiquetas).
-- `src/lib/` — lógica de build sin UI: carga, orden y agrupación de datos (`profile.ts`, `skills.ts`, `projects.ts`, `experience.ts`, `skill-projects.ts`, `sections.ts`).
+- `src/lib/` — lógica de build sin UI: carga, orden y agrupación de datos (`profile.ts`, `skills.ts`, `projects.ts`, `experience.ts`, `skill-projects.ts`, `sections.ts`). Ya existen `sections.ts` (`id` y título `<h2>` de cada sección) y `assets.ts` (`loadAsset()`: carga una imagen de `src/assets/` por nombre de archivo con `import.meta.glob` y rompe el build si no existe).
 - `src/content/` — datos editables: `profile.json`, `skills.json`, `projects/` (un archivo por proyecto), `experience.json`.
 - `src/types.ts` — tipos manuales del contenido durante la Fase 1 (features 002–006); la feature 008 los sustituye por tipos inferidos de los esquemas Zod.
 - `src/content.config.ts` — esquemas Zod de las colecciones de contenido (desde la feature 008; en la Fase 1 los JSON se importan directamente).
-- `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados, `--gutter`, `--section-gap`, `--border-width`, `--font-size-display` fluido con `clamp()`, `--measure` para la longitud de línea), reset, estilos base y utilidades `.container` y `.section`. Es el único archivo con valores fijos; los breakpoints se escriben literales porque los media queries no admiten variables.
+- `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados, `--gutter`, `--section-gap`, `--border-width`, `--font-size-display` fluido con `clamp()`, `--measure` para la longitud de línea, `--photo-size`), reset, estilos base y utilidades `.container` y `.section`. Es el único archivo con valores fijos; los breakpoints se escriben literales porque los media queries no admiten variables.
 - `public/` — archivos servidos tal cual: favicon, imagen Open Graph, CV en PDF (si se agrega).
 - `src/assets/` — imágenes de proyectos, optimizadas por Astro en el build.
+- `.gitignore` — además de los generados y `.env*`, excluye el CV personal (`/*CV*.pdf`), que contiene teléfono y correo.
 - `.github/workflows/deploy.yml` — build y despliegue a GitHub Pages.
 - Configuración: `astro.config.mjs` (sin integraciones), `tsconfig.json` (extiende `astro/tsconfigs/strict`), `.prettierrc` (plugin `prettier-plugin-astro`) y `.prettierignore`.
 

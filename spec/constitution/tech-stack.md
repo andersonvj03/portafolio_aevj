@@ -65,7 +65,8 @@ _Todo el contenido del portafolio sale de estos datos; agregar un proyecto o una
 
 ## Estilo visual
 
-- **Tokens:** colores, tipografía y espaciados definidos como variables CSS en `:root` (`--color-bg`, `--color-text`, `--color-accent`, `--space-*`, `--font-*`). Ningún color fijo dentro de los componentes. Esto deja preparado el modo claro/oscuro del backlog.
+- **Tokens:** colores, tipografía y espaciados definidos como variables CSS en `:root` (`--color-bg`, `--color-text`, `--color-accent`, `--space-*`, `--font-*`). Ningún color fijo dentro de los componentes.
+- **Paleta (feature 015):** tema oscuro con `color-scheme: dark`. Fondo `#2B2D31`, superficie `#35373C` (encabezado, tarjetas, etiquetas, footer), texto `#D9DADC`, texto secundario `#A9ABB0`, bordes `#45474D`, acento amarillo `#FFC93C` (enlaces, rol, marcadores, foco) y `--color-on-accent` `#2B2D31` para texto sobre amarillo. El amarillo no alcanza AA sobre fondos claros: un modo claro necesitaría otro acento.
 - **Contraste:** mínimo WCAG AA (4.5:1 en texto normal).
 - **Tipografía:** fuentes del sistema (`system-ui`) o como máximo una fuente web autoalojada en formato `woff2`; tamaño base ≥ 16px.
 - **Layout:** mobile-first, de una columna; se amplía con breakpoints en `48rem` (tableta) y `64rem` (computadora). Ancho máximo de contenido ~`72rem`. Grid/Flexbox para las tarjetas de proyecto.

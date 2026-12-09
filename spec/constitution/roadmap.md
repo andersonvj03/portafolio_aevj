@@ -17,6 +17,7 @@ _Features completadas, en orden de implementación._
 7. **007 · Despliegue** — publicación del sitio en un hosting estático con URL pública: https://andersonvj03.github.io/portafolio_aevj/ → `features/007-despliegue/`
 8. **008 · Contenido desde datos** — habilidades, proyectos y experiencia definidos en archivos de datos (p. ej. JSON/Markdown) para agregar o editar sin tocar el maquetado. _(Fácil de mantener)_ → `features/008-contenido-datos/`
 9. **009 · Formación y experiencia** — línea de tiempo con estudios, cursos y experiencia laboral que respaldan las habilidades. → `features/009-formacion-experiencia/`
+10. **015 · Paleta de colores** — tema oscuro con gris oscuro, gris claro y amarillo de acento, con contraste AA. → `features/015-paleta-colores/`
 
 ## Siguiente 🔜
 
@@ -51,7 +52,7 @@ _Objetivo: que el sitio sea rápido, accesible y encontrable._
 _Sin comprometer ni ordenar del todo. Ideas que respetan la constitución._
 
 - **Enlace a CV en PDF** — botón de descarga del currículum, como complemento (no reemplazo) del portafolio.
-- **Modo claro / oscuro** — tema según la preferencia del sistema del visitante.
+- **Añadir modo claro** — alternativa clara al tema oscuro (feature 015), según la preferencia del sistema del visitante; requiere otro color de acento, porque el amarillo no alcanza AA sobre fondo claro.
 - **Filtro de proyectos por tecnología** — encontrar rápido los proyectos relevantes para un puesto.
 - **Página de detalle por proyecto** — caso de estudio con problema, solución, capturas y aprendizajes.
 - **Versión en inglés** — ampliar el alcance a reclutadores internacionales.

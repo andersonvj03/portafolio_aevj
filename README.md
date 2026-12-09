@@ -26,15 +26,53 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades,
 | `npm run build`   | Compila el sitio estático en `dist/`.                     |
 | `npm run preview` | Sirve localmente el build de producción.                  |
 
-## Editar el contenido
+## Cómo añadir contenido
 
-Todo el contenido vive en `src/content/`; no hace falta tocar componentes:
+Todo el contenido vive en `src/content/`; no hace falta tocar componentes. Los esquemas de `src/content.config.ts` validan cada archivo: si falta un campo o tiene un valor inválido, `npm run build` falla indicando el archivo y el campo (p. ej. `projects → imc-web … repoUrl: debe ser una URL completa…`).
 
-- `profile.json` — nombre, rol, presentación, correo y perfiles.
-- `skills.json` — habilidades por categoría.
-- `projects/<slug>.json` — un archivo por proyecto (capturas en `src/assets/projects/`).
+### Un proyecto nuevo
 
-Un dato inválido rompe el build con un mensaje que indica el archivo y el campo.
+Crea `src/content/projects/<slug>.json`; el nombre del archivo debe coincidir con `slug`:
+
+```json
+{
+  "title": "Organizador de tareas",
+  "slug": "organizador-de-tareas",
+  "summary": "Qué es, en una o dos líneas.",
+  "contribution": "Qué hice yo en el proyecto.",
+  "technologies": ["HTML", "CSS", "JavaScript"],
+  "repoUrl": "https://github.com/usuario/repositorio",
+  "demoUrl": "https://usuario.github.io/demo/",
+  "featured": false,
+  "order": 5
+}
+```
+
+- Necesita al menos una prueba: `demoUrl`, `repoUrl` o `image`.
+- Cada tecnología debe escribirse **exactamente** como un `name` de `skills.json`.
+- `featured: true` lo muestra primero; después se ordena por `order` (sin repetir).
+- Para una captura, guárdala en `src/assets/projects/` y añade la ruta relativa al JSON y su texto alternativo:
+
+  ```json
+  "image": "../../assets/projects/organizador-de-tareas.png",
+  "imageAlt": "Formulario del organizador con tres tareas registradas"
+  ```
+
+### Una habilidad nueva
+
+Añade un objeto a `src/content/skills.json`; se muestran en el orden del archivo:
+
+```json
+{ "id": "react", "name": "React", "category": "framework", "level": "basico" }
+```
+
+- `id`: slug único en minúsculas con guiones.
+- `category`: `lenguaje`, `framework`, `herramienta` u `otro` (se muestra como «Análisis y metodologías»).
+- `level` (opcional): `basico`, `intermedio` o `avanzado`.
+
+### El perfil
+
+`src/content/profile.json` contiene nombre, rol, frase, presentación (`summary`, un párrafo por elemento), correo y perfiles (`links`, con URL `https://` e icono `github`, `linkedin`, `email` o `web`). Para añadir una foto, guárdala en `src/assets/` y añade `"photo": "foto.webp"` y `"photoAlt": "…"`.
 
 ## Publicación
 

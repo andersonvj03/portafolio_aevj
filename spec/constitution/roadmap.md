@@ -15,12 +15,13 @@ _Features completadas, en orden de implementación._
 5. **005 · Proyectos y trabajos** — tarjetas de proyecto con descripción breve, qué aporté, tecnologías usadas y enlaces (demo, repositorio, captura). _(Mostrar, no solo decir)_ → `features/005-proyectos/`
 6. **006 · Footer de contacto** — correo y enlaces a GitHub, LinkedIn y otros perfiles, accesibles desde cualquier punto de la página. → `features/006-footer-contacto/`
 7. **007 · Despliegue** — publicación del sitio en un hosting estático con URL pública: https://andersonvj03.github.io/portafolio_aevj/ → `features/007-despliegue/`
+8. **008 · Contenido desde datos** — habilidades, proyectos y experiencia definidos en archivos de datos (p. ej. JSON/Markdown) para agregar o editar sin tocar el maquetado. _(Fácil de mantener)_ → `features/008-contenido-datos/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **008 · Contenido desde datos** — habilidades, proyectos y experiencia definidos en archivos de datos (p. ej. JSON/Markdown) para agregar o editar sin tocar el maquetado. _(Fácil de mantener)_ → `features/008-contenido-datos/`
+1. **009 · Formación y experiencia** — línea de tiempo con estudios, cursos y experiencia laboral que respaldan las habilidades. → `features/009-formacion-experiencia/`
 
 ## Planificado 🗺️
 
@@ -34,7 +35,6 @@ _Objetivo: que un visitante sepa quién soy, qué sé hacer y cómo contactarme.
 
 _Objetivo: respaldar lo que digo y que actualizar el portafolio sea sencillo._
 
-9. **009 · Formación y experiencia** — línea de tiempo con estudios, cursos y experiencia laboral que respaldan las habilidades. → `features/009-formacion-experiencia/`
 10. **010 · Vínculo habilidad ↔ proyecto** — cada habilidad importante enlaza a los proyectos que la demuestran. _(Mostrar, no solo decir)_ → `features/010-habilidad-proyecto/`
 11. **011 · Navegación interna** — menú con enlaces a cada sección y desplazamiento suave; usable en móvil. → `features/011-navegacion/`
 

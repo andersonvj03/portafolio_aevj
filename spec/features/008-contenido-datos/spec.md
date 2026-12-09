@@ -1,6 +1,6 @@
 # 008 · Contenido desde datos
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,14 +12,14 @@ Es el principio _Fácil de mantener_ de la misión: agregar un proyecto o habili
 
 ## Criterios de aceptación
 
-- [ ] Existe `src/content.config.ts` con esquemas Zod para `projects` y `skills`, y un esquema para `profile`, que reflejan el modelo de datos de `tech-stack.md`.
-- [ ] Los componentes obtienen los datos mediante la API de colecciones de Astro (`getCollection`) o funciones de `src/lib/` basadas en ella, no con imports sueltos de JSON.
-- [ ] Un campo obligatorio ausente o con tipo incorrecto hace fallar `npm run check`/`npm run build` indicando el archivo y el campo.
-- [ ] Una `category` de habilidad no válida hace fallar el build.
-- [ ] Un proyecto sin `demoUrl`, `repoUrl` ni `image`, o con `image` sin `imageAlt`, hace fallar el build.
-- [ ] Las URLs (`demoUrl`, `repoUrl`, `links[].url`) se validan como URLs y el correo como email.
-- [ ] La página renderizada es idéntica antes y después de la migración.
-- [ ] Existe una guía en `README.md` ("Cómo añadir contenido") con ejemplos de proyecto y habilidad.
+- [x] Existe `src/content.config.ts` con esquemas Zod para `projects` y `skills`, y un esquema para `profile`, que reflejan el modelo de datos de `tech-stack.md`.
+- [x] Los componentes obtienen los datos mediante la API de colecciones de Astro (`getCollection`) o funciones de `src/lib/` basadas en ella, no con imports sueltos de JSON.
+- [x] Un campo obligatorio ausente o con tipo incorrecto hace fallar `npm run check`/`npm run build` indicando el archivo y el campo.
+- [x] Una `category` de habilidad no válida hace fallar el build.
+- [x] Un proyecto sin `demoUrl`, `repoUrl` ni `image`, o con `image` sin `imageAlt`, hace fallar el build.
+- [x] Las URLs (`demoUrl`, `repoUrl`, `links[].url`) se validan como URLs y el correo como email.
+- [x] La página renderizada es idéntica antes y después de la migración.
+- [x] Existe una guía en `README.md` ("Cómo añadir contenido") con ejemplos de proyecto y habilidad.
 
 ## Fuera de alcance
 

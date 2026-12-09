@@ -28,6 +28,12 @@ Migrar los imports directos de JSON a **Content Collections** de Astro con esque
 - **Tipos inferidos de los esquemas** — una sola fuente de verdad; se descarta mantener tipos manuales en paralelo.
 - **Errores en el build, no en el navegador** — un dato inválido nunca llega a publicarse (límite duro del tech stack).
 
+## Notas de implementación
+
+- `getCollection()` devuelve las entradas ordenadas por `id`; para mostrar las habilidades en el orden del archivo, el loader `file()` usa un parser que añade `position`.
+- El loader `glob()` usa el campo `slug` como `id`, así que la comprobación «`slug` = nombre del archivo» se hace en `src/lib/projects.ts` con `filePath`.
+- `npm run check` valida las colecciones; el perfil (no es colección) y las comprobaciones entre colecciones fallan en `npm run build`, que también corre en el workflow antes de publicar.
+
 ## Riesgos
 
 - **Cambios en la API de colecciones entre versiones de Astro** — fijar la versión en `package.json` y consultar la documentación de la versión instalada.

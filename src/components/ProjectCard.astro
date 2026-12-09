@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import { projectLabels, type ProjectView } from "../lib/projects";
+import { projectLabels, type Project } from "../lib/projects";
 
 interface Props {
-  project: ProjectView;
+  project: Project;
 }
 
 const { project } = Astro.props;

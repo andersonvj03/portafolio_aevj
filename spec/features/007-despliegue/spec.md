@@ -1,6 +1,6 @@
 # 007 · Despliegue
 
-**Estado:** en curso
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,12 +12,12 @@ Cierra la Fase 1 (MVP): sin URL pública, ni reclutadores ni clientes pueden ver
 
 ## Criterios de aceptación
 
-- [ ] Existe `.github/workflows/deploy.yml` que ejecuta `npm ci`, `npm run check` y `npm run build` y publica `dist/` en GitHub Pages.
-- [ ] El workflow se ejecuta en cada push a `main` y también manualmente.
-- [ ] Si `check` o `build` fallan, no se publica nada.
-- [ ] El sitio es accesible desde una URL pública por HTTPS.
-- [ ] Todos los recursos (CSS, imágenes, favicon) cargan correctamente en la URL publicada (sin errores 404).
-- [ ] La URL pública está documentada en el `README.md` y en `tech-stack.md`.
+- [x] Existe `.github/workflows/deploy.yml` que ejecuta `npm ci`, `npm run check` y `npm run build` y publica `dist/` en GitHub Pages.
+- [x] El workflow se ejecuta en cada push a `main` y también manualmente.
+- [x] Si `check` o `build` fallan, no se publica nada.
+- [x] El sitio es accesible desde una URL pública por HTTPS.
+- [x] Todos los recursos (CSS, imágenes, favicon) cargan correctamente en la URL publicada (sin errores 404).
+- [x] La URL pública está documentada en el `README.md` y en `tech-stack.md`.
 
 ## Fuera de alcance
 

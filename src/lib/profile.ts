@@ -10,7 +10,6 @@ export type LinkIcon = (typeof linkIcons)[number];
 
 /** Textos visibles del footer de contacto (no son datos personales). */
 export const contactLabels = {
-  title: "¿Hablamos?",
   intro: "Si mi perfil encaja con lo que buscas, escríbeme o encuéntrame en:",
   emailLabel: "Correo",
   copyright: (year: number, name: string) => `© ${year} ${name}`,

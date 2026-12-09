@@ -6,6 +6,7 @@ import Skills from "../components/Skills.astro";
 import Projects from "../components/Projects.astro";
 import Experience from "../components/Experience.astro";
 import Footer from "../components/Footer.astro";
+import Nav from "../components/Nav.astro";
 import { sections } from "../lib/sections";
 import { getExperience } from "../lib/experience";
 import { getProfile } from "../lib/profile";
@@ -24,6 +25,7 @@ const experience = await getExperience();
 ---
 
 <BaseLayout title={name}>
+  <Nav name={name} />
   <Header name={name} role={role} tagline={tagline} />
   <main>
     <About
@@ -36,5 +38,5 @@ const experience = await getExperience();
     <Projects section={sections.projects} projects={projects} />
     <Experience section={sections.experience} items={experience} />
   </main>
-  <Footer name={name} email={email} links={links} />
+  <Footer section={sections.contact} name={name} email={email} links={links} />
 </BaseLayout>

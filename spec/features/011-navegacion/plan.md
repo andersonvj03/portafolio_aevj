@@ -21,6 +21,14 @@ Una barra de navegación `position: sticky` con anclas a los `id` de las seccion
 - **Desplazamiento suave con CSS** — sin librerías ni scripts.
 - **Lista de secciones centralizada** — añadir una sección nueva solo requiere tocar un lugar (_Fácil de mantener_).
 
+## Notas de implementación
+
+- Con la fuente monoespaciada (el caso más ancho), en 320px el menú ocupaba 3 filas (18,5% del alto); con `padding-inline` reducido en móvil cabe en 2 filas: 89px, 12,4% a 320×720 y 13,3% a 375×667.
+- `--nav-height` = 2 filas de `--tap-min` en móvil y 1 desde `48rem`; lo usan `section[id]`, `footer[id]` y las tarjetas de proyecto (`scroll-margin-top`).
+- El `<h2>` del footer sigue siendo «¿Hablamos?»; en el menú aparece como «Contacto» (`navLabel`).
+- El nombre a la izquierda enlaza a `#top` (desplaza al inicio de forma nativa) y solo se muestra desde `48rem`, porque en móvil el nombre está justo debajo.
+- `/verificar` avisa de `scroll-behavior` y de la transición de las tarjetas: ambos están dentro de `prefers-reduced-motion: no-preference`.
+
 ## Riesgos
 
 - **El nav fijo tapa contenido** — se mitiga con `scroll-margin-top` y un `--nav-height` compartido.

@@ -1,17 +1,20 @@
 ---
 import Icon from "./Icon.astro";
 import { contactLabels, type Profile } from "../lib/profile";
+import type { Section } from "../lib/sections";
 
-type Props = Pick<Profile, "name" | "email" | "links">;
+type Props = Pick<Profile, "name" | "email" | "links"> & { section: Section };
 
-const { name, email, links } = Astro.props;
+const { section, name, email, links } = Astro.props;
+
+const headingId = `${section.id}-titulo`;
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer" aria-labelledby="contacto-titulo">
+<footer id={section.id} class="site-footer" aria-labelledby={headingId}>
   <div class="container">
-    <h2 id="contacto-titulo">{contactLabels.title}</h2>
+    <h2 id={headingId}>{section.title}</h2>
     <p class="intro">{contactLabels.intro}</p>
     <ul class="contact">
       <li>

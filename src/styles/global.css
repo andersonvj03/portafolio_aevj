@@ -58,6 +58,8 @@
   --dates-column: 13rem;
   --gutter: var(--space-4);
   --section-gap: var(--space-12);
+  /* Alto del menú sticky (Nav.astro): 2 filas de enlaces en móvil, 1 desde 48rem. */
+  --nav-height: calc(var(--tap-min) * 2 + var(--border-width));
 }
 
 @media (min-width: 48rem) {
@@ -65,6 +67,7 @@
     --gutter: var(--space-8);
     --section-gap: var(--space-16);
     --photo-size: 16rem;
+    --nav-height: calc(var(--tap-min) + var(--border-width));
   }
 }
 
@@ -88,6 +91,19 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* Desplazamiento suave al seguir un enlace del menú, salvo con movimiento reducido. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Que el menú sticky no tape el título de la sección destino. */
+section[id],
+footer[id] {
+  scroll-margin-top: var(--nav-height);
 }
 
 img,

@@ -22,7 +22,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 - `src/pages/index.astro` — única página; compone encabezado, cuerpo y footer.
 - `src/layouts/BaseLayout.astro` — `<html>`, `<head>` (metaetiquetas, SEO, Open Graph, favicon) y estilos globales.
 - `src/components/` — una pieza por sección: `Header.astro`, `About.astro`, `Skills.astro`, `Projects.astro`, `ProjectCard.astro`, `Experience.astro`, `Footer.astro`, `Nav.astro`; y auxiliares `Icon.astro` (SVG en línea) y `SEO.astro` (metaetiquetas).
-- `src/lib/` — lógica de build sin UI: carga, orden y agrupación de datos (`profile.ts`, `skills.ts`, `projects.ts`, `experience.ts`, `skill-projects.ts`, `sections.ts`). Ya existen `sections.ts` (`id` y título `<h2>` de cada sección) y `assets.ts` (`loadAsset()`: carga una imagen de `src/assets/` por nombre de archivo con `import.meta.glob` y rompe el build si no existe).
+- `src/lib/` — lógica de build sin UI: carga, orden y agrupación de datos (`profile.ts`, `skills.ts`, `projects.ts`, `experience.ts`, `skill-projects.ts`, `sections.ts`). Ya existen `sections.ts` (`id` y título `<h2>` de cada sección) , `skills.ts` (`parseSkills()` valida `skills.json` —categoría, nivel, `id` y `name` únicos— y `groupByCategory()` agrupa en orden fijo; también las etiquetas visibles de categoría y nivel) y `assets.ts` (`loadAsset()`: carga una imagen de `src/assets/` por nombre de archivo con `import.meta.glob` y rompe el build si no existe).
 - `src/content/` — datos editables: `profile.json`, `skills.json`, `projects/` (un archivo por proyecto), `experience.json`.
 - `src/types.ts` — tipos manuales del contenido durante la Fase 1 (features 002–006); la feature 008 los sustituye por tipos inferidos de los esquemas Zod.
 - `src/content.config.ts` — esquemas Zod de las colecciones de contenido (desde la feature 008; en la Fase 1 los JSON se importan directamente).
@@ -46,7 +46,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 _Todo el contenido del portafolio sale de estos datos; agregar un proyecto o una habilidad = agregar o editar un archivo, sin tocar componentes._
 
 - `profile` — `name`, `role` (título profesional), `tagline?`, `summary` (sobre mí, `string[]` de párrafos), `photo?` + `photoAlt?`, `description?` (meta descripción, ~160 caracteres), `location?`, `email`, `links[]` (`label`, `url`, `icon`), `cvUrl?`. Alimenta encabezado, "Sobre mí", footer y SEO.
-- `skills[]` — `id` (slug), `name`, `category` (`lenguaje` | `framework` | `herramienta` | `otro`), `level?`. Se muestran agrupadas por categoría.
+- `skills[]` — `id` (slug), `name`, `category` (`lenguaje` | `framework` | `herramienta` | `otro`), `level?` (`basico` | `intermedio` | `avanzado`). El grupo `otro` se titula «Análisis y metodologías». Se muestran agrupadas por categoría.
 - `projects/*` — `title`, `slug`, `summary` (qué es, 1–2 líneas), `contribution` (qué aporté), `technologies[]`, `image?` + `imageAlt` (obligatorio si hay imagen), `demoUrl?`, `repoUrl?`, `featured` (bool), `order` (número).
   - Regla: todo proyecto debe tener al menos uno de `demoUrl`, `repoUrl` o `image` (_Mostrar, no solo decir_).
 - `experience[]` — `id`, `type` (`educacion` | `trabajo` | `curso`), `title`, `organization`, `start`, `end?` (vacío = actual), `description?`. Fechas en formato `YYYY-MM`. Se ordena por fecha de inicio descendente.

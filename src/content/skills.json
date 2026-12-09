@@ -1,0 +1,148 @@
+[
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "lenguaje"
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "lenguaje"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "category": "lenguaje"
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "category": "lenguaje"
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "category": "lenguaje"
+  },
+  {
+    "id": "php",
+    "name": "PHP",
+    "category": "lenguaje"
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "category": "lenguaje"
+  },
+  {
+    "id": "html",
+    "name": "HTML",
+    "category": "lenguaje"
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "category": "lenguaje"
+  },
+  {
+    "id": "django",
+    "name": "Django",
+    "category": "framework"
+  },
+  {
+    "id": "vuejs",
+    "name": "Vue.js",
+    "category": "framework"
+  },
+  {
+    "id": "google-apps-script",
+    "name": "Google Apps Script",
+    "category": "herramienta"
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "category": "herramienta"
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "category": "herramienta"
+  },
+  {
+    "id": "office-365",
+    "name": "Office 365",
+    "category": "herramienta"
+  },
+  {
+    "id": "arduino",
+    "name": "Arduino",
+    "category": "herramienta"
+  },
+  {
+    "id": "claude",
+    "name": "Claude",
+    "category": "herramienta"
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "category": "herramienta"
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "category": "herramienta"
+  },
+  {
+    "id": "levantamiento-de-requerimientos",
+    "name": "Levantamiento de requerimientos",
+    "category": "otro"
+  },
+  {
+    "id": "analisis-de-procesos",
+    "name": "Análisis de procesos",
+    "category": "otro"
+  },
+  {
+    "id": "documentacion-funcional",
+    "name": "Documentación funcional",
+    "category": "otro"
+  },
+  {
+    "id": "historias-de-usuario",
+    "name": "Historias de usuario",
+    "category": "otro"
+  },
+  {
+    "id": "scrum",
+    "name": "Scrum",
+    "category": "otro"
+  },
+  {
+    "id": "diagramas-uml",
+    "name": "Diagramas UML",
+    "category": "otro"
+  },
+  {
+    "id": "diagramas-de-flujo",
+    "name": "Diagramas de flujo",
+    "category": "otro"
+  },
+  {
+    "id": "modelo-entidad-relacion",
+    "name": "Modelo entidad-relación",
+    "category": "otro"
+  },
+  {
+    "id": "programacion-orientada-a-objetos",
+    "name": "Programación orientada a objetos",
+    "category": "otro"
+  },
+  {
+    "id": "ingles",
+    "name": "Inglés",
+    "category": "otro",
+    "level": "basico"
+  }
+]

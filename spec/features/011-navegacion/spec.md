@@ -1,6 +1,6 @@
 # 011 · Navegación interna
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,13 +12,13 @@ Con todas las secciones del cuerpo ya construidas, la página es larga. La naveg
 
 ## Criterios de aceptación
 
-- [ ] Existe un `<nav aria-label="Principal">` con un enlace por sección del cuerpo y uno a Contacto (`#contacto`, en el footer).
-- [ ] El menú permanece visible al hacer scroll (fijo/sticky) sin tapar el título de la sección destino.
-- [ ] El desplazamiento es suave, salvo con `prefers-reduced-motion`, donde es inmediato.
-- [ ] Los enlaces funcionan sin JavaScript.
-- [ ] En 320px todos los enlaces son accesibles sin menú oculto ni scroll horizontal de la página, con área táctil ≥ 44px.
-- [ ] Los enlaces son navegables con teclado y tienen foco visible.
-- [ ] El menú no ocupa más de ~15% del alto de la pantalla en móvil.
+- [x] Existe un `<nav aria-label="Principal">` con un enlace por sección del cuerpo y uno a Contacto (`#contacto`, en el footer).
+- [x] El menú permanece visible al hacer scroll (fijo/sticky) sin tapar el título de la sección destino.
+- [x] El desplazamiento es suave, salvo con `prefers-reduced-motion`, donde es inmediato.
+- [x] Los enlaces funcionan sin JavaScript.
+- [x] En 320px todos los enlaces son accesibles sin menú oculto ni scroll horizontal de la página, con área táctil ≥ 44px.
+- [x] Los enlaces son navegables con teclado y tienen foco visible.
+- [x] El menú no ocupa más de ~15% del alto de la pantalla en móvil.
 
 ## Fuera de alcance
 

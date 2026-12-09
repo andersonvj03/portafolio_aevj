@@ -7,13 +7,17 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Colores (provisionales; contraste AA comprobado sobre --color-bg y --color-surface) */
-  --color-bg: #f6f7f9;
-  --color-surface: #ffffff;
-  --color-text: #17202e;
-  --color-text-muted: #4a5568;
-  --color-accent: #0f6e8c;
-  --color-border: #d9dee5;
+  /* Colores: tema oscuro (feature 015). Contraste AA comprobado:
+     texto 9,9:1 y acento 9,0:1 sobre --color-bg; texto secundario 6,0:1 sobre
+     --color-bg y 5,2:1 sobre --color-surface; --color-on-accent 9,0:1 sobre el acento. */
+  color-scheme: dark;
+  --color-bg: #2b2d31;
+  --color-surface: #35373c;
+  --color-text: #d9dadc;
+  --color-text-muted: #a9abb0;
+  --color-accent: #ffc93c;
+  --color-on-accent: #2b2d31;
+  --color-border: #45474d;
 
   /* Tipografía */
   --font-sans:

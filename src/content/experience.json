@@ -1,0 +1,43 @@
+[
+  {
+    "id": "ats-group-servicio-social",
+    "type": "trabajo",
+    "title": "Servicio social – Proyectos de desarrollo de software",
+    "organization": "ATS Group",
+    "start": "2026-09",
+    "description": "Llevé a producción la versión 3.1 de un script en Google Apps Script que extrae y clasifica DTE desde Gmail, y adapté el sistema LESSA (Lengua de Señas Salvadoreña) para reconocer ambas manos."
+  },
+  {
+    "id": "intermediarios-de-seguros",
+    "type": "trabajo",
+    "title": "Asistente Administrativo – Emisión de Pólizas",
+    "organization": "Intermediarios de Seguros, S.A. de C.V.",
+    "start": "2024-07",
+    "end": "2026-07",
+    "description": "Responsable de emitir todas las pólizas iniciales: más de 300 al mes de cinco aseguradoras, con revisión de datos y seguimiento de la entrega al cliente."
+  },
+  {
+    "id": "bcr-censista",
+    "type": "trabajo",
+    "title": "Censista – Censo de Población y Vivienda",
+    "organization": "Banco Central de Reserva (BCR)",
+    "start": "2024-05",
+    "end": "2024-06",
+    "description": "Captura de datos censales con dispositivo móvil (DMC), cumpliendo las metas diarias."
+  },
+  {
+    "id": "ues-ingenieria-sistemas",
+    "type": "educacion",
+    "title": "Ingeniería de Sistemas Informáticos",
+    "organization": "Universidad de El Salvador",
+    "start": "2021"
+  },
+  {
+    "id": "bachillerato-santa-lucia",
+    "type": "educacion",
+    "title": "Bachillerato con Diplomado en Ofimática e Inglés",
+    "organization": "C. E. Col. Santa Lucía",
+    "start": "2019",
+    "end": "2020"
+  }
+]

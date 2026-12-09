@@ -23,6 +23,12 @@ Añadir la colección `experience` sobre la base de la feature 008 y renderizarl
 - **`Intl.DateTimeFormat`** — nativo, sin dependencias (límite duro).
 - **`<ol>`** — el orden cronológico es significativo.
 
+## Notas de implementación
+
+- Las fechas admiten `YYYY-MM` o, cuando solo se conoce el año (formación del CV), `YYYY`; se ordenan como texto y se muestran como «mar 2024» o «2021».
+- Un `.refine()` impide que `end` sea anterior a `start`.
+- `Intl.DateTimeFormat("es")` con el ICU actual abrevia sin punto («mar 2024», «sept 2026»).
+
 ## Riesgos
 
 - **Sección demasiado larga** — incluir solo lo relevante para el perfil profesional.

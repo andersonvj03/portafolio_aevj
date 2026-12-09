@@ -1,6 +1,6 @@
 # 009 · Formación y experiencia
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,15 +12,15 @@ La misión incluye en el cuerpo "la formación o experiencia que respalda" mis h
 
 ## Criterios de aceptación
 
-- [ ] La sección `#experiencia` tiene un `<h2>` "Experiencia y formación".
-- [ ] Los datos se leen de la colección `experience` (`src/content/experience.json`) validada con Zod.
-- [ ] Cada elemento muestra `type`, `title`, `organization`, el rango de fechas y `description` si existe.
-- [ ] Un elemento sin `end` se muestra como "Actualidad".
-- [ ] Los elementos se ordenan por fecha de inicio descendente.
-- [ ] Las fechas se muestran en español (p. ej. "mar. 2024 – Actualidad") y usan `<time datetime>`.
-- [ ] El tipo se distingue con texto, no solo con color o icono.
-- [ ] La línea de tiempo se ve bien a 320px, 768px y 1440px.
-- [ ] Un `type` inválido o una fecha mal formada hace fallar el build.
+- [x] La sección `#experiencia` tiene un `<h2>` "Experiencia y formación".
+- [x] Los datos se leen de la colección `experience` (`src/content/experience.json`) validada con Zod.
+- [x] Cada elemento muestra `type`, `title`, `organization`, el rango de fechas y `description` si existe.
+- [x] Un elemento sin `end` se muestra como "Actualidad".
+- [x] Los elementos se ordenan por fecha de inicio descendente.
+- [x] Las fechas se muestran en español (p. ej. "mar. 2024 – Actualidad") y usan `<time datetime>`.
+- [x] El tipo se distingue con texto, no solo con color o icono.
+- [x] La línea de tiempo se ve bien a 320px, 768px y 1440px.
+- [x] Un `type` inválido o una fecha mal formada hace fallar el build.
 
 ## Fuera de alcance
 

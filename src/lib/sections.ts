@@ -11,5 +11,5 @@ export const sections = {
   about: { id: "sobre-mi", title: "Sobre mí" },
   skills: { id: "habilidades", title: "Habilidades" },
   projects: { id: "proyectos", title: "Proyectos" },
-  experience: { id: "experiencia", title: "Experiencia" },
+  experience: { id: "experiencia", title: "Experiencia y formación" },
 } as const satisfies Record<string, Section>;

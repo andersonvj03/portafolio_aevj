@@ -4,8 +4,10 @@ import Header from "../components/Header.astro";
 import About from "../components/About.astro";
 import Skills from "../components/Skills.astro";
 import Projects from "../components/Projects.astro";
+import Experience from "../components/Experience.astro";
 import Footer from "../components/Footer.astro";
 import { sections } from "../lib/sections";
+import { getExperience } from "../lib/experience";
 import { getProfile } from "../lib/profile";
 import { getProjects } from "../lib/projects";
 import { getSkills, groupByCategory } from "../lib/skills";
@@ -16,8 +18,7 @@ const skills = await getSkills();
 const skillGroups = groupByCategory(skills);
 const projects = await getProjects(new Set(skills.map((skill) => skill.name)));
 
-// Secciones aún vacías; su contenido llega en la feature 009.
-const pendingSections = [sections.experience];
+const experience = await getExperience();
 ---
 
 <BaseLayout title={name}>
@@ -31,11 +32,7 @@ const pendingSections = [sections.experience];
     />
     <Skills section={sections.skills} groups={skillGroups} />
     <Projects section={sections.projects} projects={projects} />
-    {pendingSections.map(({ id }) => (
-      <section id={id} class="section">
-        <div class="container" />
-      </section>
-    ))}
+    <Experience section={sections.experience} items={experience} />
   </main>
   <Footer name={name} email={email} links={links} />
 </BaseLayout>

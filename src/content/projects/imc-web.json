@@ -1,0 +1,10 @@
+{
+  "title": "IMC Web",
+  "slug": "imc-web",
+  "summary": "Página informativa sobre el índice de masa corporal, con calculadora integrada.",
+  "contribution": "Maqueté la página en HTML y CSS responsive, con menú desplegable para móvil, y programé en JavaScript el cálculo del IMC.",
+  "technologies": ["HTML", "CSS", "JavaScript"],
+  "repoUrl": "https://github.com/andersonvj03/imc-web",
+  "featured": false,
+  "order": 3
+}

@@ -1,0 +1,37 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import type { ProjectView } from "../lib/projects";
+import type { Section } from "../lib/sections";
+
+interface Props {
+  section: Section;
+  projects: ProjectView[];
+}
+
+const { section, projects } = Astro.props;
+
+const headingId = `${section.id}-titulo`;
+---
+
+<section id={section.id} class="section" aria-labelledby={headingId}>
+  <div class="container">
+    <h2 id={headingId}>{section.title}</h2>
+    <div class="grid">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(var(--card-min), 100%), 1fr)
+    );
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+  }
+</style>

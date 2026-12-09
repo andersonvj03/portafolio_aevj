@@ -1,0 +1,10 @@
+{
+  "title": "Portafolio personal",
+  "slug": "portafolio-personal",
+  "summary": "Sitio estático de una sola página que presenta mi perfil, habilidades y proyectos, desarrollado feature a feature a partir de especificaciones.",
+  "contribution": "Definí la misión, el roadmap y la especificación de cada feature, y desarrollé el sitio con Astro y TypeScript estricto con apoyo de Claude Code. El contenido vive en archivos JSON validados en el build, con diseño responsive en CSS propio y sin JavaScript en el cliente.",
+  "technologies": ["Astro", "TypeScript", "HTML", "CSS", "Git", "Claude"],
+  "repoUrl": "https://github.com/andersonvj03/portafolio_aevj",
+  "featured": true,
+  "order": 1
+}

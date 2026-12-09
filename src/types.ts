@@ -35,3 +35,26 @@ export interface Skill {
   category: SkillCategory;
   level?: SkillLevel;
 }
+
+/** Un proyecto de `src/content/projects/<slug>.json`. */
+export interface Project {
+  title: string;
+  /** Slug único; coincide con el nombre del archivo. */
+  slug: string;
+  /** Qué es, en 1–2 líneas. */
+  summary: string;
+  /** Qué aporté yo. */
+  contribution: string;
+  /** Nombres exactos de `skills.json`. */
+  technologies: string[];
+  /** Nombre de archivo de la captura dentro de `src/assets/projects/` (p. ej. `mi-proyecto.png`). */
+  image?: string;
+  /** Texto alternativo; obligatorio si hay `image`. */
+  imageAlt?: string;
+  demoUrl?: string;
+  repoUrl?: string;
+  /** Los destacados se muestran primero. */
+  featured: boolean;
+  /** Orden ascendente dentro de destacados y no destacados. */
+  order: number;
+}

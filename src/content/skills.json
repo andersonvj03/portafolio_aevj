@@ -55,6 +55,11 @@
     "category": "framework"
   },
   {
+    "id": "astro",
+    "name": "Astro",
+    "category": "framework"
+  },
+  {
     "id": "google-apps-script",
     "name": "Google Apps Script",
     "category": "herramienta"

@@ -49,6 +49,8 @@
   --card-min: 18rem;
   --tap-min: 2.75rem; /* 44px: área táctil mínima */
   --icon-size: 1.25rem;
+  --marker-size: 0.75rem;
+  --dates-column: 13rem;
   --gutter: var(--space-4);
   --section-gap: var(--space-12);
 }

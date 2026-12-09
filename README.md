@@ -70,6 +70,24 @@ Añade un objeto a `src/content/skills.json`; se muestran en el orden del archiv
 - `category`: `lenguaje`, `framework`, `herramienta` u `otro` (se muestra como «Análisis y metodologías»).
 - `level` (opcional): `basico`, `intermedio` o `avanzado`.
 
+### Experiencia y formación
+
+Añade un objeto a `src/content/experience.json`; se ordenan solos por fecha de inicio, de lo más reciente a lo más antiguo:
+
+```json
+{
+  "id": "empresa-puesto",
+  "type": "trabajo",
+  "title": "Analista de Sistemas",
+  "organization": "Empresa S.A.",
+  "start": "2027-01",
+  "description": "Qué hice, en una o dos frases."
+}
+```
+
+- `type`: `trabajo`, `educacion` o `curso`.
+- `start` y `end`: `YYYY-MM` (o `YYYY` si solo sabes el año). Sin `end` se muestra «Actualidad».
+
 ### El perfil
 
 `src/content/profile.json` contiene nombre, rol, frase, presentación (`summary`, un párrafo por elemento), correo y perfiles (`links`, con URL `https://` e icono `github`, `linkedin`, `email` o `web`). Para añadir una foto, guárdala en `src/assets/` y añade `"photo": "foto.webp"` y `"photoAlt": "…"`.

@@ -18,6 +18,7 @@ export const skillCategories = [
 ] as const;
 export const skillLevels = ["basico", "intermedio", "avanzado"] as const;
 export const linkIcons = ["github", "linkedin", "email", "web"] as const;
+export const experienceTypes = ["trabajo", "educacion", "curso"] as const;
 
 const text = z.string().trim().min(1, { error: "no puede estar vacío" });
 
@@ -90,6 +91,37 @@ const projects = defineCollection({
       }),
 });
 
+/** Fecha `YYYY-MM` o, si solo se conoce el año, `YYYY`. Se ordena como texto. */
+const yearMonth = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, {
+  error: "debe tener el formato YYYY-MM (p. ej. 2024-03) o YYYY",
+});
+
+const experience = defineCollection({
+  loader: file("src/content/experience.json"),
+  schema: z
+    .object({
+      id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, {
+        error: "debe ser un slug en minúsculas con guiones",
+      }),
+      type: z.enum(experienceTypes),
+      title: text,
+      organization: text,
+      start: yearMonth,
+      /** Sin `end` = actualidad. */
+      end: yearMonth.optional(),
+      description: text.optional(),
+    })
+    .refine(
+      (item) =>
+        !item.end ||
+        item.end.slice(0, 4) + (item.end.slice(4) || "-12") >= item.start,
+      {
+        error: 'no puede ser anterior a "start"',
+        path: ["end"],
+      },
+    ),
+});
+
 /** Perfil: un único objeto, validado con este esquema desde `src/lib/profile.ts`. */
 export const profileSchema = z
   .object({
@@ -117,4 +149,4 @@ export const profileSchema = z
     path: ["photoAlt"],
   });
 
-export const collections = { skills, projects };
+export const collections = { skills, projects, experience };

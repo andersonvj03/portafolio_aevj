@@ -7,7 +7,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 ## Tecnologías
 
 - **Lenguaje:** TypeScript (modo `strict`) para la lógica y los datos; HTML semántico y CSS.
-- **Framework / runtime:** [Astro](https://astro.build) como generador de sitio estático (Node 22 LTS solo para desarrollo y build). Astro genera HTML sin JavaScript en el cliente por defecto, lo que cumple *Simple y rápido*. JavaScript en el navegador solo donde aporte algo (p. ej. menú móvil).
+- **Framework / runtime:** [Astro](https://astro.build) como generador de sitio estático (Node 24 LTS solo para desarrollo y build; Astro exige Node ≥ 22.23.4 y solo versiones pares). Astro genera HTML sin JavaScript en el cliente por defecto, lo que cumple *Simple y rápido*. JavaScript en el navegador solo donde aporte algo (p. ej. menú móvil).
 - **Estilos:** CSS propio con variables (custom properties) y CSS scoped de los componentes de Astro. Sin frameworks CSS.
 - **Contenido:** Content Collections de Astro con archivos JSON/Markdown en `src/content/`, validados con esquemas Zod (feature 008).
 - **Base de datos:** no aplica. Todo el contenido vive en archivos del repositorio.
@@ -24,6 +24,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 - `src/components/` — una pieza por sección: `Header.astro`, `About.astro`, `Skills.astro`, `Projects.astro`, `ProjectCard.astro`, `Experience.astro`, `Footer.astro`, `Nav.astro`; y auxiliares `Icon.astro` (SVG en línea) y `SEO.astro` (metaetiquetas).
 - `src/lib/` — lógica de build sin UI: carga, orden y agrupación de datos (`profile.ts`, `skills.ts`, `projects.ts`, `experience.ts`, `skill-projects.ts`, `sections.ts`).
 - `src/content/` — datos editables: `profile.json`, `skills.json`, `projects/` (un archivo por proyecto), `experience.json`.
+- `src/types.ts` — tipos manuales del contenido durante la Fase 1 (features 002–006); la feature 008 los sustituye por tipos inferidos de los esquemas Zod.
 - `src/content.config.ts` — esquemas Zod de las colecciones de contenido (desde la feature 008; en la Fase 1 los JSON se importan directamente).
 - `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados), reset y estilos base.
 - `public/` — archivos servidos tal cual: favicon, imagen Open Graph, CV en PDF (si se agrega).
@@ -67,7 +68,7 @@ _Todo el contenido del portafolio sale de estos datos; agregar un proyecto o una
 - **Tipografía:** fuentes del sistema (`system-ui`) o como máximo una fuente web autoalojada en formato `woff2`; tamaño base ≥ 16px.
 - **Layout:** mobile-first, de una columna; se amplía con breakpoints en `48rem` (tableta) y `64rem` (computadora). Ancho máximo de contenido ~`72rem`. Grid/Flexbox para las tarjetas de proyecto.
 - **Movimiento:** animaciones discretas, desactivadas con `prefers-reduced-motion`.
-- **Imágenes:** con `<Image />` de Astro (formatos modernos, tamaños responsive, `loading="lazy"` fuera del primer pantallazo).
+- **Imágenes:** con `<Image />` o `<Picture />` de Astro (formatos modernos, tamaños responsive, `loading="lazy"` fuera del primer pantallazo).
 
 ## Límites duros
 

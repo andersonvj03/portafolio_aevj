@@ -11,7 +11,7 @@ Usar la acción oficial de Astro para GitHub Pages (`withastro/action`) en un wo
 1. Configurar `site` en `astro.config.mjs` (`https://<usuario>.github.io`) y `base` (`/<repo>`), salvo que el repositorio sea `<usuario>.github.io`, en cuyo caso `base` no se usa.
 2. Revisar que todas las rutas internas usen `import.meta.env.BASE_URL` o imports de Astro (no rutas absolutas fijas) — `BaseLayout.astro`, componentes con enlaces a `public/`.
 3. Crear `.github/workflows/deploy.yml` con dos jobs:
-   - `build`: checkout, `withastro/action` (Node 22), que instala, compila y sube el artefacto; añadir un paso previo `npm run check`.
+   - `build`: checkout, `withastro/action` (Node 24), que instala, compila y sube el artefacto; añadir un paso previo `npm run check`.
    - `deploy`: `actions/deploy-pages` con permisos `pages: write` e `id-token: write`.
 4. Disparadores: `push` a `main` y `workflow_dispatch`.
 5. En la configuración del repositorio en GitHub: *Settings → Pages → Source: GitHub Actions*.

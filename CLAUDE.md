@@ -3,7 +3,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 
 ## Stack
 - Lenguaje: TypeScript estricto, HTML semántico y CSS propio (variables CSS, sin frameworks CSS).
-- Framework / runtime: Astro (generador de sitio estático) con Node 22 LTS solo para desarrollo y build. Sin JavaScript en el cliente por defecto.
+- Framework / runtime: Astro (generador de sitio estático) con Node 24 LTS (Astro exige ≥ 22.23.4 y solo versiones pares) solo para desarrollo y build. Sin JavaScript en el cliente por defecto.
 - Contenido: archivos JSON en `src/content/`. Desde la feature 008 se validan con Content Collections y esquemas Zod; antes de eso se importan directamente.
 - Base de datos: no hay. Todo el contenido vive en el repositorio.
 - Tests: no hay suite de tests. Se valida con `npm run check`, revisión manual a 320px / 768px / 1440px y Lighthouse (objetivo ≥ 90 en cada categoría).
@@ -19,11 +19,14 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 ## Estructura del proyecto
 - `spec/constitution/` — misión, roadmap y tech stack: la fuente de verdad del proyecto.
 - `spec/features/NNN-nombre/` — una carpeta por feature con `spec.md`, `plan.md` y `tasks.md`.
+- `spec/features/NNN-nombre-feature/` — plantilla para crear features nuevas (no se modifica).
+- `.claude/skills/` — skills del proyecto: `verificar` (comando `/verificar`) y `frontend-design`.
 - `src/pages/index.astro` — la única página; compone encabezado, cuerpo y footer.
 - `src/layouts/` — `BaseLayout.astro` con `<html>`, `<head>` y estilos globales.
 - `src/components/` — un componente por sección (`Header`, `About`, `Skills`, `Projects`, `ProjectCard`, `Experience`, `Footer`, `Nav`) más los auxiliares `Icon` y `SEO`.
 - `src/lib/` — lógica que corre en el build: carga, orden, agrupación y validación de datos.
 - `src/content/` — contenido editable: `profile.json`, `skills.json`, `projects/` (un JSON por proyecto) y `experience.json`.
+- `src/types.ts` — tipos manuales del contenido durante la Fase 1; la feature 008 los sustituye por tipos inferidos de los esquemas.
 - `src/content.config.ts` — esquemas Zod del contenido (desde la feature 008).
 - `src/styles/global.css` — tokens de diseño, reset y estilos base.
 - `src/assets/` — imágenes optimizadas por Astro. `public/` — favicon, imagen Open Graph y `robots.txt`.
@@ -58,7 +61,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - Antes de escribir código, lee la `spec.md`, el `plan.md` y el `tasks.md` de la feature. Si no existen, créalos primero a partir de la plantilla.
 - Antes de una tarea no trivial, propón un plan y espera mi OK.
 - Marca `[x]` en `tasks.md` y en los criterios de aceptación de `spec.md` a medida que se cumplan.
-- Al terminar una feature: ejecuta `npm run check` y `npm run build`, cambia el estado en su `spec.md` a "implementado ✅", muévela a "Hecho" en el roadmap y actualiza `tech-stack.md` si cambiaron archivos, comandos o el modelo de datos.
+- Al terminar una feature: ejecuta `/verificar` (incluye `npm run check` y `npm run build`) y resuelve sus bloqueos; después cambia el estado en su `spec.md` a "implementado ✅", muévela a "Hecho" en el roadmap y actualiza `tech-stack.md` si cambiaron archivos, comandos o el modelo de datos.
 - Una tarea a la vez; al terminar, dime qué cambiaste para que lo revise.
 - Si no estás seguro al 80%, pregunta. No inventes.
 
@@ -68,3 +71,4 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - [`spec/constitution/tech-stack.md`](spec/constitution/tech-stack.md) — stack, modelo de datos, convenciones, estilo visual y límites duros (gana en caso de conflicto con este archivo).
 - [`spec/features/`](spec/features/) — especificación, plan y tareas de cada feature.
 - [Documentación de Astro](https://docs.astro.build) — consulta la versión instalada antes de usar APIs de contenido o imágenes.
+- Context7 (MCP, configurado en `.mcp.json`) — úsalo para consultar la documentación de Astro, Zod y TypeScript antes de usar sus APIs, indicando la versión instalada en `package.json`.

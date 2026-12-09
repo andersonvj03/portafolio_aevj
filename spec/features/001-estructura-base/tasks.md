@@ -5,7 +5,7 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [ ] Inicializar proyecto Astro (plantilla mínima, TypeScript `strict`).
 - [ ] Añadir scripts `dev`, `check`, `format`, `build`, `preview` en `package.json`.
 - [ ] Instalar y configurar `@astrojs/check`, `typescript`, `prettier`, `prettier-plugin-astro`.
-- [ ] Crear `.gitignore` (`node_modules/`, `dist/`, `.astro/`, `.env*`).
+- [x] Crear `.gitignore` (`node_modules/`, `dist/`, `.astro/`, `.env*`).
 - [ ] Crear `src/styles/global.css` con reset, tokens en `:root`, tipografía base y `.container`.
 - [ ] Crear `src/layouts/BaseLayout.astro` (`lang="es"`, charset, viewport, título, `<slot />`).
 - [ ] Crear `src/components/Header.astro` y `src/components/Footer.astro` vacíos.

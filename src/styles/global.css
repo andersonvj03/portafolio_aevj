@@ -46,6 +46,7 @@
   --content-max: 72rem;
   --measure: 65ch;
   --photo-size: 10rem;
+  --card-min: 18rem;
   --gutter: var(--space-4);
   --section-gap: var(--space-12);
 }
@@ -169,4 +170,17 @@ a {
 
 .section {
   padding-block: var(--section-gap);
+}
+
+/* Oculta visualmente un texto pero lo mantiene para lectores de pantalla. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

@@ -3,18 +3,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import About from "../components/About.astro";
 import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
 import Footer from "../components/Footer.astro";
 import profile from "../content/profile.json";
 import skillsData from "../content/skills.json";
 import { sections } from "../lib/sections";
+import { getProjects } from "../lib/projects";
 import { groupByCategory, parseSkills } from "../lib/skills";
 import type { Profile } from "../types";
 
 const { name, role, tagline, summary, photo, photoAlt }: Profile = profile;
-const skillGroups = groupByCategory(parseSkills(skillsData));
+const skills = parseSkills(skillsData);
+const skillGroups = groupByCategory(skills);
+const projects = await getProjects(new Set(skills.map((skill) => skill.name)));
 
-// Secciones aún vacías; su contenido llega en las features 005 y 009.
-const pendingSections = [sections.projects, sections.experience];
+// Secciones aún vacías; su contenido llega en la feature 009.
+const pendingSections = [sections.experience];
 ---
 
 <BaseLayout title={name}>
@@ -27,6 +31,7 @@ const pendingSections = [sections.projects, sections.experience];
       photoAlt={photoAlt}
     />
     <Skills section={sections.skills} groups={skillGroups} />
+    <Projects section={sections.projects} projects={projects} />
     {pendingSections.map(({ id }) => (
       <section id={id} class="section">
         <div class="container" />

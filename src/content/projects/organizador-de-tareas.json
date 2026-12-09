@@ -1,0 +1,10 @@
+{
+  "title": "Organizador de tareas",
+  "slug": "organizador-de-tareas",
+  "summary": "Página web para registrar tareas por materia, con fecha, hora y tipo, y verlas como tarjetas.",
+  "contribution": "Desarrollé la interfaz en HTML y CSS y la lógica en JavaScript: formulario que valida los campos vacíos y crea las tarjetas en el DOM.",
+  "technologies": ["HTML", "CSS", "JavaScript"],
+  "repoUrl": "https://github.com/andersonvj03/Organizador-De-Tareas",
+  "featured": false,
+  "order": 2
+}

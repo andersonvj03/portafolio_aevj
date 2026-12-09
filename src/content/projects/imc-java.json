@@ -1,0 +1,10 @@
+{
+  "title": "IMC en Java",
+  "slug": "imc-java",
+  "summary": "Aplicación de escritorio que calcula el índice de masa corporal a partir de la altura y el peso.",
+  "contribution": "Construí la interfaz con Java Swing y la lógica del cálculo: clasifica el resultado por rangos de peso e impide introducir letras.",
+  "technologies": ["Java"],
+  "repoUrl": "https://github.com/andersonvj03/IMC-JAVA",
+  "featured": false,
+  "order": 4
+}

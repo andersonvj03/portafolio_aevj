@@ -24,6 +24,13 @@ Centralizar todas las metaetiquetas en un componente `SEO.astro` usado por `Base
 - **Sin sitemap** — una sola página; se evita la integración `@astrojs/sitemap` hasta que haya más páginas.
 - **JSON-LD `Person`** — ayuda a que los buscadores asocien el sitio con mi nombre y mis perfiles.
 
+## Notas de implementación
+
+- `og:type` es `profile` (página personal); `og:locale` `es_ES`.
+- La imagen OG, los favicons PNG y el `apple-touch-icon` se generaron con un script de Python (Pillow) en el directorio temporal, no en el proyecto; el `favicon.svg` es un SVG escrito a mano con el mismo diseño (iniciales «AV» en amarillo sobre gris oscuro).
+- `robots.txt` no es efectivo en un sitio de proyecto de GitHub Pages (solo cuenta el de la raíz del dominio); se incluye para un futuro dominio propio.
+- El `<title>` sale ahora de `SEO.astro` («Nombre — Rol»); `BaseLayout` recibe el perfil completo en lugar de `title`.
+
 ## Riesgos
 
 - **Caché de vistas previas en LinkedIn** — tras cambiar la imagen, forzar la actualización con el Post Inspector.

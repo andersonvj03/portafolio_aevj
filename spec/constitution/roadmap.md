@@ -27,7 +27,7 @@ _Features completadas, en orden de implementación._
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **014 · SEO y vista previa al compartir** — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
+1. **014 · SEO y vista previa al compartir** _(en curso: falta Lighthouse SEO y el Post Inspector de LinkedIn)_ — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
 
 ## Planificado 🗺️
 

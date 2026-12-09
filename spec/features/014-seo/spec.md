@@ -12,13 +12,13 @@ El enlace del portafolio se compartirá sobre todo en LinkedIn, en mensajes a re
 
 ## Criterios de aceptación
 
-- [ ] La página tiene `<title>` ("Nombre — Rol") y `<meta name="description">` generados desde `profile.json`.
-- [ ] Hay `<link rel="canonical">` con la URL pública.
-- [ ] Existen las etiquetas Open Graph (`og:title`, `og:description`, `og:image`, `og:url`, `og:type`, `og:locale="es_ES"`) y Twitter Card (`summary_large_image`).
-- [ ] La imagen de vista previa mide 1200×630 px, pesa < 300 KB y se sirve con URL absoluta.
-- [ ] Hay favicon en SVG con alternativa PNG y `apple-touch-icon`.
-- [ ] Existe `robots.txt` que permite la indexación.
-- [ ] Hay datos estructurados JSON-LD de tipo `Person` con nombre, rol, URL y perfiles (`sameAs`).
+- [x] La página tiene `<title>` ("Nombre — Rol") y `<meta name="description">` generados desde `profile.json`.
+- [x] Hay `<link rel="canonical">` con la URL pública.
+- [x] Existen las etiquetas Open Graph (`og:title`, `og:description`, `og:image`, `og:url`, `og:type`, `og:locale="es_ES"`) y Twitter Card (`summary_large_image`).
+- [x] La imagen de vista previa mide 1200×630 px, pesa < 300 KB y se sirve con URL absoluta.
+- [x] Hay favicon en SVG con alternativa PNG y `apple-touch-icon`.
+- [x] Existe `robots.txt` que permite la indexación.
+- [x] Hay datos estructurados JSON-LD de tipo `Person` con nombre, rol, URL y perfiles (`sameAs`).
 - [ ] La vista previa se ve correctamente en el inspector de publicaciones de LinkedIn y en un validador de Open Graph.
 - [ ] Lighthouse SEO ≥ 90.
 

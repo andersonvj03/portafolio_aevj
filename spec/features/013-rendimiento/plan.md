@@ -19,7 +19,7 @@ Medir primero (Lighthouse en la URL publicada y en `npm run preview`) y corregir
 
 ## Decisiones
 
-- **Medir antes de optimizar** — evita complejidad innecesaria (*Simple y rápido*).
+- **Medir antes de optimizar** — evita complejidad innecesaria (_Simple y rápido_).
 - **Optimización de imágenes de Astro** — incluida en el framework; se descartan servicios externos de imágenes.
 - **Presupuesto de 500 KB** — límite concreto y verificable para un sitio de una página con varias capturas.
 

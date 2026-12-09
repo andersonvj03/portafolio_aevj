@@ -11,7 +11,7 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [ ] Abrir la URL pública y revisar la consola: sin 404.
 - [ ] Probar que un `check` fallido no publica.
 - [ ] Documentar la URL y los comandos en `README.md`.
-- [ ] Actualizar *Despliegue* en `../../constitution/tech-stack.md` con la URL.
+- [ ] Actualizar _Despliegue_ en `../../constitution/tech-stack.md` con la URL.
 - [ ] Validar contra los criterios de aceptación de `spec.md`.
 - [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
 

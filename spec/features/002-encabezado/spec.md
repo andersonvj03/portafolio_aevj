@@ -8,7 +8,7 @@ Muestra en la parte superior de la página mi **nombre** de forma destacada junt
 
 ## Por qué
 
-La misión define el encabezado como la primera pieza del producto y el principio *Claridad primero* exige que el nombre sea visible de un vistazo. Un reclutador debe saber en segundos de quién es el portafolio y a qué se dedica.
+La misión define el encabezado como la primera pieza del producto y el principio _Claridad primero_ exige que el nombre sea visible de un vistazo. Un reclutador debe saber en segundos de quién es el portafolio y a qué se dedica.
 
 ## Criterios de aceptación
 

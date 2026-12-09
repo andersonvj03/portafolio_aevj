@@ -11,7 +11,7 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [ ] Probar un elemento sin `end` ("Actualidad") y uno sin `description`.
 - [ ] Probar que un `type` o fecha inválidos rompen el build.
 - [ ] Comprobar a 320px, 768px y 1440px.
-- [ ] Actualizar *Modelo de datos* en `../../constitution/tech-stack.md` si cambió algún campo.
+- [ ] Actualizar _Modelo de datos_ en `../../constitution/tech-stack.md` si cambió algún campo.
 - [ ] Ejecutar `npm run check` y `npm run build`.
 - [ ] Validar contra los criterios de aceptación de `spec.md`.
 - [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.

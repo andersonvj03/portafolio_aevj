@@ -8,7 +8,7 @@ Conecta las habilidades con los proyectos que las demuestran. Junto a cada habil
 
 ## Por qué
 
-Es la aplicación directa de *Mostrar, no solo decir*: cada habilidad importante debe respaldarse con un trabajo concreto. Permite a un reclutador que busca una tecnología concreta ver al instante dónde la he aplicado.
+Es la aplicación directa de _Mostrar, no solo decir_: cada habilidad importante debe respaldarse con un trabajo concreto. Permite a un reclutador que busca una tecnología concreta ver al instante dónde la he aplicado.
 
 ## Criterios de aceptación
 

@@ -4,11 +4,11 @@ _Cómo se implementa lo descrito en `spec.md`. Debe respetar la `constitution/`.
 
 ## Enfoque
 
-Inicializar un proyecto Astro mínimo (plantilla vacía) con TypeScript estricto y crear el layout base con HTML semántico y CSS propio basado en tokens. Todo es estático y sin JavaScript en el cliente, en línea con *Simple y rápido* y con el tech stack.
+Inicializar un proyecto Astro mínimo (plantilla vacía) con TypeScript estricto y crear el layout base con HTML semántico y CSS propio basado en tokens. Todo es estático y sin JavaScript en el cliente, en línea con _Simple y rápido_ y con el tech stack.
 
 ## Implementación
 
-1. Inicializar el proyecto con `npm create astro@latest` (plantilla *minimal*, TypeScript *strict*) en la raíz del repositorio — `package.json`, `astro.config.mjs`, `tsconfig.json`.
+1. Inicializar el proyecto con `npm create astro@latest` (plantilla _minimal_, TypeScript _strict_) en la raíz del repositorio — `package.json`, `astro.config.mjs`, `tsconfig.json`.
 2. Añadir los scripts `dev`, `check`, `format`, `build` y `preview` en `package.json`; instalar `@astrojs/check`, `typescript`, `prettier` y `prettier-plugin-astro` como dependencias de desarrollo — `.prettierrc`.
 3. Crear `src/styles/global.css` con: reset mínimo, tokens en `:root` (`--color-bg`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-accent`, `--font-sans`, `--font-size-*`, `--space-*`, `--radius`, `--content-max`) y estilos base de tipografía (tamaño base 16px, `system-ui`).
 4. Crear `src/layouts/BaseLayout.astro` con `<html lang="es">`, `<head>` (charset, viewport, título por prop) e import de `global.css`; un `<slot />` en el `<body>`.

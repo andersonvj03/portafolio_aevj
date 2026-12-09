@@ -8,7 +8,7 @@ Añade la sección **"Habilidades"**, donde el visitante ve de un vistazo las te
 
 ## Por qué
 
-Es una de las primeras cosas que busca un reclutador. El principio *Claridad primero* pide que las habilidades sean fáciles de identificar, y agruparlas permite escanearlas rápido en lugar de leer una lista larga.
+Es una de las primeras cosas que busca un reclutador. El principio _Claridad primero_ pide que las habilidades sean fáciles de identificar, y agruparlas permite escanearlas rápido en lugar de leer una lista larga.
 
 ## Criterios de aceptación
 

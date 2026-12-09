@@ -8,7 +8,7 @@ Formaliza todo el contenido del portafolio (perfil, habilidades, proyectos y, m�
 
 ## Por qué
 
-Es el principio *Fácil de mantener* de la misión: agregar un proyecto o habilidad nueva debe ser sencillo, sin rehacer la página. En la Fase 1 los datos se importan directamente y las reglas se comprueban a mano; esta feature las centraliza en esquemas para que el portafolio se pueda actualizar con confianza.
+Es el principio _Fácil de mantener_ de la misión: agregar un proyecto o habilidad nueva debe ser sencillo, sin rehacer la página. En la Fase 1 los datos se importan directamente y las reglas se comprueban a mano; esta feature las centraliza en esquemas para que el portafolio se pueda actualizar con confianza.
 
 ## Criterios de aceptación
 

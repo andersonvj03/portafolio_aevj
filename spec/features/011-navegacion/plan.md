@@ -17,9 +17,9 @@ Una barra de navegación `position: sticky` con anclas a los `id` de las seccion
 
 ## Decisiones
 
-- **Sin menú hamburguesa** — con 5 enlaces cortos caben en móvil; evita JavaScript y un paso extra para el usuario (*Simple y rápido*). Se descarta el menú desplegable.
+- **Sin menú hamburguesa** — con 5 enlaces cortos caben en móvil; evita JavaScript y un paso extra para el usuario (_Simple y rápido_). Se descarta el menú desplegable.
 - **Desplazamiento suave con CSS** — sin librerías ni scripts.
-- **Lista de secciones centralizada** — añadir una sección nueva solo requiere tocar un lugar (*Fácil de mantener*).
+- **Lista de secciones centralizada** — añadir una sección nueva solo requiere tocar un lugar (_Fácil de mantener_).
 
 ## Riesgos
 

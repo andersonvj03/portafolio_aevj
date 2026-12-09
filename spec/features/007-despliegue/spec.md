@@ -8,7 +8,7 @@ Publica el portafolio en **GitHub Pages** con una URL pública. Cada vez que se 
 
 ## Por qué
 
-Cierra la Fase 1 (MVP): sin URL pública, ni reclutadores ni clientes pueden ver el portafolio. Automatizar el despliegue cumple *Fácil de mantener*: actualizar el sitio es solo hacer push.
+Cierra la Fase 1 (MVP): sin URL pública, ni reclutadores ni clientes pueden ver el portafolio. Automatizar el despliegue cumple _Fácil de mantener_: actualizar el sitio es solo hacer push.
 
 ## Criterios de aceptación
 

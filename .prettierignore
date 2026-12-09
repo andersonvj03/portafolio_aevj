@@ -1,0 +1,7 @@
+# Generados
+package-lock.json
+dist/
+.astro/
+
+# Plantilla de features: no se modifica
+spec/features/NNN-nombre-feature/

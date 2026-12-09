@@ -21,6 +21,13 @@ Calcular en el build un índice `habilidad → proyectos` a partir de `projects[
 - **Error si la tecnología no existe, aviso si la habilidad no tiene proyecto** — lo primero es un error de datos; lo segundo puede ser legítimo (p. ej. una herramienta sin proyecto público).
 - **Anclas + `:target`** — sin JavaScript, funciona en cualquier navegador; se descartan pop-ups o tooltips interactivos.
 
+## Notas de implementación
+
+- La comprobación «tecnología existente en `skills.json`» se trasladó de `projects.ts` a `buildSkillIndex()`, que es quien cruza ambas colecciones.
+- Los enlaces «Usado en» son en línea (no `inline-block`) para que la coma no se separe del nombre del proyecto; el interlineado (`--line-height-loose`) les da altura táctil.
+- La transición del resaltado `:target` está dentro de `@media (prefers-reduced-motion: no-preference)`; el aviso de `/verificar` sobre animaciones queda justificado por eso.
+- Con los proyectos actuales, 22 habilidades no tienen proyecto (aviso en el build); se reducirá al añadir los proyectos del CV.
+
 ## Riesgos
 
 - **Sección de habilidades recargada** — mostrar los enlaces de forma compacta y con tipografía secundaria.

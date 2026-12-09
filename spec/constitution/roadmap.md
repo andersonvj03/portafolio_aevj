@@ -18,12 +18,13 @@ _Features completadas, en orden de implementación._
 8. **008 · Contenido desde datos** — habilidades, proyectos y experiencia definidos en archivos de datos (p. ej. JSON/Markdown) para agregar o editar sin tocar el maquetado. _(Fácil de mantener)_ → `features/008-contenido-datos/`
 9. **009 · Formación y experiencia** — línea de tiempo con estudios, cursos y experiencia laboral que respaldan las habilidades. → `features/009-formacion-experiencia/`
 10. **015 · Paleta de colores** — tema oscuro con gris oscuro, gris claro y amarillo de acento, con contraste AA. → `features/015-paleta-colores/`
+11. **010 · Vínculo habilidad ↔ proyecto** — cada habilidad importante enlaza a los proyectos que la demuestran. _(Mostrar, no solo decir)_ → `features/010-habilidad-proyecto/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **010 · Vínculo habilidad ↔ proyecto** — cada habilidad importante enlaza a los proyectos que la demuestran. _(Mostrar, no solo decir)_ → `features/010-habilidad-proyecto/`
+1. **011 · Navegación interna** — menú con enlaces a cada sección y desplazamiento suave; usable en móvil. → `features/011-navegacion/`
 
 ## Planificado 🗺️
 
@@ -36,8 +37,6 @@ _Objetivo: que un visitante sepa quién soy, qué sé hacer y cómo contactarme.
 ### Fase 2 — Credibilidad y mantenimiento
 
 _Objetivo: respaldar lo que digo y que actualizar el portafolio sea sencillo._
-
-11. **011 · Navegación interna** — menú con enlaces a cada sección y desplazamiento suave; usable en móvil. → `features/011-navegacion/`
 
 ### Fase 3 — Calidad y pulido
 

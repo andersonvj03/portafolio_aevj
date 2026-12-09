@@ -10,13 +10,15 @@ import { sections } from "../lib/sections";
 import { getExperience } from "../lib/experience";
 import { getProfile } from "../lib/profile";
 import { getProjects } from "../lib/projects";
+import { buildSkillIndex } from "../lib/skill-projects";
 import { getSkills, groupByCategory } from "../lib/skills";
 
 const { name, role, tagline, summary, photo, photoAlt, email, links } =
   getProfile();
 const skills = await getSkills();
 const skillGroups = groupByCategory(skills);
-const projects = await getProjects(new Set(skills.map((skill) => skill.name)));
+const projects = await getProjects();
+const skillUsage = buildSkillIndex(skills, projects);
 
 const experience = await getExperience();
 ---
@@ -30,7 +32,7 @@ const experience = await getExperience();
       photo={photo}
       photoAlt={photoAlt}
     />
-    <Skills section={sections.skills} groups={skillGroups} />
+    <Skills section={sections.skills} groups={skillGroups} usage={skillUsage} />
     <Projects section={sections.projects} projects={projects} />
     <Experience section={sections.experience} items={experience} />
   </main>

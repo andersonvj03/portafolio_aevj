@@ -1,13 +1,16 @@
 ---
 import { levelLabels, type SkillGroup } from "../lib/skills";
 import type { Section } from "../lib/sections";
+import { usedInLabel, type ProjectRef } from "../lib/skill-projects";
 
 interface Props {
   section: Section;
   groups: SkillGroup[];
+  /** Proyectos que usan cada habilidad (por `name`). */
+  usage: Map<string, ProjectRef[]>;
 }
 
-const { section, groups } = Astro.props;
+const { section, groups, usage } = Astro.props;
 
 const headingId = `${section.id}-titulo`;
 ---
@@ -24,9 +27,22 @@ const headingId = `${section.id}-titulo`;
             <ul class="chips" aria-labelledby={groupId}>
               {group.skills.map((skill) => (
                 <li class="chip">
-                  {skill.name}
-                  {skill.level && (
-                    <span class="level"> ({levelLabels[skill.level]})</span>
+                  <span class="skill-name">
+                    {skill.name}
+                    {skill.level && (
+                      <span class="level"> ({levelLabels[skill.level]})</span>
+                    )}
+                  </span>
+                  {(usage.get(skill.name) ?? []).length > 0 && (
+                    <span class="used-in">
+                      <span class="used-in-label">{usedInLabel}</span>{" "}
+                      {usage.get(skill.name)?.map((ref, index) => (
+                        <>
+                          {index > 0 && ", "}
+                          <a href={`#${ref.anchor}`}>{ref.title}</a>
+                        </>
+                      ))}
+                    </span>
                   )}
                 </li>
               ))}
@@ -52,6 +68,7 @@ const headingId = `${section.id}-titulo`;
     margin-top: var(--space-3);
     padding: 0;
     list-style: none;
+    align-items: flex-start;
   }
 
   .chip {
@@ -65,6 +82,26 @@ const headingId = `${section.id}-titulo`;
 
   .level {
     color: var(--color-text-muted);
+  }
+
+  .chip:has(.used-in) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .skill-name {
+    font-weight: 600;
+  }
+
+  .used-in {
+    color: var(--color-text-muted);
+  }
+
+  /* Enlaces en línea (no inline-block) para que la coma no se separe del nombre;
+     el interlineado amplio les da altura táctil. */
+  .used-in {
+    line-height: var(--line-height-loose);
   }
 
   @media (min-width: 64rem) {

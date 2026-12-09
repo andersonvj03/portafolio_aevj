@@ -25,6 +25,8 @@
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
   --font-size-3xl: 2.75rem;
+  /* Nombre del encabezado: fluido entre celular (2rem) y computadora (4rem) */
+  --font-size-display: clamp(2rem, 1.25rem + 4vw, 4rem);
   --line-height-tight: 1.2;
   --line-height-base: 1.6;
 
@@ -42,6 +44,7 @@
   --radius: 0.5rem;
   --border-width: 1px;
   --content-max: 72rem;
+  --measure: 65ch;
   --gutter: var(--space-4);
   --section-gap: var(--space-12);
 }

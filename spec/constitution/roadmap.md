@@ -9,12 +9,13 @@ _Derivado de la [misión](mission.md): un portafolio con **encabezado**, **cuerp
 _Features completadas, en orden de implementación._
 
 1. **001 · Estructura base y layout responsive** — esqueleto de la página con las tres piezas (encabezado, cuerpo, footer), estilos base y comportamiento responsive en celular, tableta y computadora. → `features/001-estructura-base/`
+2. **002 · Encabezado** — nombre destacado y rol/título profesional como primera impresión; establece la identidad del sitio. _(Claridad primero)_ → `features/002-encabezado/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **002 · Encabezado** — nombre destacado y rol/título profesional como primera impresión; establece la identidad del sitio. _(Claridad primero)_ → `features/002-encabezado/`
+1. **003 · Presentación personal** — sección "Sobre mí" breve: quién soy, qué hago y qué busco. → `features/003-sobre-mi/`
 
 ## Planificado 🗺️
 
@@ -24,7 +25,6 @@ _Orden previsto. Cada feature entrega valor visible por sí sola y respeta los p
 
 _Objetivo: que un visitante sepa quién soy, qué sé hacer y cómo contactarme._
 
-3. **003 · Presentación personal** — sección "Sobre mí" breve: quién soy, qué hago y qué busco. → `features/003-sobre-mi/`
 4. **004 · Habilidades** — listado de habilidades agrupado por categoría (lenguajes, frameworks, herramientas), fácil de identificar de un vistazo. → `features/004-habilidades/`
 5. **005 · Proyectos y trabajos** — tarjetas de proyecto con descripción breve, qué aporté, tecnologías usadas y enlaces (demo, repositorio, captura). _(Mostrar, no solo decir)_ → `features/005-proyectos/`
 6. **006 · Footer de contacto** — correo y enlaces a GitHub, LinkedIn y otros perfiles, accesibles desde cualquier punto de la página. → `features/006-footer-contacto/`

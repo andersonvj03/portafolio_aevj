@@ -1,16 +1,52 @@
 ---
-// Encabezado del sitio. El nombre y el rol llegan en la feature 002.
+import type { Profile } from "../types";
+
+type Props = Pick<Profile, "name" | "role" | "tagline">;
+
+const { name, role, tagline } = Astro.props;
 ---
 
 <header class="site-header">
   <div class="container">
-    <slot />
+    <h1 class="name">{name}</h1>
+    <p class="role">{role}</p>
+    {tagline && <p class="tagline">{tagline}</p>}
   </div>
 </header>
 
 <style>
   .site-header {
-    padding-block: var(--space-8);
+    padding-block: var(--space-12);
+    background-color: var(--color-surface);
     border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  .name {
+    font-size: var(--font-size-display);
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .role {
+    margin-top: var(--space-2);
+    color: var(--color-accent);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+  }
+
+  .tagline {
+    margin-top: var(--space-4);
+    max-width: var(--measure);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .site-header {
+      padding-block: var(--space-16);
+    }
+
+    .role {
+      font-size: var(--font-size-xl);
+    }
   }
 </style>

@@ -2,16 +2,17 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import profile from "../content/profile.json";
+import type { Profile } from "../types";
 
-// Provisional: la feature 002 lo sustituye por el nombre de profile.json.
-const pageTitle = "Portafolio";
+const { name, role, tagline }: Profile = profile;
 
 // Secciones del cuerpo, en orden. Su contenido llega en las features 003–005 y 009.
 const sectionIds = ["sobre-mi", "habilidades", "proyectos", "experiencia"];
 ---
 
-<BaseLayout title={pageTitle}>
-  <Header />
+<BaseLayout title={name}>
+  <Header name={name} role={role} tagline={tagline} />
   <main>
     {sectionIds.map((id) => (
       <section id={id} class="section">

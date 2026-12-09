@@ -26,7 +26,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 - `src/content/` — datos editables: `profile.json`, `skills.json`, `projects/` (un archivo por proyecto), `experience.json`.
 - `src/types.ts` — tipos manuales del contenido durante la Fase 1 (features 002–006); la feature 008 los sustituye por tipos inferidos de los esquemas Zod.
 - `src/content.config.ts` — esquemas Zod de las colecciones de contenido (desde la feature 008; en la Fase 1 los JSON se importan directamente).
-- `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados, `--gutter`, `--section-gap`, `--border-width`), reset, estilos base y utilidades `.container` y `.section`. Es el único archivo con valores fijos; los breakpoints se escriben literales porque los media queries no admiten variables.
+- `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados, `--gutter`, `--section-gap`, `--border-width`, `--font-size-display` fluido con `clamp()`, `--measure` para la longitud de línea), reset, estilos base y utilidades `.container` y `.section`. Es el único archivo con valores fijos; los breakpoints se escriben literales porque los media queries no admiten variables.
 - `public/` — archivos servidos tal cual: favicon, imagen Open Graph, CV en PDF (si se agrega).
 - `src/assets/` — imágenes de proyectos, optimizadas por Astro en el build.
 - `.github/workflows/deploy.yml` — build y despliegue a GitHub Pages.

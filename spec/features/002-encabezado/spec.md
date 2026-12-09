@@ -1,6 +1,6 @@
 # 002 · Encabezado
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,13 +12,13 @@ La misión define el encabezado como la primera pieza del producto y el principi
 
 ## Criterios de aceptación
 
-- [ ] El nombre se muestra como el único `<h1>` de la página.
-- [ ] El rol profesional aparece justo debajo del nombre.
-- [ ] Nombre y rol se leen de `src/content/profile.json`; el componente no contiene texto fijo.
-- [ ] El encabezado es visible sin hacer scroll en celular (375×667), tableta y computadora.
-- [ ] El texto del nombre escala de forma fluida y nunca se desborda ni se corta a 320px.
-- [ ] El contraste del texto cumple WCAG AA.
-- [ ] Si falta la frase opcional, el encabezado se ve correcto sin dejar huecos.
+- [x] El nombre se muestra como el único `<h1>` de la página.
+- [x] El rol profesional aparece justo debajo del nombre.
+- [x] Nombre y rol se leen de `src/content/profile.json`; el componente no contiene texto fijo.
+- [x] El encabezado es visible sin hacer scroll en celular (375×667), tableta y computadora.
+- [x] El texto del nombre escala de forma fluida y nunca se desborda ni se corta a 320px.
+- [x] El contraste del texto cumple WCAG AA.
+- [x] Si falta la frase opcional, el encabezado se ve correcto sin dejar huecos.
 
 ## Fuera de alcance
 

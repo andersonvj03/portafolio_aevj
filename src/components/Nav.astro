@@ -26,11 +26,19 @@ const { name } = Astro.props;
 
 <style>
   .site-nav {
-    position: sticky;
-    top: 0;
     z-index: 1;
     background-color: var(--color-surface);
     border-bottom: var(--border-width) solid var(--color-border);
+  }
+
+  /* Fijo al hacer scroll solo si hay alto suficiente. `em` en la media query sigue al
+     tamaño de texto del navegador: con texto ampliado o en un móvil apaisado el menú
+     se queda arriba en lugar de ocupar media pantalla (WCAG 1.4.4 / 1.4.10). */
+  @media (min-height: 30em) {
+    .site-nav {
+      position: sticky;
+      top: 0;
+    }
   }
 
   .inner {

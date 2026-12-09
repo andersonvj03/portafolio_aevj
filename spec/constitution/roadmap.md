@@ -25,7 +25,7 @@ _Features completadas, en orden de implementación._
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **012 · Accesibilidad** — HTML semántico, contraste adecuado, textos alternativos, navegación por teclado. _(Se ve bien en cualquier dispositivo)_ → `features/012-accesibilidad/`
+1. **012 · Accesibilidad** _(en curso: falta Lighthouse y la prueba con Orca)_ — HTML semántico, contraste adecuado, textos alternativos, navegación por teclado. _(Se ve bien en cualquier dispositivo)_ → `features/012-accesibilidad/`
 
 ## Planificado 🗺️
 

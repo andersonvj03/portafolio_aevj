@@ -101,9 +101,18 @@ html {
 }
 
 /* Que el menú sticky no tape el título de la sección destino. */
-section[id],
-footer[id] {
-  scroll-margin-top: var(--nav-height);
+/* Solo cuando el menú es sticky (misma condición que en Nav.astro). */
+@media (min-height: 30em) {
+  main[id],
+  section[id],
+  footer[id] {
+    scroll-margin-top: var(--nav-height);
+  }
+}
+
+/* <main> recibe el foco desde «Saltar al contenido» (tabindex="-1"): sin contorno. */
+main:focus {
+  outline: none;
 }
 
 img,
@@ -208,4 +217,26 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* «Saltar al contenido»: fuera de la vista hasta recibir foco con el teclado. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--color-text);
 }

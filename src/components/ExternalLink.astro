@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { a11yLabels } from "../lib/a11y";
+
+type Props = Omit<HTMLAttributes<"a">, "target" | "rel"> & { href: string };
+
+// `rest` incluye `class` y el atributo de ámbito de los estilos del componente padre.
+const { href, ...rest } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" {...rest}>
+  <slot />
+  <span class="visually-hidden">{a11yLabels.newTab}</span>
+</a>

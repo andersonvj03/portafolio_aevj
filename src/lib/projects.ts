@@ -15,10 +15,10 @@ export const projectLabels = {
 
 /**
  * Devuelve los proyectos validados y ordenados (destacados primero, luego por `order`).
- * Además de los esquemas, comprueba lo que cruza archivos o colecciones:
- * `slug` = nombre del archivo, `order` único y tecnologías existentes en `skills.json`.
+ * Además de los esquemas, comprueba lo que cruza archivos: `slug` = nombre del archivo
+ * y `order` único. Que cada tecnología exista en `skills.json` lo valida `buildSkillIndex()`.
  */
-export async function getProjects(skillNames: Set<string>): Promise<Project[]> {
+export async function getProjects(): Promise<Project[]> {
   const entries = await getCollection("projects");
   const orders = new Map<number, string>();
 
@@ -39,13 +39,6 @@ export async function getProjects(skillNames: Set<string>): Promise<Project[]> {
       throw new Error(`${where} → order: ${data.order} ya lo usa "${other}".`);
     }
     orders.set(data.order, data.slug);
-    for (const tech of data.technologies) {
-      if (!skillNames.has(tech)) {
-        throw new Error(
-          `${where} → technologies: "${tech}" no coincide con ningún "name" de src/content/skills.json.`,
-        );
-      }
-    }
   }
 
   return entries

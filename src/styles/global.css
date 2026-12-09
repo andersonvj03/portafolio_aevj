@@ -33,6 +33,7 @@
   --font-size-display: clamp(2rem, 1.25rem + 4vw, 4rem);
   --line-height-tight: 1.2;
   --line-height-base: 1.6;
+  --line-height-loose: 1.9;
 
   /* Espaciados */
   --space-1: 0.25rem;

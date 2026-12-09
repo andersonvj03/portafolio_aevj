@@ -22,12 +22,13 @@ _Features completadas, en orden de implementación._
 12. **011 · Navegación interna** — menú con enlaces a cada sección y desplazamiento suave; usable en móvil. → `features/011-navegacion/`
 13. **012 · Accesibilidad** — HTML semántico, contraste adecuado, textos alternativos, navegación por teclado. _(Se ve bien en cualquier dispositivo)_ → `features/012-accesibilidad/`
 14. **013 · Rendimiento** — imágenes optimizadas, carga diferida y verificación con Lighthouse. _(Simple y rápido)_ → `features/013-rendimiento/`
+15. **014 · SEO y vista previa al compartir** — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **014 · SEO y vista previa al compartir** _(en curso: falta Lighthouse SEO y el Post Inspector de LinkedIn)_ — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
+_Todas las features planificadas (Fases 1–3) están hechas. Lo siguiente sale del backlog o de nuevos proyectos para la sección de proyectos._
 
 ## Planificado 🗺️
 

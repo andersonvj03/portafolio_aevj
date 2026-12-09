@@ -9,13 +9,13 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [x] Crear `favicon.svg`, `favicon.png` y `apple-touch-icon.png`.
 - [x] Crear `public/robots.txt`. _(En GitHub Pages de proyecto queda en `/portafolio_aevj/robots.txt` y los buscadores solo leen el de la raíz; sin él la indexación ya está permitida. Útil si se pasa a dominio propio.)_
 - [x] Usar `<SEO />` en `BaseLayout.astro`.
-- [ ] Desplegar y validar con el Post Inspector de LinkedIn. _(Desplegado; el inspector exige sesión de LinkedIn: pendiente del autor.)_
+- [x] Desplegar y validar con el Post Inspector de LinkedIn. _(Ejecutado por el autor: la tarjeta muestra la imagen, el título y la descripción. Marca «No author found» y «No publication date found», que no aplican a una página de perfil.)_
 - [x] Validar Open Graph y JSON-LD con sus validadores. _(validator.schema.org: `Person` con 0 errores y 0 advertencias. opengraph.xyz: 0 errores, 11 correctas, 2 sugerencias: añadir llamada a la acción a la imagen y descripción de ~125 caracteres para redes.)_
-- [ ] Lighthouse SEO ≥ 90. _(Antes: 90 por falta de metadescripción, ya añadida; pendiente de volver a medir en PageSpeed.)_
+- [x] Lighthouse SEO ≥ 90. _(PageSpeed móvil, ejecutado por el autor: Rendimiento 100, Accesibilidad 100, Prácticas recomendadas 100, SEO 100; LCP 0,9 s, CLS 0.)_
 - [x] Actualizar `../../constitution/tech-stack.md` (archivos clave y modelo de datos).
 - [x] Ejecutar `npm run check` y `npm run build`.
-- [ ] Validar contra los criterios de aceptación de `spec.md`.
-- [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
+- [x] Validar contra los criterios de aceptación de `spec.md`.
+- [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
 
 ## Mantenimiento (checklist recurrente)
 

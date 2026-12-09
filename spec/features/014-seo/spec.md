@@ -1,6 +1,6 @@
 # 014 · SEO y vista previa al compartir
 
-**Estado:** en curso
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -19,8 +19,8 @@ El enlace del portafolio se compartirá sobre todo en LinkedIn, en mensajes a re
 - [x] Hay favicon en SVG con alternativa PNG y `apple-touch-icon`.
 - [x] Existe `robots.txt` que permite la indexación.
 - [x] Hay datos estructurados JSON-LD de tipo `Person` con nombre, rol, URL y perfiles (`sameAs`).
-- [ ] La vista previa se ve correctamente en el inspector de publicaciones de LinkedIn y en un validador de Open Graph.
-- [ ] Lighthouse SEO ≥ 90.
+- [x] La vista previa se ve correctamente en el inspector de publicaciones de LinkedIn y en un validador de Open Graph.
+- [x] Lighthouse SEO ≥ 90.
 
 ## Fuera de alcance
 

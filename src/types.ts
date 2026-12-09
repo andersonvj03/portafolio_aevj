@@ -12,4 +12,10 @@ export interface Profile {
   role: string;
   /** Frase corta opcional que resume lo que hago. */
   tagline?: string;
+  /** Presentación de "Sobre mí": un elemento por párrafo (2–4 párrafos cortos). */
+  summary: string[];
+  /** Nombre de archivo de la foto dentro de `src/assets/` (p. ej. `profile.webp`). */
+  photo?: string;
+  /** Texto alternativo de la foto; obligatorio si hay `photo`. */
+  photoAlt?: string;
 }

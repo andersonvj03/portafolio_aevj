@@ -45,6 +45,7 @@
   --border-width: 1px;
   --content-max: 72rem;
   --measure: 65ch;
+  --photo-size: 10rem;
   --gutter: var(--space-4);
   --section-gap: var(--space-12);
 }
@@ -53,6 +54,7 @@
   :root {
     --gutter: var(--space-8);
     --section-gap: var(--space-16);
+    --photo-size: 16rem;
   }
 }
 

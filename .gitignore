@@ -27,3 +27,6 @@ Thumbs.db
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# CV personal (contiene teléfono y correo): no se versiona
+/*CV*.pdf

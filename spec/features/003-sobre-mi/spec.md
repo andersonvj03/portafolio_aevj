@@ -1,6 +1,6 @@
 # 003 · Presentación personal
 
-**Estado:** propuesta
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -12,12 +12,12 @@ La misión dice que el cuerpo empieza con la presentación personal. Da contexto
 
 ## Criterios de aceptación
 
-- [ ] La sección `#sobre-mi` tiene un `<h2>` "Sobre mí" y el texto de presentación.
-- [ ] El texto se lee de `summary` en `src/content/profile.json`; el componente no contiene texto fijo.
-- [ ] El texto admite varios párrafos.
-- [ ] Si hay foto, tiene `alt` descriptivo, está optimizada y no deforma el layout; si no hay foto, la sección se ve bien sin ella.
-- [ ] La línea de texto no supera ~70 caracteres de ancho en pantallas grandes (legibilidad).
-- [ ] Se ve correctamente a 320px, 768px y 1440px.
+- [x] La sección `#sobre-mi` tiene un `<h2>` "Sobre mí" y el texto de presentación.
+- [x] El texto se lee de `summary` en `src/content/profile.json`; el componente no contiene texto fijo.
+- [x] El texto admite varios párrafos.
+- [x] Si hay foto, tiene `alt` descriptivo, está optimizada y no deforma el layout; si no hay foto, la sección se ve bien sin ella.
+- [x] La línea de texto no supera ~70 caracteres de ancho en pantallas grandes (legibilidad).
+- [x] Se ve correctamente a 320px, 768px y 1440px.
 
 ## Fuera de alcance
 

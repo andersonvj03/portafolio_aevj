@@ -1,20 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
+import About from "../components/About.astro";
 import Footer from "../components/Footer.astro";
 import profile from "../content/profile.json";
+import { sections } from "../lib/sections";
 import type { Profile } from "../types";
 
-const { name, role, tagline }: Profile = profile;
+const { name, role, tagline, summary, photo, photoAlt }: Profile = profile;
 
-// Secciones del cuerpo, en orden. Su contenido llega en las features 003–005 y 009.
-const sectionIds = ["sobre-mi", "habilidades", "proyectos", "experiencia"];
+// Secciones aún vacías; su contenido llega en las features 004, 005 y 009.
+const pendingSections = [
+  sections.skills,
+  sections.projects,
+  sections.experience,
+];
 ---
 
 <BaseLayout title={name}>
   <Header name={name} role={role} tagline={tagline} />
   <main>
-    {sectionIds.map((id) => (
+    <About
+      section={sections.about}
+      summary={summary}
+      photo={photo}
+      photoAlt={photoAlt}
+    />
+    {pendingSections.map(({ id }) => (
       <section id={id} class="section">
         <div class="container" />
       </section>

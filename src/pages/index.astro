@@ -15,8 +15,8 @@ import { getProjects } from "../lib/projects";
 import { buildSkillIndex } from "../lib/skill-projects";
 import { getSkills, groupByCategory } from "../lib/skills";
 
-const { name, role, tagline, summary, photo, photoAlt, email, links } =
-  getProfile();
+const profile = getProfile();
+const { name, role, tagline, summary, photo, photoAlt, email, links } = profile;
 const skills = await getSkills();
 const skillGroups = groupByCategory(skills);
 const projects = await getProjects();
@@ -25,7 +25,7 @@ const skillUsage = buildSkillIndex(skills, projects);
 const experience = await getExperience();
 ---
 
-<BaseLayout title={name}>
+<BaseLayout profile={profile}>
   <Nav name={name} />
   <Header name={name} role={role} tagline={tagline} />
   <main id={mainContentId} tabindex="-1">

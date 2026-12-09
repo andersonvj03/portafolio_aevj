@@ -1,0 +1,6 @@
+# Permite indexar todo el sitio.
+# Nota: en GitHub Pages de proyecto este archivo queda en /portafolio_aevj/robots.txt y los
+# buscadores solo leen el de la raíz del dominio; sin él la indexación ya está permitida.
+# Será efectivo si el sitio pasa a un dominio propio o a andersonvj03.github.io.
+User-agent: *
+Allow: /

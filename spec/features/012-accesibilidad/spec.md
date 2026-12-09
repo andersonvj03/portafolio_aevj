@@ -1,6 +1,6 @@
 # 012 · Accesibilidad
 
-**Estado:** en curso
+**Estado:** implementado ✅
 
 ## Qué hace
 
@@ -21,7 +21,7 @@ El principio _Se ve bien en cualquier dispositivo_ de la misión incluye que el 
 - [x] Los enlaces que abren en pestaña nueva lo indican (texto oculto o icono con etiqueta).
 - [x] Las animaciones y el desplazamiento suave se desactivan con `prefers-reduced-motion`.
 - [x] La página es usable con zoom al 200% y con texto ampliado sin pérdida de contenido.
-- [ ] Lighthouse Accesibilidad ≥ 90 (objetivo: 100) y axe DevTools sin errores.
+- [x] Lighthouse Accesibilidad ≥ 90 (objetivo: 100) y axe DevTools sin errores.
 
 ## Fuera de alcance
 

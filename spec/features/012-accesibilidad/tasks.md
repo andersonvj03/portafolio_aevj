@@ -13,10 +13,10 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [x] Prueba manual con teclado.
 - [ ] Prueba manual con lector de pantalla (NVDA u Orca). _(Revisado el árbol de accesibilidad del navegador; falta la prueba real con Orca, a cargo del autor.)_
 - [x] Prueba con zoom al 200%.
-- [ ] Auditoría final: Lighthouse Accesibilidad ≥ 90 y axe sin errores. _(axe: 0 infracciones. Lighthouse pendiente: no hay Chrome local, la API de PageSpeed no tenía cuota y la web no terminó desde el navegador integrado; ejecutarlo en pagespeed.web.dev.)_
+- [x] Auditoría final: Lighthouse Accesibilidad ≥ 90 y axe sin errores. _(Lighthouse en PageSpeed Insights, ejecutado por el autor: Accesibilidad 100 en móvil y escritorio; axe: 0 infracciones.)_
 - [x] Ejecutar `npm run check` y `npm run build`.
-- [ ] Validar contra los criterios de aceptación de `spec.md`.
-- [ ] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
+- [x] Validar contra los criterios de aceptación de `spec.md`.
+- [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
 
 ## Hallazgos de la auditoría
 
@@ -26,6 +26,7 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - **Auditoría final axe:** 0 infracciones, 34 comprobaciones superadas.
 - **Teclado:** 27 elementos enfocables en orden visual, sin `tabindex` positivos; «Saltar al contenido» es el primero y lleva el foco a `<main>`.
 - **Zoom 200% (ventana equivalente 640×512):** sin desbordes ni texto recortado; menú al 8,8% del alto.
+- **Lighthouse (PageSpeed Insights, móvil y escritorio, ejecutado por el autor):** Rendimiento 100, Accesibilidad 100, Prácticas recomendadas 100, SEO 90 (el SEO se trata en la feature 014).
 - **Limitación:** el texto ampliado se probó cambiando `font-size` de `<html>`; la condición del menú en `em` responde al tamaño de texto configurado en el navegador, que no se puede simular así.
 
 ## Mantenimiento (checklist recurrente)

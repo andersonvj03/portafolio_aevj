@@ -13,7 +13,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 
 ## Comandos
 
-- `npm run dev` — arranca el entorno local en `http://localhost:4321`
+- `npm run dev` — arranca el entorno local en `http://localhost:4321/portafolio_aevj/`
 - `npm run check` — revisa tipos y valida el contenido (debe pasar antes de cada commit)
 - `npm run format` — formatea con Prettier (antes de cada commit)
 - `npm run build` — compila el sitio estático en `dist/` (debe pasar antes de hacer merge a `main`)

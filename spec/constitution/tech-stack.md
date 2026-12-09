@@ -15,7 +15,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
   - `astro check` (tipos y esquemas de contenido).
   - Revisión manual en celular, tableta y computadora (DevTools).
   - Lighthouse: objetivo ≥ 90 en Rendimiento, Accesibilidad, Buenas prácticas y SEO (features 012–014).
-- **Despliegue:** sitio estático (`dist/`) publicado en GitHub Pages mediante GitHub Actions al hacer push a `main` (feature 007).
+- **Despliegue:** sitio estático (`dist/`) publicado en GitHub Pages mediante GitHub Actions al hacer push a `main` (feature 007). URL pública: https://andersonvj03.github.io/portafolio_aevj/ (`site` + `base: "/portafolio_aevj"` en `astro.config.mjs`). El workflow ejecuta `npm ci`, `npm run check` y `npm run build`; el job `deploy` depende de `build`, así que un fallo no publica nada.
 
 ## Archivos / módulos clave
 
@@ -30,12 +30,13 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 - `public/` — archivos servidos tal cual: favicon, imagen Open Graph, CV en PDF (si se agrega).
 - `src/assets/` — imágenes optimizadas por Astro en el build: la foto de perfil en la raíz y las capturas en `src/assets/projects/` (el campo `image` de un proyecto es solo el nombre de archivo).
 - `.gitignore` — además de los generados y `.env*`, excluye el CV personal (`/*CV*.pdf`), que contiene teléfono y correo.
-- `.github/workflows/deploy.yml` — build y despliegue a GitHub Pages.
+- `.github/workflows/deploy.yml` — build (`npm ci` → `check` → `build`) y despliegue a GitHub Pages con acciones oficiales; se dispara con push a `main` o a mano.
+- `README.md` — URL pública, comandos y cómo editar el contenido.
 - Configuración: `astro.config.mjs` (sin integraciones), `tsconfig.json` (extiende `astro/tsconfigs/strict`), `.prettierrc` (plugin `prettier-plugin-astro`) y `.prettierignore`.
 
 ## Comandos
 
-- `npm run dev` — arranca el entorno local en `http://localhost:4321`.
+- `npm run dev` — arranca el entorno local en `http://localhost:4321/portafolio_aevj/` (la ruta incluye la `base`).
 - `npm run check` — ejecuta `astro check` (tipos y validación del contenido).
 - `npm run format` — formatea todo el repositorio con Prettier (`prettier --write .`); `.prettierignore` excluye `package-lock.json`, los generados y la plantilla de features.
 - `npm run build` — compila el sitio estático en `dist/`.

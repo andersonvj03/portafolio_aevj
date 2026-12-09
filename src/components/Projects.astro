@@ -1,11 +1,11 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
-import type { ProjectView } from "../lib/projects";
+import type { Project } from "../lib/projects";
 import type { Section } from "../lib/sections";
 
 interface Props {
   section: Section;
-  projects: ProjectView[];
+  projects: Project[];
 }
 
 const { section, projects } = Astro.props;

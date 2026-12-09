@@ -1,8 +1,11 @@
-import type { Skill, SkillCategory, SkillLevel } from "../types";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { skillCategories, type skillLevels } from "../content.config";
 
-const SOURCE = "src/content/skills.json";
+export type Skill = CollectionEntry<"skills">["data"];
+export type SkillCategory = (typeof skillCategories)[number];
+export type SkillLevel = (typeof skillLevels)[number];
 
-/** Orden fijo de los grupos y su título visible. */
+/** Título visible de cada grupo (el orden lo fija `skillCategories`). */
 export const categoryLabels: Record<SkillCategory, string> = {
   lenguaje: "Lenguajes",
   framework: "Frameworks",
@@ -17,65 +20,24 @@ export const levelLabels: Record<SkillLevel, string> = {
   avanzado: "Avanzado",
 };
 
-const categories = Object.keys(categoryLabels) as SkillCategory[];
-const levels = Object.keys(levelLabels) as SkillLevel[];
-
-/** Forma de cada entrada tal como llega del JSON importado (sin validar). */
-interface RawSkill {
-  id: string;
-  name: string;
-  category: string;
-  level?: string;
-}
-
-function isCategory(value: string): value is SkillCategory {
-  return (categories as string[]).includes(value);
-}
-
-function isLevel(value: string): value is SkillLevel {
-  return (levels as string[]).includes(value);
-}
-
 /**
- * Valida las habilidades y devuelve datos tipados.
- * Rompe el build con un mensaje claro (archivo + habilidad + campo) si algo es inválido.
+ * Devuelve las habilidades validadas por el esquema, en el orden del archivo.
+ * Comprueba además que no haya `name` repetidos (Zod valida entrada por entrada).
  */
-export function parseSkills(raw: RawSkill[]): Skill[] {
-  const ids = new Set<string>();
+export async function getSkills(): Promise<Skill[]> {
+  const skills = (await getCollection("skills"))
+    .map((entry) => entry.data)
+    .sort((a, b) => a.position - b.position);
   const names = new Set<string>();
-
-  return raw.map((entry, index) => {
-    const where = `${SOURCE} → [${index}] "${entry.name ?? entry.id ?? "?"}"`;
-
-    if (!entry.id?.trim()) throw new Error(`${where} → id: es obligatorio.`);
-    if (!entry.name?.trim())
-      throw new Error(`${where} → name: es obligatorio.`);
-    if (ids.has(entry.id))
-      throw new Error(`${where} → id: "${entry.id}" está repetido.`);
-    if (names.has(entry.name))
-      throw new Error(`${where} → name: "${entry.name}" está repetido.`);
-    if (!isCategory(entry.category)) {
+  for (const skill of skills) {
+    if (names.has(skill.name)) {
       throw new Error(
-        `${where} → category: "${entry.category}" no es válida (usa: ${categories.join(", ")}).`,
+        `src/content/skills.json → "${skill.id}" → name: "${skill.name}" está repetido.`,
       );
     }
-    if (entry.level !== undefined && !isLevel(entry.level)) {
-      throw new Error(
-        `${where} → level: "${entry.level}" no es válido (usa: ${levels.join(", ")}).`,
-      );
-    }
-
-    ids.add(entry.id);
-    names.add(entry.name);
-
-    const skill: Skill = {
-      id: entry.id,
-      name: entry.name,
-      category: entry.category,
-    };
-    if (entry.level !== undefined) skill.level = entry.level;
-    return skill;
-  });
+    names.add(skill.name);
+  }
+  return skills;
 }
 
 export interface SkillGroup {
@@ -84,9 +46,9 @@ export interface SkillGroup {
   skills: Skill[];
 }
 
-/** Agrupa por categoría en el orden fijo de `categoryLabels` y omite los grupos vacíos. */
+/** Agrupa por categoría en orden fijo y omite los grupos vacíos. */
 export function groupByCategory(skills: Skill[]): SkillGroup[] {
-  return categories
+  return skillCategories
     .map((category) => ({
       category,
       label: categoryLabels[category],

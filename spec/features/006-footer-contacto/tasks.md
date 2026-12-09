@@ -8,7 +8,7 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [x] Implementar `Footer.astro` (llamado a la acción, `mailto:`, enlaces, copyright).
 - [x] Aplicar estilos con área táctil ≥ 44px y `:focus-visible`.
 - [x] Pasar `profile` a `Footer` desde `index.astro`.
-- [x] Verificar que todos los enlaces funcionan y abren en pestaña nueva. _(GitHub comprobado; la URL de LinkedIn sale del CV y requiere sesión para comprobarla: confirmar manualmente.)_
+- [x] Verificar que todos los enlaces funcionan y abren en pestaña nueva. _(GitHub comprobado; LinkedIn confirmado por el autor.)_
 - [x] Verificar que no hay datos personales fuera de `profile.json`.
 - [x] Comprobar a 320px, 768px y 1440px.
 - [x] Ejecutar `npm run check` y `npm run build`.

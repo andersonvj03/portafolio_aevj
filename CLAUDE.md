@@ -6,7 +6,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 
 - Lenguaje: TypeScript estricto, HTML semántico y CSS propio (variables CSS, sin frameworks CSS).
 - Framework / runtime: Astro (generador de sitio estático) con Node 24 LTS (Astro exige ≥ 22.23.4 y solo versiones pares) solo para desarrollo y build. Sin JavaScript en el cliente por defecto.
-- Contenido: archivos JSON en `src/content/`. Desde la feature 008 se validan con Content Collections y esquemas Zod; antes de eso se importan directamente.
+- Contenido: archivos JSON en `src/content/`, validados con Content Collections y esquemas Zod (`src/content.config.ts`).
 - Base de datos: no hay. Todo el contenido vive en el repositorio.
 - Tests: no hay suite de tests. Se valida con `npm run check`, revisión manual a 320px / 768px / 1440px y Lighthouse (objetivo ≥ 90 en cada categoría).
 - Despliegue: GitHub Pages mediante GitHub Actions al hacer push a `main`.
@@ -30,8 +30,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - `src/components/` — un componente por sección (`Header`, `About`, `Skills`, `Projects`, `ProjectCard`, `Experience`, `Footer`, `Nav`) más los auxiliares `Icon` y `SEO`.
 - `src/lib/` — lógica que corre en el build: carga, orden, agrupación y validación de datos.
 - `src/content/` — contenido editable: `profile.json`, `skills.json`, `projects/` (un JSON por proyecto) y `experience.json`.
-- `src/types.ts` — tipos manuales del contenido durante la Fase 1; la feature 008 los sustituye por tipos inferidos de los esquemas.
-- `src/content.config.ts` — esquemas Zod del contenido (desde la feature 008).
+- `src/content.config.ts` — esquemas Zod del contenido; los tipos se infieren de ellos (no hay tipos manuales).
 - `src/styles/global.css` — tokens de diseño, reset y estilos base.
 - `src/assets/` — imágenes optimizadas por Astro. `public/` — favicon, imagen Open Graph y `robots.txt`.
 

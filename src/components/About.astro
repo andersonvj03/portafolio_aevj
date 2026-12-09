@@ -3,7 +3,7 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { loadAsset } from "../lib/assets";
 import type { Section } from "../lib/sections";
-import type { Profile } from "../types";
+import type { Profile } from "../lib/profile";
 
 type Props = Pick<Profile, "summary" | "photo" | "photoAlt"> & {
   section: Section;
@@ -13,11 +13,7 @@ const { section, summary, photo, photoAlt } = Astro.props;
 
 let photoSrc: ImageMetadata | undefined;
 if (photo) {
-  if (!photoAlt?.trim()) {
-    throw new Error(
-      `src/content/profile.json → photoAlt: es obligatorio cuando hay "photo" ("${photo}").`,
-    );
-  }
+  // `photoAlt` obligatorio con foto: lo valida `profileSchema`.
   photoSrc = await loadAsset(photo, "src/content/profile.json → photo");
 }
 

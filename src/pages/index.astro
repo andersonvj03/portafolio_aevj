@@ -5,16 +5,14 @@ import About from "../components/About.astro";
 import Skills from "../components/Skills.astro";
 import Projects from "../components/Projects.astro";
 import Footer from "../components/Footer.astro";
-import profile from "../content/profile.json";
-import skillsData from "../content/skills.json";
 import { sections } from "../lib/sections";
-import { parseProfile } from "../lib/profile";
+import { getProfile } from "../lib/profile";
 import { getProjects } from "../lib/projects";
-import { groupByCategory, parseSkills } from "../lib/skills";
+import { getSkills, groupByCategory } from "../lib/skills";
 
 const { name, role, tagline, summary, photo, photoAlt, email, links } =
-  parseProfile(profile);
-const skills = parseSkills(skillsData);
+  getProfile();
+const skills = await getSkills();
 const skillGroups = groupByCategory(skills);
 const projects = await getProjects(new Set(skills.map((skill) => skill.name)));
 

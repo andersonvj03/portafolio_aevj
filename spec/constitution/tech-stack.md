@@ -2,57 +2,78 @@
 
 _Cómo está construido el proyecto y las reglas que todo el código debe respetar. Es la referencia técnica que ningún plan de feature debería contradecir._
 
+_Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de una sola página, estático, rápido, responsive y fácil de actualizar editando datos. Sin backend, sin base de datos y sin usuarios._
+
 ## Tecnologías
 
-- **Lenguaje:** <p. ej. TypeScript estricto>
-- **Framework / runtime:** <p. ej. Node 22 + Express 5 / ninguno>
-- **Base de datos:** <p. ej. PostgreSQL con Prisma / no aplica>
-- **Tests:** <p. ej. Vitest / no hay suite — cómo se valida>
-- **Despliegue:** <dónde y cómo se publica>
+- **Lenguaje:** TypeScript (modo `strict`) para la lógica y los datos; HTML semántico y CSS.
+- **Framework / runtime:** [Astro](https://astro.build) como generador de sitio estático (Node 22 LTS solo para desarrollo y build). Astro genera HTML sin JavaScript en el cliente por defecto, lo que cumple *Simple y rápido*. JavaScript en el navegador solo donde aporte algo (p. ej. menú móvil).
+- **Estilos:** CSS propio con variables (custom properties) y CSS scoped de los componentes de Astro. Sin frameworks CSS.
+- **Contenido:** Content Collections de Astro con archivos JSON/Markdown en `src/content/`, validados con esquemas Zod (feature 008).
+- **Base de datos:** no aplica. Todo el contenido vive en archivos del repositorio.
+- **Tests:** no hay suite de tests unitarios. Se valida con:
+  - `astro check` (tipos y esquemas de contenido).
+  - Revisión manual en celular, tableta y computadora (DevTools).
+  - Lighthouse: objetivo ≥ 90 en Rendimiento, Accesibilidad, Buenas prácticas y SEO (features 012–014).
+- **Despliegue:** sitio estático (`dist/`) publicado en GitHub Pages mediante GitHub Actions al hacer push a `main` (feature 007).
 
 ## Archivos / módulos clave
 
-_Mapa breve de dónde vive cada cosa. Solo lo que un recién llegado necesita para orientarse._
-
-- `<ruta>` — <qué contiene / de qué es responsable>.
-- `<ruta>` — <qué contiene / de qué es responsable>.
-- `<ruta>` — <qué contiene / de qué es responsable>.
+- `src/pages/index.astro` — única página; compone encabezado, cuerpo y footer.
+- `src/layouts/BaseLayout.astro` — `<html>`, `<head>` (metaetiquetas, SEO, Open Graph, favicon) y estilos globales.
+- `src/components/` — una pieza por sección: `Header.astro`, `About.astro`, `Skills.astro`, `Projects.astro`, `ProjectCard.astro`, `Experience.astro`, `Footer.astro`, `Nav.astro`.
+- `src/content/` — datos editables: `profile.json`, `skills.json`, `projects/` (un archivo por proyecto), `experience.json`.
+- `src/content.config.ts` — esquemas Zod de las colecciones de contenido.
+- `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados), reset y estilos base.
+- `public/` — archivos servidos tal cual: favicon, imagen Open Graph, CV en PDF (si se agrega).
+- `src/assets/` — imágenes de proyectos, optimizadas por Astro en el build.
+- `.github/workflows/deploy.yml` — build y despliegue a GitHub Pages.
 
 ## Comandos
 
-- `<comando dev>` — arranca el entorno local.
-- `<comando test>` — ejecuta los tests.
-- `<comando lint>` — revisa el estilo.
-- `<comando build>` — compila para producción.
+- `npm run dev` — arranca el entorno local en `http://localhost:4321`.
+- `npm run check` — ejecuta `astro check` (tipos y validación del contenido).
+- `npm run format` — formatea el código con Prettier.
+- `npm run build` — compila el sitio estático en `dist/`.
+- `npm run preview` — sirve localmente el build de producción.
 
 ## Modelo de datos / dominio
 
-_Las entidades o estructuras centrales y sus campos/reglas. Documenta solo lo no obvio: invariantes, mecánicas especiales, qué campo controla qué. Omite esta sección si no aplica._
+_Todo el contenido del portafolio sale de estos datos; agregar un proyecto o una habilidad = agregar o editar un archivo, sin tocar componentes._
 
-- `<entidad/campo>` — <significado, tipo, reglas o mecánica especial>.
-- `<entidad/campo>` — <significado, tipo, reglas o mecánica especial>.
+- `profile` — `name`, `role` (título profesional), `summary` (sobre mí), `location?`, `email`, `links[]` (`label`, `url`, `icon`), `cvUrl?`. Alimenta encabezado, "Sobre mí" y footer.
+- `skills[]` — `name`, `category` (`lenguaje` | `framework` | `herramienta` | `otro`), `level?`. Se muestran agrupadas por categoría.
+- `projects/*` — `title`, `slug`, `summary` (qué es, 1–2 líneas), `contribution` (qué aporté), `technologies[]`, `image?` + `imageAlt` (obligatorio si hay imagen), `demoUrl?`, `repoUrl?`, `featured` (bool), `order` (número).
+  - Regla: todo proyecto debe tener al menos uno de `demoUrl`, `repoUrl` o `image` (*Mostrar, no solo decir*).
+- `experience[]` — `type` (`educacion` | `trabajo` | `curso`), `title`, `organization`, `start`, `end?` (vacío = actual), `description?`. Se ordena por fecha descendente.
+- Vínculo habilidad ↔ proyecto (feature 010): se deriva de `projects[].technologies`, cuyos valores deben coincidir exactamente con un `skills[].name`. No se duplica la relación en dos sitios.
 
 ## Convenciones
 
-_Reglas de estilo y patrones a seguir. Nombres, organización, manejo de errores, validación, idioma del contenido, etc._
-
-- <Estilo de nombres, p. ej. camelCase para variables y funciones.>
-- <Dónde van los tests, p. ej. junto al archivo: `foo.ts` + `foo.test.ts`.>
-- <Manejo de errores / validación de entradas.>
-- <Patrón a seguir propio del proyecto.>
+- **Idioma:** contenido visible en español; código (variables, funciones, componentes, archivos) en inglés.
+- **Nombres:** componentes en `PascalCase.astro`; variables y funciones en `camelCase`; archivos de contenido y carpetas en `kebab-case`.
+- **Componentes:** un componente por sección, recibe datos por props y no contiene texto de contenido fijo (todo viene de `src/content/`).
+- **Validación:** todo dato de contenido pasa por un esquema Zod; un dato inválido rompe el build en lugar de publicarse roto.
+- **HTML semántico:** `<header>`, `<main>`, `<section>` con `id` por sección (anclas del menú), `<footer>`; un solo `<h1>` (el nombre).
+- **Enlaces externos:** `target="_blank"` con `rel="noopener noreferrer"`.
+- **Formato:** Prettier con su plugin para Astro; se ejecuta antes de cada commit.
+- **Features:** cada cambio sigue el flujo `features/NNN-nombre/` (`spec.md` → `plan.md` → `tasks.md` → código).
 
 ## Estilo visual
 
-_Solo si el proyecto tiene interfaz. Tema, colores/tokens, tipografías, responsive. Omite si no aplica._
-
-- <Sistema de color / tokens.>
-- <Tipografías.>
-- <Reglas de layout / breakpoints.>
+- **Tokens:** colores, tipografía y espaciados definidos como variables CSS en `:root` (`--color-bg`, `--color-text`, `--color-accent`, `--space-*`, `--font-*`). Ningún color fijo dentro de los componentes. Esto deja preparado el modo claro/oscuro del backlog.
+- **Contraste:** mínimo WCAG AA (4.5:1 en texto normal).
+- **Tipografía:** fuentes del sistema (`system-ui`) o como máximo una fuente web autoalojada en formato `woff2`; tamaño base ≥ 16px.
+- **Layout:** mobile-first, de una columna; se amplía con breakpoints en `48rem` (tableta) y `64rem` (computadora). Ancho máximo de contenido ~`72rem`. Grid/Flexbox para las tarjetas de proyecto.
+- **Movimiento:** animaciones discretas, desactivadas con `prefers-reduced-motion`.
+- **Imágenes:** con `<Image />` de Astro (formatos modernos, tamaños responsive, `loading="lazy"` fuera del primer pantallazo).
 
 ## Límites duros
 
-_Lo que NUNCA se debe hacer. Reglas de seguridad, dependencias prohibidas, zonas congeladas._
-
-- <Límite, p. ej. no añadir dependencias sin avisar.>
-- <Zona prohibida, p. ej. no tocar `src/legacy/`.>
-- <Regla de seguridad, p. ej. no subir `.env*` al repo.>
+- Sin backend, base de datos, registro, login, panel de administración, comentarios ni pagos (ver *Qué NO es* en la misión).
+- No añadir dependencias de npm sin justificarlo en el `plan.md` de la feature; preferir siempre la opción sin dependencia.
+- No añadir frameworks de UI en el cliente (React, Vue, etc.) ni frameworks CSS salvo decisión explícita registrada aquí.
+- No usar trackers ni analíticas de terceros que requieran banner de cookies.
+- No subir secretos ni archivos `.env*` al repositorio.
+- No escribir datos personales (correo, teléfono) fuera de `src/content/profile.json`.
+- El build (`npm run check` y `npm run build`) debe pasar antes de hacer merge a `main`.

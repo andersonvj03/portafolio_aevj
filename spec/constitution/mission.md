@@ -1,34 +1,36 @@
 # Misión
 
-_Define la razón de ser del proyecto. Es la referencia que decide si una feature "encaja" o no._
+Mostrar a reclutadores, empresas, compañeros y comunidad de desarrollo mis habilidades y trabajos realizados.
 
 ## Qué construimos
 
-<Una o dos frases claras: qué es el producto y qué problema resuelve.>
+Un portafolio web personal que presenta quién soy, mis habilidades y los trabajos que he realizado. Su objetivo es que cualquier persona que lo visite entienda en pocos minutos qué sé hacer, vea pruebas concretas de ello y sepa cómo contactarme.
 
-_Si ayuda, enumera las piezas principales del producto:_
+El producto se compone de tres piezas:
 
-1. **<Pieza 1>** — <qué hace>.
-2. **<Pieza 2>** — <qué hace>.
-3. **<Pieza 3>** — <qué hace>.
+1. **Encabezado** — muestra mi nombre de forma destacada y es lo primero que ve el visitante; establece la identidad del sitio.
+2. **Cuerpo** — reúne toda mi información profesional: presentación personal, habilidades, trabajos y proyectos realizados, y la formación o experiencia que los respalda.
+3. **Footer** — concentra la información de contacto y los enlaces a mis perfiles (por ejemplo GitHub, LinkedIn o correo) para que contactarme sea fácil desde cualquier punto de la página.
 
 ## Para quién
 
-- <Usuario o público principal y qué busca.>
-- <Usuario secundario, si lo hay.>
-- <Otros interesados: cliente, equipo, autor…>
+- **Reclutadores y empresas** que evalúan si encajo en un puesto y buscan ver mis habilidades y proyectos reales de forma rápida.
+- **Posibles clientes** que necesitan un trabajo y quieren comprobar qué he hecho antes de contactarme.
+- **Compañeros, docentes y comunidad de desarrollo** que quieren conocer mi trabajo o colaborar conmigo.
+- **Yo mismo (autor)**: un espacio propio para documentar mi crecimiento y mantener actualizado lo que sé hacer.
 
 ## Principios
 
-_Las ideas rectoras que guían las decisiones de producto y técnicas. 3-5 puntos._
-
-- **<Principio>** — <qué implica en la práctica>.
-- **<Principio>** — <qué implica en la práctica>.
-- **<Principio>** — <qué implica en la práctica>.
+- **Claridad primero** — la información debe entenderse de un vistazo: nombre visible, habilidades fáciles de identificar y proyectos con una descripción breve de qué son y qué aporté.
+- **Mostrar, no solo decir** — cada habilidad importante debería respaldarse con un trabajo o proyecto concreto (enlace, captura o repositorio).
+- **Simple y rápido** — el sitio carga rápido y evita elementos innecesarios; se prefiere una solución sencilla a una compleja.
+- **Se ve bien en cualquier dispositivo** — diseño responsive y accesible: legible en celular, tableta y computadora.
+- **Fácil de mantener** — agregar un proyecto o una habilidad nueva debe ser sencillo, sin rehacer la página.
 
 ## Qué NO es
 
-_Acota el alcance: lo que el proyecto deliberadamente no pretende ser. Evita malentendidos y feature creep._
-
-- <Algo que el proyecto NO es / NO hace.>
-- <Otro límite de alcance.>
+- No es un blog ni un sitio de publicaciones periódicas.
+- No es una tienda ni una plataforma para vender servicios o cobrar en línea.
+- No tiene registro de usuarios, inicio de sesión ni panel de administración.
+- No es una red social ni un espacio de comentarios.
+- No es un currículum en PDF: puede enlazarlo, pero el portafolio es la vista principal.

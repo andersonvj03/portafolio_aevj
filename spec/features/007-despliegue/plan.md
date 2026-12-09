@@ -21,7 +21,7 @@ Usar la acción oficial de Astro para GitHub Pages (`withastro/action`) en un wo
 ## Decisiones
 
 - **GitHub Pages** — gratuito, integrado con el repositorio y suficiente para un sitio estático; lo fija el tech stack. Se descartan Netlify/Vercel para no añadir otra cuenta.
-- **`withastro/action`** — acción oficial y mantenida; evita escribir a mano la instalación y el build.
+- ~~**`withastro/action`**~~ → **workflow paso a paso con acciones oficiales de GitHub** (`checkout`, `setup-node`, `upload-pages-artifact`, `deploy-pages`) — _cambio durante la implementación_: `withastro/action@v6` instala con `npm install` y la última versión de npm, mientras que la spec exige `npm ci` y `npm run check` antes del build. Escribirlo a mano son pocas líneas y respeta exactamente el `package-lock.json`.
 - **`check` antes de publicar** — un contenido inválido nunca llega a producción.
 
 ## Riesgos

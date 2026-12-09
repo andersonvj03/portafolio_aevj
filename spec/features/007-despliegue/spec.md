@@ -1,6 +1,6 @@
 # 007 · Despliegue
 
-**Estado:** propuesta
+**Estado:** en curso
 
 ## Qué hace
 

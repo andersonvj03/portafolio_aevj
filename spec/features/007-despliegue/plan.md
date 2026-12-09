@@ -14,9 +14,9 @@ Usar la acción oficial de Astro para GitHub Pages (`withastro/action`) en un wo
    - `build`: checkout, `withastro/action` (Node 24), que instala, compila y sube el artefacto; añadir un paso previo `npm run check`.
    - `deploy`: `actions/deploy-pages` con permisos `pages: write` e `id-token: write`.
 4. Disparadores: `push` a `main` y `workflow_dispatch`.
-5. En la configuración del repositorio en GitHub: *Settings → Pages → Source: GitHub Actions*.
+5. En la configuración del repositorio en GitHub: _Settings → Pages → Source: GitHub Actions_.
 6. Hacer push, revisar la ejecución y abrir la URL publicada.
-7. Crear/actualizar `README.md` con la URL y los comandos; actualizar la sección *Despliegue* de `tech-stack.md`.
+7. Crear/actualizar `README.md` con la URL y los comandos; actualizar la sección _Despliegue_ de `tech-stack.md`.
 
 ## Decisiones
 

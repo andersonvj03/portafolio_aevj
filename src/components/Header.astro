@@ -1,0 +1,16 @@
+---
+// Encabezado del sitio. El nombre y el rol llegan en la feature 002.
+---
+
+<header class="site-header">
+  <div class="container">
+    <slot />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding-block: var(--space-8);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+</style>

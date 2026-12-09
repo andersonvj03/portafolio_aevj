@@ -8,7 +8,7 @@ Revisa y corrige todo el portafolio para que cualquier persona pueda usarlo: con
 
 ## Por qué
 
-El principio *Se ve bien en cualquier dispositivo* de la misión incluye que el sitio sea accesible. Además, un portafolio accesible demuestra buenas prácticas profesionales a quien lo evalúa.
+El principio _Se ve bien en cualquier dispositivo_ de la misión incluye que el sitio sea accesible. Además, un portafolio accesible demuestra buenas prácticas profesionales a quien lo evalúa.
 
 ## Criterios de aceptación
 

@@ -18,9 +18,9 @@ Un archivo JSON por proyecto en `src/content/projects/`, cargados en el build co
 
 ## Decisiones
 
-- **Un archivo por proyecto** — lo fija el tech stack; añadir un proyecto = añadir un archivo, cumpliendo *Fácil de mantener*.
+- **Un archivo por proyecto** — lo fija el tech stack; añadir un proyecto = añadir un archivo, cumpliendo _Fácil de mantener_.
 - **`import.meta.glob` ahora, Content Collections después** — la feature 008 migrará a colecciones con Zod sin cambiar el formato de los archivos.
-- **Error en el build si falta prueba** — hace cumplir *Mostrar, no solo decir* en lugar de confiar en la memoria.
+- **Error en el build si falta prueba** — hace cumplir _Mostrar, no solo decir_ en lugar de confiar en la memoria.
 - **`contribution` separado de `summary`** — la misión pide explicar "qué aporté", especialmente en proyectos de equipo.
 
 ## Riesgos

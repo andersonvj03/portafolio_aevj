@@ -19,7 +19,7 @@ Migrar los imports directos de JSON a **Content Collections** de Astro con esque
 6. Sustituir los tipos manuales de `src/types.ts` por tipos inferidos (`CollectionEntry<'projects'>`, `z.infer<typeof profileSchema>`); borrar lo que quede sin uso.
 7. Comparar el HTML de `dist/` antes y después (diff) para confirmar que no cambia el resultado.
 8. Escribir la guía "Cómo añadir contenido" en `README.md`.
-9. Actualizar *Modelo de datos* y *Archivos / módulos clave* en `tech-stack.md` si algún campo cambió.
+9. Actualizar _Modelo de datos_ y _Archivos / módulos clave_ en `tech-stack.md` si algún campo cambió.
 
 ## Decisiones
 

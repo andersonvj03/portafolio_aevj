@@ -23,5 +23,5 @@ Ampliar `profile.json` con el resumen y una foto opcional, y crear `About.astro`
 
 ## Riesgos
 
-- **Texto demasiado largo** — contradice *Claridad primero*; se limita a 2–4 párrafos cortos y se revisa antes de publicar.
+- **Texto demasiado largo** — contradice _Claridad primero_; se limita a 2–4 párrafos cortos y se revisa antes de publicar.
 - **Foto pesada** — se mitiga con `<Image />` y un ancho máximo definido.

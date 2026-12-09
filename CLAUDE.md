@@ -1,7 +1,9 @@
 # Portafolio personal
+
 Sitio web estático de una sola página que muestra quién soy, mis habilidades y mis proyectos, y cómo contactarme. Está dirigido a reclutadores, empresas, posibles clientes y la comunidad de desarrollo.
 
 ## Stack
+
 - Lenguaje: TypeScript estricto, HTML semántico y CSS propio (variables CSS, sin frameworks CSS).
 - Framework / runtime: Astro (generador de sitio estático) con Node 24 LTS (Astro exige ≥ 22.23.4 y solo versiones pares) solo para desarrollo y build. Sin JavaScript en el cliente por defecto.
 - Contenido: archivos JSON en `src/content/`. Desde la feature 008 se validan con Content Collections y esquemas Zod; antes de eso se importan directamente.
@@ -10,6 +12,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - Despliegue: GitHub Pages mediante GitHub Actions al hacer push a `main`.
 
 ## Comandos
+
 - `npm run dev` — arranca el entorno local en `http://localhost:4321`
 - `npm run check` — revisa tipos y valida el contenido (debe pasar antes de cada commit)
 - `npm run format` — formatea con Prettier (antes de cada commit)
@@ -17,6 +20,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - `npm run preview` — sirve localmente el build de producción
 
 ## Estructura del proyecto
+
 - `spec/constitution/` — misión, roadmap y tech stack: la fuente de verdad del proyecto.
 - `spec/features/NNN-nombre/` — una carpeta por feature con `spec.md`, `plan.md` y `tasks.md`.
 - `spec/features/NNN-nombre-feature/` — plantilla para crear features nuevas (no se modifica).
@@ -32,6 +36,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - `src/assets/` — imágenes optimizadas por Astro. `public/` — favicon, imagen Open Graph y `robots.txt`.
 
 ## Convenciones
+
 - Contenido visible en español; código, nombres de archivo y variables en inglés. Los `id` de sección van en español (`sobre-mi`, `proyectos`…).
 - Componentes en `PascalCase.astro`; variables y funciones en `camelCase`; archivos de contenido y carpetas en `kebab-case`.
 - Los componentes reciben los datos por props y no contienen texto de contenido fijo: todo sale de `src/content/`.
@@ -44,7 +49,8 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - Imágenes con `<Image />` o `<Picture />` de Astro y `loading="lazy"` fuera de la primera pantalla.
 
 ## No hagas
-- No añadas backend, base de datos, login, panel de administración, comentarios, pagos ni blog (ver *Qué NO es* en la misión).
+
+- No añadas backend, base de datos, login, panel de administración, comentarios, pagos ni blog (ver _Qué NO es_ en la misión).
 - No instales dependencias de npm sin avisar y justificarlo en el `plan.md` de la feature; prefiere siempre la opción sin dependencia.
 - No añadas frameworks de UI en el cliente (React, Vue…) ni frameworks CSS (Tailwind, Bootstrap…).
 - No añadas JavaScript en el cliente si se puede resolver con HTML/CSS.
@@ -57,6 +63,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - No implementes funcionalidades que no estén en la `spec.md` de la feature en curso; lo demás va al backlog del roadmap.
 
 ## Flujo de trabajo
+
 - Trabaja feature por feature en el orden de `spec/constitution/roadmap.md`, con una sola feature en curso a la vez.
 - Antes de escribir código, lee la `spec.md`, el `plan.md` y el `tasks.md` de la feature. Si no existen, créalos primero a partir de la plantilla.
 - Antes de una tarea no trivial, propón un plan y espera mi OK.
@@ -66,6 +73,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - Si no estás seguro al 80%, pregunta. No inventes.
 
 ## Documentación
+
 - [`spec/constitution/mission.md`](spec/constitution/mission.md) — qué construimos, para quién, principios y qué NO es.
 - [`spec/constitution/roadmap.md`](spec/constitution/roadmap.md) — orden y estado de las features.
 - [`spec/constitution/tech-stack.md`](spec/constitution/tech-stack.md) — stack, modelo de datos, convenciones, estilo visual y límites duros (gana en caso de conflicto con este archivo).

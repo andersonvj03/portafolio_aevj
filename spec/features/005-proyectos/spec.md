@@ -8,7 +8,7 @@ Añade la sección **"Proyectos"** con una tarjeta por cada trabajo o proyecto r
 
 ## Por qué
 
-Es la prueba concreta de lo que sé hacer y el núcleo del principio *Mostrar, no solo decir*. Reclutadores y clientes quieren ver trabajo real antes de contactar.
+Es la prueba concreta de lo que sé hacer y el núcleo del principio _Mostrar, no solo decir_. Reclutadores y clientes quieren ver trabajo real antes de contactar.
 
 ## Criterios de aceptación
 

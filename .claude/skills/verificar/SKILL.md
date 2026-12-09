@@ -32,6 +32,7 @@ bash .claude/skills/verificar/checks.sh
 No sustituyas este script por comprobaciones propias ni lo modifiques. Si falla al ejecutarse (no por un FAIL, sino por un error del propio script), muéstralo y detente.
 
 Interpreta cada línea así:
+
 - `[FAIL]`: incumple una regla. Es un bloqueo.
 - `[WARN]`: posible incumplimiento. Revisa la evidencia y decide con el `plan.md` y la spec: si está justificado, dilo citando dónde; si no, trátalo como FAIL.
 - `[SKIP]`: no aplica todavía (p. ej. no hay `package.json` antes de la feature 001).
@@ -58,21 +59,26 @@ Revisa también que no se haya implementado nada de "Fuera de alcance".
 **Resultado:** <✅ Lista para cerrar | ❌ No lista: N bloqueos | 👁 Pendiente de revisión manual>
 
 ### Comprobaciones automáticas
+
 <Copia literal de las líneas [FAIL] y [WARN] con su evidencia, y la línea de resumen. Si no hay ninguna, escribe "Todas pasan (N PASS, N SKIP)".>
 
 ### Criterios de aceptación
-| # | Criterio | Veredicto | Evidencia |
-|---|---|---|---|
-| 1 | <texto literal> | ✅ / ❌ / 👁 | <archivo:línea, comando o qué revisar> |
+
+| #   | Criterio        | Veredicto   | Evidencia                              |
+| --- | --------------- | ----------- | -------------------------------------- |
+| 1   | <texto literal> | ✅ / ❌ / 👁 | <archivo:línea, comando o qué revisar> |
 
 ### tasks.md
+
 - Marcadas pero no cumplidas: <lista o "ninguna">
 - Cumplidas pero sin marcar: <lista o "ninguna">
 
 ### Fuera de alcance
+
 <"Respetado" o lo que se haya implementado de más, con archivo:línea.>
 
 ### Revisión manual pendiente
+
 <Lista numerada de comprobaciones 👁 con instrucciones concretas, o "ninguna".>
 ```
 

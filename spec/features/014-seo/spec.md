@@ -8,7 +8,7 @@ Hace que el portafolio aparezca correctamente en buscadores al buscar mi nombre 
 
 ## Por qué
 
-El enlace del portafolio se compartirá sobre todo en LinkedIn, en mensajes a reclutadores y en el CV. Una vista previa clara y profesional refuerza la primera impresión (*Claridad primero*) y aumenta la probabilidad de que lo abran.
+El enlace del portafolio se compartirá sobre todo en LinkedIn, en mensajes a reclutadores y en el CV. Una vista previa clara y profesional refuerza la primera impresión (_Claridad primero_) y aumenta la probabilidad de que lo abran.
 
 ## Criterios de aceptación
 

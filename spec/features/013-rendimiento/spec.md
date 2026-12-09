@@ -8,7 +8,7 @@ Optimiza la velocidad de carga del portafolio para que se vea rápido incluso en
 
 ## Por qué
 
-*Simple y rápido* es un principio de la misión. Un reclutador puede abrir el enlace desde el celular entre otras tareas; si tarda en cargar, se pierde la primera impresión.
+_Simple y rápido_ es un principio de la misión. Un reclutador puede abrir el enlace desde el celular entre otras tareas; si tarda en cargar, se pierde la primera impresión.
 
 ## Criterios de aceptación
 

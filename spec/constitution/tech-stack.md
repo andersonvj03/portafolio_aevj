@@ -7,7 +7,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 ## Tecnologías
 
 - **Lenguaje:** TypeScript (modo `strict`) para la lógica y los datos; HTML semántico y CSS.
-- **Framework / runtime:** [Astro](https://astro.build) como generador de sitio estático (Node 24 LTS solo para desarrollo y build; Astro exige Node ≥ 22.23.4 y solo versiones pares). Astro genera HTML sin JavaScript en el cliente por defecto, lo que cumple *Simple y rápido*. JavaScript en el navegador solo donde aporte algo (p. ej. menú móvil).
+- **Framework / runtime:** [Astro](https://astro.build) como generador de sitio estático (Node 24 LTS solo para desarrollo y build; Astro exige Node ≥ 22.23.4 y solo versiones pares). Astro genera HTML sin JavaScript en el cliente por defecto, lo que cumple _Simple y rápido_. JavaScript en el navegador solo donde aporte algo (p. ej. menú móvil).
 - **Estilos:** CSS propio con variables (custom properties) y CSS scoped de los componentes de Astro. Sin frameworks CSS.
 - **Contenido:** Content Collections de Astro con archivos JSON/Markdown en `src/content/`, validados con esquemas Zod (feature 008).
 - **Base de datos:** no aplica. Todo el contenido vive en archivos del repositorio.
@@ -26,16 +26,17 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 - `src/content/` — datos editables: `profile.json`, `skills.json`, `projects/` (un archivo por proyecto), `experience.json`.
 - `src/types.ts` — tipos manuales del contenido durante la Fase 1 (features 002–006); la feature 008 los sustituye por tipos inferidos de los esquemas Zod.
 - `src/content.config.ts` — esquemas Zod de las colecciones de contenido (desde la feature 008; en la Fase 1 los JSON se importan directamente).
-- `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados), reset y estilos base.
+- `src/styles/global.css` — tokens de diseño (colores, tipografía, espaciados, `--gutter`, `--section-gap`, `--border-width`), reset, estilos base y utilidades `.container` y `.section`. Es el único archivo con valores fijos; los breakpoints se escriben literales porque los media queries no admiten variables.
 - `public/` — archivos servidos tal cual: favicon, imagen Open Graph, CV en PDF (si se agrega).
 - `src/assets/` — imágenes de proyectos, optimizadas por Astro en el build.
 - `.github/workflows/deploy.yml` — build y despliegue a GitHub Pages.
+- Configuración: `astro.config.mjs` (sin integraciones), `tsconfig.json` (extiende `astro/tsconfigs/strict`), `.prettierrc` (plugin `prettier-plugin-astro`) y `.prettierignore`.
 
 ## Comandos
 
 - `npm run dev` — arranca el entorno local en `http://localhost:4321`.
 - `npm run check` — ejecuta `astro check` (tipos y validación del contenido).
-- `npm run format` — formatea el código con Prettier.
+- `npm run format` — formatea todo el repositorio con Prettier (`prettier --write .`); `.prettierignore` excluye `package-lock.json`, los generados y la plantilla de features.
 - `npm run build` — compila el sitio estático en `dist/`.
 - `npm run preview` — sirve localmente el build de producción.
 
@@ -46,7 +47,7 @@ _Todo el contenido del portafolio sale de estos datos; agregar un proyecto o una
 - `profile` — `name`, `role` (título profesional), `tagline?`, `summary` (sobre mí, `string[]` de párrafos), `photo?` + `photoAlt?`, `description?` (meta descripción, ~160 caracteres), `location?`, `email`, `links[]` (`label`, `url`, `icon`), `cvUrl?`. Alimenta encabezado, "Sobre mí", footer y SEO.
 - `skills[]` — `id` (slug), `name`, `category` (`lenguaje` | `framework` | `herramienta` | `otro`), `level?`. Se muestran agrupadas por categoría.
 - `projects/*` — `title`, `slug`, `summary` (qué es, 1–2 líneas), `contribution` (qué aporté), `technologies[]`, `image?` + `imageAlt` (obligatorio si hay imagen), `demoUrl?`, `repoUrl?`, `featured` (bool), `order` (número).
-  - Regla: todo proyecto debe tener al menos uno de `demoUrl`, `repoUrl` o `image` (*Mostrar, no solo decir*).
+  - Regla: todo proyecto debe tener al menos uno de `demoUrl`, `repoUrl` o `image` (_Mostrar, no solo decir_).
 - `experience[]` — `id`, `type` (`educacion` | `trabajo` | `curso`), `title`, `organization`, `start`, `end?` (vacío = actual), `description?`. Fechas en formato `YYYY-MM`. Se ordena por fecha de inicio descendente.
 - Vínculo habilidad ↔ proyecto (feature 010): se deriva de `projects[].technologies`, cuyos valores deben coincidir exactamente con un `skills[].name`. No se duplica la relación en dos sitios.
 
@@ -72,7 +73,7 @@ _Todo el contenido del portafolio sale de estos datos; agregar un proyecto o una
 
 ## Límites duros
 
-- Sin backend, base de datos, registro, login, panel de administración, comentarios ni pagos (ver *Qué NO es* en la misión).
+- Sin backend, base de datos, registro, login, panel de administración, comentarios ni pagos (ver _Qué NO es_ en la misión).
 - No añadir dependencias de npm sin justificarlo en el `plan.md` de la feature; preferir siempre la opción sin dependencia.
 - No añadir frameworks de UI en el cliente (React, Vue, etc.) ni frameworks CSS salvo decisión explícita registrada aquí.
 - No usar trackers ni analíticas de terceros que requieran banner de cookies.

@@ -17,7 +17,7 @@ Añadir `email` y `links[]` a `profile.json` y completar `Footer.astro` con esos
 
 ## Decisiones
 
-- **SVG en línea propios** — sin dependencias de iconos ni peticiones extra (*Simple y rápido*); se descartan librerías como Font Awesome.
+- **SVG en línea propios** — sin dependencias de iconos ni peticiones extra (_Simple y rápido_); se descartan librerías como Font Awesome.
 - **Icono + texto visible** — más claro y accesible que solo iconos.
 - **`mailto:` en lugar de formulario** — no requiere backend, en línea con los límites duros; el formulario queda en el backlog.
 - **Datos personales solo en `profile.json`** — lo exige un límite duro del tech stack.

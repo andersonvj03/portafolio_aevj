@@ -13,12 +13,13 @@ _Features completadas, en orden de implementación._
 3. **003 · Presentación personal** — sección "Sobre mí" breve: quién soy, qué hago y qué busco. → `features/003-sobre-mi/`
 4. **004 · Habilidades** — listado de habilidades agrupado por categoría (lenguajes, frameworks, herramientas), fácil de identificar de un vistazo. → `features/004-habilidades/`
 5. **005 · Proyectos y trabajos** — tarjetas de proyecto con descripción breve, qué aporté, tecnologías usadas y enlaces (demo, repositorio, captura). _(Mostrar, no solo decir)_ → `features/005-proyectos/`
+6. **006 · Footer de contacto** — correo y enlaces a GitHub, LinkedIn y otros perfiles, accesibles desde cualquier punto de la página. → `features/006-footer-contacto/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **006 · Footer de contacto** — correo y enlaces a GitHub, LinkedIn y otros perfiles, accesibles desde cualquier punto de la página. → `features/006-footer-contacto/`
+1. **007 · Despliegue** — publicación del sitio en un hosting estático con URL pública. → `features/007-despliegue/`
 
 ## Planificado 🗺️
 
@@ -27,8 +28,6 @@ _Orden previsto. Cada feature entrega valor visible por sí sola y respeta los p
 ### Fase 1 — Lo mínimo publicable (MVP)
 
 _Objetivo: que un visitante sepa quién soy, qué sé hacer y cómo contactarme._
-
-7. **007 · Despliegue** — publicación del sitio en un hosting estático con URL pública. → `features/007-despliegue/`
 
 ### Fase 2 — Credibilidad y mantenimiento
 

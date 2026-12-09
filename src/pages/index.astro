@@ -8,11 +8,12 @@ import Footer from "../components/Footer.astro";
 import profile from "../content/profile.json";
 import skillsData from "../content/skills.json";
 import { sections } from "../lib/sections";
+import { parseProfile } from "../lib/profile";
 import { getProjects } from "../lib/projects";
 import { groupByCategory, parseSkills } from "../lib/skills";
-import type { Profile } from "../types";
 
-const { name, role, tagline, summary, photo, photoAlt }: Profile = profile;
+const { name, role, tagline, summary, photo, photoAlt, email, links } =
+  parseProfile(profile);
 const skills = parseSkills(skillsData);
 const skillGroups = groupByCategory(skills);
 const projects = await getProjects(new Set(skills.map((skill) => skill.name)));
@@ -38,5 +39,5 @@ const pendingSections = [sections.experience];
       </section>
     ))}
   </main>
-  <Footer />
+  <Footer name={name} email={email} links={links} />
 </BaseLayout>

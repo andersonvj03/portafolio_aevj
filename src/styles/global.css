@@ -5,6 +5,26 @@
  * Nota: los media queries no admiten variables CSS, por eso los breakpoints se escriben literales.
  */
 
+/* ---------- Fuente de titulares (feature 019) ----------
+   Instrument Serif, SIL Open Font License 1.1 (ver src/assets/fonts/OFL.txt). */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/instrument-serif-latin-400-normal.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2")
+    format("woff2");
+}
+
 /* ---------- Tokens ---------- */
 :root {
   /* Colores: tema oscuro (feature 015). Contraste AA comprobado:
@@ -21,19 +41,30 @@
   /* Texto sobre --color-highlight: 9,0:1. */
   --color-on-accent: #2b2d31;
   --color-border: #45474d;
+  /* Punto «Disponible» (decorativo: el texto lo dice). */
+  --color-success: #5bd38a;
 
-  /* Tipografía */
+  /* Tipografía: titulares en serif (feature 019), texto en sans del sistema. */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-sans:
-    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    sans-serif;
+    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Liberation Sans", system-ui, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
   --font-size-3xl: 2.75rem;
-  /* Nombre del encabezado: fluido entre celular (2rem) y computadora (4rem) */
-  --font-size-display: clamp(2rem, 1.25rem + 4vw, 4rem);
+  /* Nombre del encabezado: fluido entre celular y computadora (feature 019). */
+  --font-size-display: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+  /* Titular del encabezado y «¿Hablamos?» del footer. */
+  --font-size-headline: clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
+  /* Títulos de sección. */
+  --font-size-section: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --line-height-display: 1.05;
+  /* Interletraje de los titulares grandes en serif. */
+  --tracking-display: -0.02em;
+  --tracking-section: -0.01em;
   --line-height-tight: 1.2;
   --line-height-base: 1.6;
   --line-height-loose: 1.9;
@@ -50,6 +81,8 @@
 
   /* Layout */
   --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
   --border-width: 1px;
   --content-max: 72rem;
   --measure: 65ch;
@@ -60,7 +93,6 @@
   /* Logos de tecnologías (feature 018). */
   --logo-size: 2rem;
   --logo-chip-min: 8.5rem;
-  --marker-size: 0.75rem;
   --dates-column: 13rem;
   --gutter: var(--space-4);
   --section-gap: var(--space-12);
@@ -79,6 +111,7 @@
     --color-text-muted: #55575c;
     --color-accent: #7a5600;
     --color-border: #c9cacd;
+    --color-success: #15803d;
   }
 }
 
@@ -182,6 +215,13 @@ h3 {
   line-height: var(--line-height-tight);
 }
 
+/* Títulos de sección en serif (feature 019). */
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: var(--tracking-section);
+}
+
 h1 {
   font-size: var(--font-size-2xl);
 }
@@ -198,10 +238,11 @@ h3 {
   h1 {
     font-size: var(--font-size-3xl);
   }
+}
 
-  h2 {
-    font-size: var(--font-size-2xl);
-  }
+h2 {
+  font-size: var(--font-size-section);
+  line-height: var(--line-height-display);
 }
 
 a {
@@ -259,4 +300,106 @@ a {
 
 .skip-link:focus-visible {
   outline-color: var(--color-text);
+}
+
+/* ---------- Píldoras (feature 019) ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding-inline: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pill:hover {
+  border-color: var(--color-text);
+}
+
+.pill--primary {
+  background-color: var(--color-highlight);
+  border-color: var(--color-highlight);
+  color: var(--color-on-accent);
+}
+
+.pill--primary:hover {
+  border-color: var(--color-highlight);
+  text-decoration: underline;
+}
+
+/* Indicador «Disponible para…» con un punto. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.status::before {
+  content: "";
+  width: var(--space-2);
+  height: var(--space-2);
+  background-color: var(--color-success);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 var(--space-1)
+    color-mix(in srgb, var(--color-success) 25%, transparent);
+}
+
+/* ---------- Marco de líneas finas (feature 019) ----------
+   Desde 64rem, cada sección se enmarca con líneas verticales y una horizontal,
+   con pequeñas cruces en las esquinas superiores. */
+@media (min-width: 64rem) {
+  .section {
+    padding-block: 0;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .section > .container {
+    position: relative;
+    padding-block: var(--section-gap);
+    border-inline: var(--border-width) solid var(--color-border);
+  }
+
+  .section > .container::before,
+  .section > .container::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--space-2) * -1);
+    width: var(--space-4);
+    height: var(--space-4);
+    background:
+      linear-gradient(var(--color-text-muted), var(--color-text-muted)) center /
+        100% var(--border-width) no-repeat,
+      linear-gradient(var(--color-text-muted), var(--color-text-muted)) center /
+        var(--border-width) 100% no-repeat;
+  }
+
+  .section > .container::before {
+    left: calc(var(--space-2) * -1);
+  }
+
+  .section > .container::after {
+    right: calc(var(--space-2) * -1);
+  }
+}
+
+/* ---------- Entrada al cargar (feature 019) ----------
+   Una sola animación: el contenido del encabezado aparece de forma escalonada. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-4));
+    }
+  }
+
+  .rise-in {
+    animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--rise-step, 0) * 90ms);
+  }
 }

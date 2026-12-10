@@ -135,6 +135,14 @@ export const profileSchema = z
     name: text,
     role: text,
     tagline: text.optional(),
+    /** Titular del encabezado (feature 019); la frase entre *asteriscos* se resalta. */
+    headline: text
+      .refine((value) => (value.match(/\*/g) ?? []).length % 2 === 0, {
+        error: "los * deben ir en pareja: *frase resaltada*",
+      })
+      .optional(),
+    /** Disponibilidad, p. ej. «Disponible para nuevas oportunidades» (feature 019). */
+    availability: text.optional(),
     summary: z.array(text).min(1, { error: "debe tener al menos un párrafo" }),
     /** Nombre de archivo de la foto dentro de `src/assets/`. */
     photo: text.optional(),

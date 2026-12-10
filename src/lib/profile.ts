@@ -12,6 +12,8 @@ export type LinkIcon = (typeof linkIcons)[number];
 export const contactLabels = {
   intro: "Si mi perfil encaja con lo que buscas, escríbeme o encuéntrame en:",
   emailLabel: "Correo",
+  /** Botón del encabezado que lleva al footer de contacto (feature 019). */
+  cta: "Hablemos",
   copyright: (year: number, name: string) => `© ${year} ${name}`,
 };
 

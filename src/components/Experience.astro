@@ -20,9 +20,15 @@ const headingId = `${section.id}-titulo`;
 <section id={section.id} class="section" aria-labelledby={headingId}>
   <div class="container">
     <h2 id={headingId}>{section.title}</h2>
-    <ol class="timeline">
+    <ol class="rows">
       {items.map((item) => (
-        <li class="item">
+        <li class="row">
+          <div class="main">
+            <h3 class="title">{item.title}</h3>
+            <p class="type">{experienceTypeLabels[item.type]}</p>
+            {item.description && <p class="description">{item.description}</p>}
+          </div>
+          <p class="organization">{item.organization}</p>
           <p class="dates">
             <time datetime={item.start}>{formatDate(item.start)}</time>
             {" – "}
@@ -32,12 +38,6 @@ const headingId = `${section.id}-titulo`;
               <span>{currentLabel}</span>
             )}
           </p>
-          <div class="content">
-            <p class="type">{experienceTypeLabels[item.type]}</p>
-            <h3>{item.title}</h3>
-            <p class="organization">{item.organization}</p>
-            {item.description && <p class="description">{item.description}</p>}
-          </div>
         </li>
       ))}
     </ol>
@@ -45,71 +45,67 @@ const headingId = `${section.id}-titulo`;
 </section>
 
 <style>
-  .timeline {
-    margin-top: var(--space-6);
+  /* Experiencia como tabla con líneas finas (feature 019): apilada en móvil,
+     tres columnas (cargo · organización · fechas) desde 48rem. */
+  .rows {
+    margin-top: var(--space-8);
     padding: 0;
     list-style: none;
+    border-bottom: var(--border-width) solid var(--color-border);
   }
 
-  .item {
-    position: relative;
+  .row {
     display: grid;
-    /* minmax(0, …): con texto ampliado, las palabras largas se parten en vez de ensanchar la página. */
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-1);
-    padding-bottom: var(--space-8);
-    padding-left: var(--space-6);
-    border-left: var(--border-width) solid var(--color-border);
+    padding-block: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
   }
 
-  .item:last-child {
-    padding-bottom: 0;
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    overflow-wrap: anywhere;
   }
 
-  /* Marcador sobre la línea */
-  .item::before {
-    content: "";
-    position: absolute;
-    top: var(--space-2);
-    left: calc(var(--marker-size) / -2 - var(--border-width) / 2);
-    width: var(--marker-size);
-    height: var(--marker-size);
-    background-color: var(--color-accent);
-    border-radius: 50%;
-  }
-
-  .dates {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
+  .title {
+    font-size: var(--font-size-lg);
   }
 
   .type {
+    order: -1;
     color: var(--color-accent);
     font-size: var(--font-size-sm);
     font-weight: 600;
   }
 
-  .organization {
-    color: var(--color-text-muted);
-  }
-
-  .content {
-    overflow-wrap: anywhere;
-  }
-
   .description {
     margin-top: var(--space-2);
     max-width: var(--measure);
+    color: var(--color-text-muted);
   }
 
-  @media (min-width: 64rem) {
-    .item {
-      grid-template-columns: var(--dates-column) minmax(0, 1fr);
+  .organization {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .dates {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 48rem) {
+    .row {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) var(--dates-column);
+      align-items: baseline;
       gap: var(--space-6);
     }
 
     .dates {
-      padding-top: var(--space-1);
+      text-align: end;
     }
   }
 </style>

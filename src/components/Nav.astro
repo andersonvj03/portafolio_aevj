@@ -27,7 +27,7 @@ const { name } = Astro.props;
 <style>
   .site-nav {
     z-index: 1;
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
     border-bottom: var(--border-width) solid var(--color-border);
   }
 
@@ -97,7 +97,21 @@ const { name } = Astro.props;
     }
 
     .links {
+      align-items: center;
       column-gap: var(--space-2);
+    }
+
+    /* «Contacto» como píldora (feature 019). */
+    .links li:last-child a {
+      min-height: calc(var(--tap-min) - var(--space-2));
+      margin-inline-start: var(--space-2);
+      padding-inline: var(--space-4);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-pill);
+    }
+
+    .links li:last-child a:hover {
+      border-color: var(--color-accent);
     }
   }
 </style>

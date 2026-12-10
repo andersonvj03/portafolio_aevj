@@ -52,6 +52,13 @@ const skills = defineCollection({
     name: text,
     category: z.enum(skillCategories),
     level: z.enum(skillLevels).optional(),
+    /** Slug del logo en `src/assets/tech-icons.json` (feature 018). */
+    icon: z
+      .string()
+      .regex(/^[a-z0-9]+$/, {
+        error: "debe ser el slug de Simple Icons (p. ej. javascript)",
+      })
+      .optional(),
     /** Interno: lo añade el parser, no se escribe en el JSON. */
     position: z.number(),
   }),

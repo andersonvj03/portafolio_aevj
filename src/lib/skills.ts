@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { skillCategories, type skillLevels } from "../content.config";
+import { hasTechIcon } from "./tech-icons";
 
 export type Skill = CollectionEntry<"skills">["data"];
 export type SkillCategory = (typeof skillCategories)[number];
@@ -36,6 +37,11 @@ export async function getSkills(): Promise<Skill[]> {
       );
     }
     names.add(skill.name);
+    if (skill.icon && !hasTechIcon(skill.icon)) {
+      throw new Error(
+        `src/content/skills.json → "${skill.id}" → icon: "${skill.icon}" no existe en src/assets/tech-icons.json.`,
+      );
+    }
   }
   return skills;
 }

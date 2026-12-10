@@ -29,7 +29,7 @@ _Derivado de la [misión](mission.md) y del [roadmap](roadmap.md): un sitio de u
 - `public/` — archivos servidos tal cual: `og-image.png` (1200×630), `favicon.svg`, `favicon.png`, `apple-touch-icon.png` y `robots.txt` (feature 014); `cv/anderson-velasquez-cv.pdf` (feature 017).
 - `src/assets/tech-icons.json` — logos de un color (feature 018): título, color de marca, trazado(s) y `viewBox` opcional; de Simple Icons 16.40.0 (CC0) más Office 365 y ChatGPT aportados por el autor.
 - `src/assets/tech-icons/*.svg` — logos de varios colores (Java, C#, SQL), validados en el build con una lista blanca de elementos y atributos.
-- `src/assets/` — imágenes optimizadas por Astro en el build: la foto de perfil en la raíz y las capturas en `src/assets/projects/` (el campo `image` de un proyecto es la ruta relativa al JSON: `../../assets/projects/<archivo>`, resuelta por `image()`).
+- `src/assets/` — imágenes optimizadas por Astro en el build: la foto de perfil opcional en la raíz (ahora no se usa) y las capturas en `src/assets/projects/` (el campo `image` de un proyecto es la ruta relativa al JSON: `../../assets/projects/<archivo>`, resuelta por `image()`).
 - `.gitignore` — además de los generados y `.env*`, excluye el CV personal (`/*CV*.pdf`), que contiene teléfono y correo.
 - `.github/workflows/deploy.yml` — build (`npm ci` → `check` → `build`) y despliegue a GitHub Pages con acciones oficiales; se dispara con push a `main` o a mano.
 - `README.md` — URL pública, comandos y cómo editar el contenido.

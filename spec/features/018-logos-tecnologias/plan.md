@@ -27,6 +27,7 @@ Guardar en `src/assets/tech-icons.json` el título, el color de marca y el traza
 
 - **Color ajustado en vez de gris:** con la regla inicial (gris si < 3:1), 7 de 15 logos quedaban grises en modo oscuro. `colorFor()` mezcla el color de marca con blanco (oscuro) o negro (claro) en pasos de 5% hasta alcanzar 3:1; 9 logos conservan su color exacto en modo oscuro y 13 en modo claro.
 - **Rejilla de mosaicos:** los grupos con logos (`chips--tiles`) usan una rejilla de columnas iguales (`--logo-chip-min`), con las etiquetas sin logo como mosaicos de texto; la mezcla de tamaños anterior era difícil de escanear.
+- `/verificar` marcó como colores fijos las superficies y los colores de ajuste escritos en `src/lib/tech-icons.ts` (el primer despliegue salió antes de corregirlo, sin efecto visible); se movieron a `_contraste` en `tech-icons.json`.
 - Los datos están en `src/assets/tech-icons.json` (un único archivo con `title`, `hex` y `path`), en lugar de un SVG por logo más un archivo de colores.
 
 ## Riesgos

@@ -30,6 +30,13 @@ Guardar en `src/assets/tech-icons.json` el título, el color de marca y el traza
 - `/verificar` marcó como colores fijos las superficies y los colores de ajuste escritos en `src/lib/tech-icons.ts` (el primer despliegue salió antes de corregirlo, sin efecto visible); se movieron a `_contraste` en `tech-icons.json`.
 - Los datos están en `src/assets/tech-icons.json` (un único archivo con `title`, `hex` y `path`), en lugar de un SVG por logo más un archivo de colores.
 
+## Ampliación: logos aportados por el autor
+
+- Office 365 y ChatGPT (un color): trazados a `tech-icons.json` con `viewBox` propio; ChatGPT se guarda como lista de 5 trazados (unidos en uno se rellenaban los huecos del nudo) y se recorta al símbolo, sin la palabra «ChatGPT».
+- Java, C# y SQL (varios colores): limpiados una vez con Python (lista blanca, `style` convertido a atributos, sin `<title>`/`<style>`); a Java se le quitó el fondo blanco y la palabra «Java», y a SQL la palabra «SQL». Se renderizan con `set:html` tras validarlos en el build (`parseMultiSvg()`).
+- Sin ajuste de contraste en los de varios colores: no se puede sin desfigurarlos (p. ej. el blanco de C# va sobre morado); son decorativos, el nombre visible identifica la tecnología.
+- Marcas: Oracle, Microsoft y OpenAI restringen el uso de sus logos (por eso no están en Simple Icons); el autor decidió usarlos para indicar tecnologías que maneja.
+
 ## Riesgos
 
 - **Superficies duplicadas** — `src/lib/tech-icons.ts` necesita los valores de `--color-surface` de cada modo para calcular el contraste; se documenta que deben coincidir con `global.css`.

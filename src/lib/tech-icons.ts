@@ -13,11 +13,17 @@ const minGraphicContrast = 3;
 interface RawIcon {
   title: string;
   hex: string;
-  path: string;
+  /** Uno o varios trazados (varios si el logo tiene huecos que dependen de pintarlos por separado). */
+  path: string | string[];
+  /** Opcional: si el logo no mide 24×24 (Simple Icons). */
+  viewBox?: string;
 }
 
-export interface TechIcon {
-  path: string;
+/** Logo de un solo color (de `tech-icons.json`): el color se ajusta por modo. */
+export interface MonoTechIcon {
+  kind: "mono";
+  paths: string[];
+  viewBox: string;
   /**
    * Color en modo oscuro y claro: el de la marca si contrasta lo suficiente con la superficie;
    * si no, el mismo tono aclarado (modo oscuro) u oscurecido (modo claro) hasta llegar a 3:1.
@@ -25,6 +31,114 @@ export interface TechIcon {
   colorDark: string;
   colorLight: string;
 }
+
+/**
+ * Logo de varios colores (archivo SVG en `src/assets/tech-icons/`): conserva sus colores
+ * originales. Es decorativo (el nombre visible identifica la tecnología), por lo que no
+ * se le exige el 3:1 de WCAG 1.4.11.
+ */
+export interface MultiTechIcon {
+  kind: "multi";
+  viewBox: string;
+  /** Contenido interior del `<svg>`, ya validado con la lista blanca. */
+  markup: string;
+}
+
+export type TechIcon = MonoTechIcon | MultiTechIcon;
+
+/** Elementos y atributos permitidos en los SVG de varios colores. */
+const allowedElements = new Set([
+  "svg",
+  "g",
+  "path",
+  "ellipse",
+  "circle",
+  "rect",
+  "polygon",
+  "polyline",
+  "line",
+]);
+const allowedAttributes = new Set([
+  "xmlns",
+  "viewBox",
+  "d",
+  "fill",
+  "stroke",
+  "stroke-width",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "fill-rule",
+  "clip-rule",
+  "transform",
+  "cx",
+  "cy",
+  "r",
+  "rx",
+  "ry",
+  "x",
+  "y",
+  "width",
+  "height",
+  "points",
+  "x1",
+  "y1",
+  "x2",
+  "y2",
+  "opacity",
+  "fill-opacity",
+]);
+
+const svgFiles = import.meta.glob<string>("/src/assets/tech-icons/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+/**
+ * Valida un SVG de varios colores contra la lista blanca y devuelve su `viewBox` y su
+ * contenido interior. Rompe el build (archivo + motivo) ante cualquier otra cosa:
+ * scripts, eventos, enlaces, estilos, texto, etc.
+ */
+function parseMultiSvg(file: string, source: string): MultiTechIcon {
+  const where = file.replace(/^\//, "");
+  const tags = [...source.matchAll(/<\/?\s*([a-zA-Z][\w:-]*)/g)].map(
+    (m) => m[1] ?? "",
+  );
+  const badTag = tags.find((tag) => !allowedElements.has(tag));
+  if (badTag)
+    throw new Error(
+      `${where}: el elemento <${badTag}> no está permitido en los logos.`,
+    );
+  const attributes = [...source.matchAll(/\s([a-zA-Z][\w:-]*)\s*=/g)].map(
+    (m) => m[1] ?? "",
+  );
+  const badAttribute = attributes.find((name) => !allowedAttributes.has(name));
+  if (badAttribute) {
+    throw new Error(
+      `${where}: el atributo "${badAttribute}" no está permitido en los logos.`,
+    );
+  }
+  if (/javascript:|url\(|&#/i.test(source)) {
+    throw new Error(
+      `${where}: contiene referencias o entidades no permitidas.`,
+    );
+  }
+  const root = source.match(/<svg\b([^>]*)>([\s\S]*)<\/svg>/);
+  const viewBox = root?.[1]?.match(/viewBox="([^"]+)"/)?.[1];
+  if (!root || !viewBox)
+    throw new Error(`${where}: falta el elemento <svg> con viewBox.`);
+  return { kind: "multi", viewBox, markup: (root[2] ?? "").trim() };
+}
+
+const multiIcons = Object.fromEntries(
+  Object.entries(svgFiles).map(([file, source]) => [
+    file
+      .split("/")
+      .pop()
+      ?.replace(/\.svg$/, "") ?? file,
+    parseMultiSvg(file, source),
+  ]),
+);
 
 const icons = Object.fromEntries(
   Object.entries(techIcons).filter(([slug]) => !slug.startsWith("_")),
@@ -71,17 +185,29 @@ function colorFor(hex: string, surface: string, toward: string): string {
   return "currentColor";
 }
 
-/** ¿Existe un logo con este slug? */
-export function hasTechIcon(slug: string): boolean {
-  return slug in icons;
+for (const slug of Object.keys(multiIcons)) {
+  if (slug in icons) {
+    throw new Error(
+      `src/assets/tech-icons/${slug}.svg: el slug "${slug}" ya existe en src/assets/tech-icons.json.`,
+    );
+  }
 }
 
-/** Devuelve el trazado y los colores por modo del logo `slug`. */
+/** ¿Existe un logo con este slug (en el JSON o como archivo SVG)? */
+export function hasTechIcon(slug: string): boolean {
+  return slug in icons || slug in multiIcons;
+}
+
+/** Devuelve el logo `slug`: de un color (con colores por modo) o de varios colores. */
 export function getTechIcon(slug: string): TechIcon | undefined {
+  const multi = multiIcons[slug];
+  if (multi) return multi;
   const icon = icons[slug];
   if (!icon) return undefined;
   return {
-    path: icon.path,
+    kind: "mono",
+    paths: Array.isArray(icon.path) ? icon.path : [icon.path],
+    viewBox: icon.viewBox ?? "0 0 24 24",
     colorDark: colorFor(
       icon.hex,
       contrastData.superficieOscura,

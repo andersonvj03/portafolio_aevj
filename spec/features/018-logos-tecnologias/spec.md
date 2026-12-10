@@ -4,7 +4,7 @@
 
 ## Qué hace
 
-En los grupos «Lenguajes», «Frameworks» y «Herramientas» de la sección Habilidades, cada tecnología muestra su logo con el nombre en texto pequeño debajo, para que la sección sea más visual y se reconozca de un vistazo. Las tecnologías sin logo disponible (Java, C#, SQL, Office 365, ChatGPT) y el grupo «Análisis y metodologías» se siguen mostrando como texto.
+En los grupos «Lenguajes», «Frameworks» y «Herramientas» de la sección Habilidades, cada tecnología muestra su logo con el nombre en texto pequeño debajo, para que la sección sea más visual y se reconozca de un vistazo. El grupo «Análisis y metodologías» se sigue mostrando como texto. Java, C#, SQL, Office 365 y ChatGPT (sin logo en Simple Icons) usan logos aportados por el autor.
 
 ## Por qué
 
@@ -20,7 +20,12 @@ La sección era solo texto. Los logos ayudan a escanearla rápido (_Claridad pri
 - [x] El «Usado en» de la feature 010 se mantiene.
 - [x] Se ve correctamente a 320px, 768px y 1440px en ambos modos, y axe no muestra infracciones.
 
+## Ampliación: logos aportados por el autor
+
+- [x] Java, C#, SQL, Office 365 y ChatGPT muestran el logo aportado por el autor (SVG en `src/assets/tech-icons/`).
+- [x] Los logos de un color (Office 365, ChatGPT) van a `tech-icons.json` con `viewBox` propio y ajuste de contraste por modo; los de varios colores (Java, C#, SQL) conservan sus colores, son decorativos y se insertan en línea.
+- [x] El build valida cada SVG de varios colores con una lista blanca de elementos y atributos y falla ante scripts, eventos, `style`, enlaces o elementos no permitidos, o ante un slug duplicado.
+
 ## Fuera de alcance
 
 - Logos en las tecnologías de las tarjetas de proyecto.
-- Logos aproximados para tecnologías sin logo oficial en Simple Icons.

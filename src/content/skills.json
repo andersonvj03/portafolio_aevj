@@ -20,12 +20,14 @@
   {
     "id": "java",
     "name": "Java",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "java"
   },
   {
     "id": "csharp",
     "name": "C#",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "csharp"
   },
   {
     "id": "php",
@@ -36,7 +38,8 @@
   {
     "id": "sql",
     "name": "SQL",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "sql"
   },
   {
     "id": "html",
@@ -89,7 +92,8 @@
   {
     "id": "office-365",
     "name": "Office 365",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "office365"
   },
   {
     "id": "arduino",
@@ -112,7 +116,8 @@
   {
     "id": "chatgpt",
     "name": "ChatGPT",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "chatgpt"
   },
   {
     "id": "levantamiento-de-requerimientos",

@@ -17,8 +17,19 @@ import { buildSkillIndex } from "../lib/skill-projects";
 import { getSkills, groupByCategory } from "../lib/skills";
 
 const profile = getProfile();
-const { name, role, tagline, summary, photo, photoAlt, email, links, cvUrl } =
-  profile;
+const {
+  name,
+  role,
+  tagline,
+  headline,
+  availability,
+  summary,
+  photo,
+  photoAlt,
+  email,
+  links,
+  cvUrl,
+} = profile;
 const cv = getCvLink(cvUrl, import.meta.env.BASE_URL);
 const skills = await getSkills();
 const skillGroups = groupByCategory(skills);
@@ -30,7 +41,15 @@ const experience = await getExperience();
 
 <BaseLayout profile={profile}>
   <Nav name={name} />
-  <Header name={name} role={role} tagline={tagline} cv={cv} />
+  <Header
+    name={name}
+    role={role}
+    tagline={tagline}
+    headline={headline}
+    availability={availability}
+    cv={cv}
+    contactHref={`#${sections.contact.id}`}
+  />
   <main id={mainContentId} tabindex="-1">
     <About
       section={sections.about}
@@ -42,5 +61,11 @@ const experience = await getExperience();
     <Projects section={sections.projects} projects={projects} />
     <Experience section={sections.experience} items={experience} />
   </main>
-  <Footer section={sections.contact} name={name} email={email} links={links} />
+  <Footer
+    section={sections.contact}
+    name={name}
+    email={email}
+    links={links}
+    availability={availability}
+  />
 </BaseLayout>

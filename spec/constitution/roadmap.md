@@ -26,6 +26,7 @@ _Features completadas, en orden de implementación._
 16. **016 · Modo claro** — variante clara de la paleta según la preferencia del sistema, sin JavaScript. → `features/016-modo-claro/`
 17. **017 · Enlace al CV en PDF** — botón para descargar el currículum desde el encabezado. → `features/017-enlace-cv/`
 18. **018 · Logos de tecnologías** — logo de cada tecnología con su nombre en pequeño en Lenguajes, Frameworks y Herramientas. → `features/018-logos-tecnologias/`
+19. **019 · Rediseño visual** — tipografía serif en titulares, titular propio, marco de líneas, píldoras, experiencia en tabla y cierre grande. → `features/019-rediseno-visual/`
 
 ## Siguiente 🔜
 

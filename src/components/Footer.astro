@@ -4,9 +4,11 @@ import Icon from "./Icon.astro";
 import { contactLabels, type Profile } from "../lib/profile";
 import type { Section } from "../lib/sections";
 
-type Props = Pick<Profile, "name" | "email" | "links"> & { section: Section };
+type Props = Pick<Profile, "name" | "email" | "links" | "availability"> & {
+  section: Section;
+};
 
-const { section, name, email, links } = Astro.props;
+const { section, name, email, links, availability } = Astro.props;
 
 const headingId = `${section.id}-titulo`;
 
@@ -14,22 +16,22 @@ const year = new Date().getFullYear();
 ---
 
 <footer id={section.id} class="site-footer" aria-labelledby={headingId}>
-  <div class="container">
-    <h2 id={headingId}>{section.title}</h2>
+  <div class="container inner">
+    {availability && <p class="status">{availability}</p>}
+    <h2 id={headingId} class="title">
+      {section.title}
+    </h2>
     <p class="intro">{contactLabels.intro}</p>
+    <p class="email">
+      <a href={`mailto:${email}`}>
+        <span class="visually-hidden">{contactLabels.emailLabel}: </span>
+        {email}
+      </a>
+    </p>
     <ul class="contact">
-      <li>
-        <a class="contact-link" href={`mailto:${email}`}>
-          <Icon name="email" />
-          <span>
-            <span class="visually-hidden">{contactLabels.emailLabel}: </span>
-            {email}
-          </span>
-        </a>
-      </li>
       {links.map((link) => (
         <li>
-          <ExternalLink class="contact-link" href={link.url}>
+          <ExternalLink class="pill" href={link.url}>
             <Icon name={link.icon} />
             <span>{link.label}</span>
           </ExternalLink>
@@ -42,54 +44,72 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    padding-block: var(--space-12);
-    background-color: var(--color-surface);
+    background:
+      radial-gradient(
+        ellipse 55% 60% at 70% 100%,
+        color-mix(in srgb, var(--color-highlight) 10%, transparent),
+        transparent 70%
+      ),
+      var(--color-bg);
     border-top: var(--border-width) solid var(--color-border);
   }
 
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-block: var(--space-16) var(--space-8);
+  }
+
+  .title {
+    font-size: var(--font-size-display);
+    line-height: var(--line-height-display);
+    letter-spacing: var(--tracking-display);
+  }
+
   .intro {
-    margin-top: var(--space-2);
     max-width: var(--measure);
     color: var(--color-text-muted);
   }
 
+  .email {
+    font-family: var(--font-display);
+    font-size: var(--font-size-headline);
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .email a {
+    display: inline-block;
+    min-height: var(--tap-min);
+    color: var(--color-text);
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: var(--border-width);
+  }
+
+  .email a:hover {
+    color: var(--color-accent);
+  }
+
   .contact {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    flex-wrap: wrap;
+    gap: var(--space-3);
     padding: 0;
     list-style: none;
   }
 
-  .contact-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: var(--tap-min);
-    min-width: var(--tap-min);
-    padding-inline: var(--space-2);
-    margin-inline: calc(var(--space-2) * -1);
-    border-radius: var(--radius);
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-
-  .contact-link:hover {
-    background-color: var(--color-bg);
-  }
-
   .copyright {
-    margin-top: var(--space-8);
+    margin-top: var(--space-12);
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
   }
 
-  @media (min-width: 48rem) {
-    .contact {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: var(--space-2) var(--space-8);
+  @media (min-width: 64rem) {
+    .inner {
+      border-inline: var(--border-width) solid var(--color-border);
+      padding-block: calc(var(--space-16) * 1.5) var(--space-8);
     }
   }
 </style>

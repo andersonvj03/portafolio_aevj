@@ -24,12 +24,13 @@ _Features completadas, en orden de implementación._
 14. **013 · Rendimiento** — imágenes optimizadas, carga diferida y verificación con Lighthouse. _(Simple y rápido)_ → `features/013-rendimiento/`
 15. **014 · SEO y vista previa al compartir** — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
 16. **016 · Modo claro** — variante clara de la paleta según la preferencia del sistema, sin JavaScript. → `features/016-modo-claro/`
+17. **017 · Enlace al CV en PDF** — botón para descargar el currículum desde el encabezado. → `features/017-enlace-cv/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-1. **017 · Enlace al CV en PDF** — botón para descargar el currículum desde el encabezado. → `features/017-enlace-cv/`
+_Nada en curso. Lo siguiente sale del backlog o de nuevos proyectos para la sección de proyectos._
 
 ## Planificado 🗺️
 

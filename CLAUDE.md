@@ -32,7 +32,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - `src/content/` — contenido editable: `profile.json`, `skills.json`, `projects/` (un JSON por proyecto) y `experience.json`.
 - `src/content.config.ts` — esquemas Zod del contenido; los tipos se infieren de ellos (no hay tipos manuales).
 - `src/styles/global.css` — tokens de diseño, reset y estilos base.
-- `src/assets/` — imágenes optimizadas por Astro. `public/` — favicon, imagen Open Graph y `robots.txt`.
+- `src/assets/` — imágenes optimizadas por Astro. `public/` — favicon, imagen Open Graph, `robots.txt` y el CV en `public/cv/`.
 
 ## Convenciones
 
@@ -54,7 +54,7 @@ Sitio web estático de una sola página que muestra quién soy, mis habilidades 
 - No añadas frameworks de UI en el cliente (React, Vue…) ni frameworks CSS (Tailwind, Bootstrap…).
 - No añadas JavaScript en el cliente si se puede resolver con HTML/CSS.
 - No uses trackers ni analíticas que requieran banner de cookies.
-- No escribas datos personales (correo, teléfono) fuera de `src/content/profile.json`.
+- No escribas datos personales (correo, teléfono) fuera de `src/content/profile.json`. Única excepción, autorizada por el autor (feature 017): el CV publicado en `public/cv/`, que incluye teléfono y correo.
 - No subas archivos `.env*` ni secretos al repositorio.
 - No uses colores ni tamaños fijos en los componentes; usa los tokens.
 - No uses `any` en TypeScript sin justificarlo.

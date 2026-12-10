@@ -9,6 +9,7 @@ import Footer from "../components/Footer.astro";
 import Nav from "../components/Nav.astro";
 import { mainContentId } from "../lib/a11y";
 import { sections } from "../lib/sections";
+import { getCvLink } from "../lib/cv";
 import { getExperience } from "../lib/experience";
 import { getProfile } from "../lib/profile";
 import { getProjects } from "../lib/projects";
@@ -16,7 +17,9 @@ import { buildSkillIndex } from "../lib/skill-projects";
 import { getSkills, groupByCategory } from "../lib/skills";
 
 const profile = getProfile();
-const { name, role, tagline, summary, photo, photoAlt, email, links } = profile;
+const { name, role, tagline, summary, photo, photoAlt, email, links, cvUrl } =
+  profile;
+const cv = getCvLink(cvUrl, import.meta.env.BASE_URL);
 const skills = await getSkills();
 const skillGroups = groupByCategory(skills);
 const projects = await getProjects();
@@ -27,7 +30,7 @@ const experience = await getExperience();
 
 <BaseLayout profile={profile}>
   <Nav name={name} />
-  <Header name={name} role={role} tagline={tagline} />
+  <Header name={name} role={role} tagline={tagline} cv={cv} />
   <main id={mainContentId} tabindex="-1">
     <About
       section={sections.about}

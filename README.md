@@ -90,7 +90,9 @@ Añade un objeto a `src/content/experience.json`; se ordenan solos por fecha de 
 
 ### El perfil
 
-`src/content/profile.json` contiene nombre, rol, frase, presentación (`summary`, un párrafo por elemento), correo y perfiles (`links`, con URL `https://` e icono `github`, `linkedin`, `email` o `web`). Para añadir una foto, guárdala en `src/assets/` y añade `"photo": "foto.webp"` y `"photoAlt": "…"`.
+`src/content/profile.json` contiene nombre, rol, frase, presentación (`summary`, un párrafo por elemento), correo y perfiles (`links`, con URL `https://` e icono `github`, `linkedin`, `email` o `web`). Para añadir una foto, guárdala en `src/assets/` y añade `"photo": "foto.webp"` y `"photoAlt": "…"` (se recorta en cuadrado, centrada).
+
+El botón «Descargar CV» sale de `"cvUrl": "cv/anderson-velasquez-cv.pdf"`: para actualizar el CV, reemplaza `public/cv/anderson-velasquez-cv.pdf` con el mismo nombre.
 
 ## Publicación
 

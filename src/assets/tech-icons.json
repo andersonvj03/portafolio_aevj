@@ -1,5 +1,12 @@
 {
   "_fuente": "Simple Icons 16.40.0 (https://simpleicons.org), trazados CC0. Los logos son marcas de sus dueños; se usan para indicar tecnologías que manejo.",
+  "_contraste": {
+    "_nota": "superficieOscura y superficieClara deben coincidir con --color-surface de src/styles/global.css (features 015 y 016).",
+    "superficieOscura": "#35373c",
+    "superficieClara": "#ffffff",
+    "aclararHacia": "#ffffff",
+    "oscurecerHacia": "#000000"
+  },
   "javascript": {
     "title": "JavaScript",
     "hex": "#f7df1e",

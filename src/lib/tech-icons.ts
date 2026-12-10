@@ -1,10 +1,11 @@
 import techIcons from "../assets/tech-icons.json";
 
 /**
- * Fondo de las etiquetas de habilidad en cada modo: deben coincidir con `--color-surface`
- * de `src/styles/global.css` (oscuro: feature 015; claro: feature 016).
+ * Fondos de las etiquetas en cada modo y colores hacia los que se ajusta un logo.
+ * Viven en `tech-icons.json` (datos, no código); las superficies deben coincidir con
+ * `--color-surface` de `src/styles/global.css`.
  */
-const surfaces = { dark: "#35373c", light: "#ffffff" } as const;
+const { _contraste: contrastData } = techIcons;
 
 /** Contraste mínimo para gráficos (WCAG 1.4.11). */
 const minGraphicContrast = 3;
@@ -81,7 +82,15 @@ export function getTechIcon(slug: string): TechIcon | undefined {
   if (!icon) return undefined;
   return {
     path: icon.path,
-    colorDark: colorFor(icon.hex, surfaces.dark, "#ffffff"),
-    colorLight: colorFor(icon.hex, surfaces.light, "#000000"),
+    colorDark: colorFor(
+      icon.hex,
+      contrastData.superficieOscura,
+      contrastData.aclararHacia,
+    ),
+    colorLight: colorFor(
+      icon.hex,
+      contrastData.superficieClara,
+      contrastData.oscurecerHacia,
+    ),
   };
 }

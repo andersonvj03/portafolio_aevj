@@ -23,12 +23,13 @@ _Features completadas, en orden de implementación._
 13. **012 · Accesibilidad** — HTML semántico, contraste adecuado, textos alternativos, navegación por teclado. _(Se ve bien en cualquier dispositivo)_ → `features/012-accesibilidad/`
 14. **013 · Rendimiento** — imágenes optimizadas, carga diferida y verificación con Lighthouse. _(Simple y rápido)_ → `features/013-rendimiento/`
 15. **014 · SEO y vista previa al compartir** — título, descripción, metaetiquetas Open Graph y favicon para que el enlace se vea bien en LinkedIn y redes. → `features/014-seo/`
+16. **016 · Modo claro** — variante clara de la paleta según la preferencia del sistema, sin JavaScript. → `features/016-modo-claro/`
 
 ## Siguiente 🔜
 
 _Lo próximo a abordar. Idealmente una sola feature "en curso" a la vez._
 
-_Todas las features planificadas (Fases 1–3) están hechas. Lo siguiente sale del backlog o de nuevos proyectos para la sección de proyectos._
+1. **017 · Enlace al CV en PDF** — botón para descargar el currículum desde el encabezado. → `features/017-enlace-cv/`
 
 ## Planificado 🗺️
 
@@ -50,8 +51,6 @@ _Objetivo: que el sitio sea rápido, accesible y encontrable._
 
 _Sin comprometer ni ordenar del todo. Ideas que respetan la constitución._
 
-- **Enlace a CV en PDF** — botón de descarga del currículum, como complemento (no reemplazo) del portafolio.
-- **Añadir modo claro** — alternativa clara al tema oscuro (feature 015), según la preferencia del sistema del visitante; requiere otro color de acento, porque el amarillo no alcanza AA sobre fondo claro.
 - **Filtro de proyectos por tecnología** — encontrar rápido los proyectos relevantes para un puesto.
 - **Página de detalle por proyecto** — caso de estudio con problema, solución, capturas y aprendizajes.
 - **Versión en inglés** — ampliar el alcance a reclutadores internacionales.

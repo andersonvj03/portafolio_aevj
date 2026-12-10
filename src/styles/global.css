@@ -16,6 +16,9 @@
   --color-text: #d9dadc;
   --color-text-muted: #a9abb0;
   --color-accent: #ffc93c;
+  /* Fondo destacado (botones, «Saltar al contenido»): amarillo en ambos modos. */
+  --color-highlight: #ffc93c;
+  /* Texto sobre --color-highlight: 9,0:1. */
   --color-on-accent: #2b2d31;
   --color-border: #45474d;
 
@@ -60,6 +63,20 @@
   --section-gap: var(--space-12);
   /* Alto del menú sticky (Nav.astro): 2 filas de enlaces en móvil, 1 desde 48rem. */
   --nav-height: calc(var(--tap-min) * 2 + var(--border-width));
+}
+
+/* Modo claro (feature 016): solo si el visitante lo prefiere. Contraste AA comprobado:
+   texto 12,3:1, texto secundario 6,5:1 y acento 5,9:1 sobre --color-bg. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-bg: #f2f2f3;
+    --color-surface: #ffffff;
+    --color-text: #2b2d31;
+    --color-text-muted: #55575c;
+    --color-accent: #7a5600;
+    --color-border: #c9cacd;
+  }
 }
 
 @media (min-width: 48rem) {
@@ -226,7 +243,7 @@ a {
   left: var(--space-2);
   z-index: 2;
   padding: var(--space-2) var(--space-4);
-  background-color: var(--color-accent);
+  background-color: var(--color-highlight);
   color: var(--color-on-accent);
   border-radius: var(--radius);
   font-weight: 600;

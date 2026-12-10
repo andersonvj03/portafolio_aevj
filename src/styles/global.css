@@ -57,6 +57,9 @@
   --card-min: 18rem;
   --tap-min: 2.75rem; /* 44px: área táctil mínima */
   --icon-size: 1.25rem;
+  /* Logos de tecnologías (feature 018). */
+  --logo-size: 2rem;
+  --logo-chip-min: 8.5rem;
   --marker-size: 0.75rem;
   --dates-column: 13rem;
   --gutter: var(--space-4);

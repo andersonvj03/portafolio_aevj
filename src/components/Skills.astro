@@ -2,6 +2,7 @@
 import { levelLabels, type SkillGroup } from "../lib/skills";
 import type { Section } from "../lib/sections";
 import { usedInLabel, type ProjectRef } from "../lib/skill-projects";
+import { getTechIcon } from "../lib/tech-icons";
 
 interface Props {
   section: Section;
@@ -21,31 +22,49 @@ const headingId = `${section.id}-titulo`;
     <div class="groups">
       {groups.map((group) => {
         const groupId = `${section.id}-${group.category}`;
+        const hasLogos = group.skills.some((skill) => skill.icon);
         return (
           <div class="group">
             <h3 id={groupId}>{group.label}</h3>
-            <ul class="chips" aria-labelledby={groupId}>
-              {group.skills.map((skill) => (
-                <li class="chip">
-                  <span class="skill-name">
-                    {skill.name}
-                    {skill.level && (
-                      <span class="level"> ({levelLabels[skill.level]})</span>
+            <ul
+              class:list={["chips", { "chips--tiles": hasLogos }]}
+              aria-labelledby={groupId}
+            >
+              {group.skills.map((skill) => {
+                const logo = skill.icon ? getTechIcon(skill.icon) : undefined;
+                return (
+                  <li class:list={["chip", { "chip--logo": logo }]}>
+                    {logo && (
+                      <svg
+                        class="logo"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                        style={`--logo-dark: ${logo.colorDark}; --logo-light: ${logo.colorLight}`}
+                      >
+                        <path d={logo.path} fill="currentColor" />
+                      </svg>
                     )}
-                  </span>
-                  {(usage.get(skill.name) ?? []).length > 0 && (
-                    <span class="used-in">
-                      <span class="used-in-label">{usedInLabel}</span>{" "}
-                      {usage.get(skill.name)?.map((ref, index) => (
-                        <>
-                          {index > 0 && ", "}
-                          <a href={`#${ref.anchor}`}>{ref.title}</a>
-                        </>
-                      ))}
+                    <span class="skill-name">
+                      {skill.name}
+                      {skill.level && (
+                        <span class="level"> ({levelLabels[skill.level]})</span>
+                      )}
                     </span>
-                  )}
-                </li>
-              ))}
+                    {(usage.get(skill.name) ?? []).length > 0 && (
+                      <span class="used-in">
+                        <span class="used-in-label">{usedInLabel}</span>{" "}
+                        {usage.get(skill.name)?.map((ref, index) => (
+                          <>
+                            {index > 0 && ", "}
+                            <a href={`#${ref.anchor}`}>{ref.title}</a>
+                          </>
+                        ))}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         );
@@ -92,6 +111,46 @@ const headingId = `${section.id}-titulo`;
 
   .skill-name {
     font-weight: 600;
+  }
+
+  /* Grupos con logos (feature 018): rejilla de mosaicos del mismo ancho. */
+  .chips--tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--logo-chip-min), 1fr));
+    align-items: stretch;
+  }
+
+  .chips--tiles .chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-2);
+    text-align: center;
+  }
+
+  /* Etiqueta con logo (feature 018): logo arriba y nombre en pequeño debajo. */
+  .chip--logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: var(--logo-chip-min);
+    padding: var(--space-3);
+    text-align: center;
+  }
+
+  .logo {
+    width: var(--logo-size);
+    height: var(--logo-size);
+    color: var(--logo-dark);
+  }
+
+  @media (prefers-color-scheme: light) {
+    .logo {
+      color: var(--logo-light);
+    }
   }
 
   .used-in {

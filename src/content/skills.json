@@ -2,17 +2,20 @@
   {
     "id": "javascript",
     "name": "JavaScript",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "javascript"
   },
   {
     "id": "typescript",
     "name": "TypeScript",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "typescript"
   },
   {
     "id": "python",
     "name": "Python",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "python"
   },
   {
     "id": "java",
@@ -27,7 +30,8 @@
   {
     "id": "php",
     "name": "PHP",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "php"
   },
   {
     "id": "sql",
@@ -37,42 +41,50 @@
   {
     "id": "html",
     "name": "HTML",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "html5"
   },
   {
     "id": "css",
     "name": "CSS",
-    "category": "lenguaje"
+    "category": "lenguaje",
+    "icon": "css"
   },
   {
     "id": "django",
     "name": "Django",
-    "category": "framework"
+    "category": "framework",
+    "icon": "django"
   },
   {
     "id": "vuejs",
     "name": "Vue.js",
-    "category": "framework"
+    "category": "framework",
+    "icon": "vuedotjs"
   },
   {
     "id": "astro",
     "name": "Astro",
-    "category": "framework"
+    "category": "framework",
+    "icon": "astro"
   },
   {
     "id": "google-apps-script",
     "name": "Google Apps Script",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "googleappsscript"
   },
   {
     "id": "git",
     "name": "Git",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "git"
   },
   {
     "id": "github",
     "name": "GitHub",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "github"
   },
   {
     "id": "office-365",
@@ -82,17 +94,20 @@
   {
     "id": "arduino",
     "name": "Arduino",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "arduino"
   },
   {
     "id": "claude",
     "name": "Claude",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "claude"
   },
   {
     "id": "gemini",
     "name": "Gemini",
-    "category": "herramienta"
+    "category": "herramienta",
+    "icon": "googlegemini"
   },
   {
     "id": "chatgpt",

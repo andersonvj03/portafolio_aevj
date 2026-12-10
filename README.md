@@ -69,6 +69,7 @@ Añade un objeto a `src/content/skills.json`; se muestran en el orden del archiv
 - `id`: slug único en minúsculas con guiones.
 - `category`: `lenguaje`, `framework`, `herramienta` u `otro` (se muestra como «Análisis y metodologías»).
 - `level` (opcional): `basico`, `intermedio` o `avanzado`.
+- `icon` (opcional): slug del logo en `src/assets/tech-icons.json`. Para un logo nuevo, copia de [simpleicons.org](https://simpleicons.org) su trazado SVG (`path`), su color (`hex`) y su nombre (`title`) a ese archivo con el slug como clave.
 
 ### Experiencia y formación
 

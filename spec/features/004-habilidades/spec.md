@@ -23,5 +23,5 @@ Es una de las primeras cosas que busca un reclutador. El principio _Claridad pri
 ## Fuera de alcance
 
 - Enlazar cada habilidad con los proyectos que la demuestran (feature 010).
-- Iconos o logos por tecnología.
+- Iconos o logos por tecnología. _(Añadidos después en la feature 018.)_
 - Barras de porcentaje o gráficos de nivel.

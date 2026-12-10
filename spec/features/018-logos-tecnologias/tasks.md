@@ -14,6 +14,13 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [x] Validar contra los criterios de aceptación de `spec.md`.
 - [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
 
+## Ampliación (logos aportados por el autor)
+
+- [x] Limpiar los SVG de Java, C# y SQL y validarlos en el build con lista blanca.
+- [x] Pasar Office 365 y ChatGPT a `tech-icons.json` (con `viewBox` y varios trazados).
+- [x] Probar SVG con `<script>`, `onload`, `style`, `<image>` y slug duplicado: los cinco rompen el build.
+- [x] Revisar ambos modos, 320/768/1440px y axe (0 infracciones).
+
 ## Mantenimiento (checklist recurrente)
 
 - [ ] Al añadir una tecnología con logo en Simple Icons, copiar su trazado y color a `tech-icons.json` y poner su slug en `icon`.

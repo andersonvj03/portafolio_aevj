@@ -34,16 +34,27 @@ const headingId = `${section.id}-titulo`;
                 const logo = skill.icon ? getTechIcon(skill.icon) : undefined;
                 return (
                   <li class:list={["chip", { "chip--logo": logo }]}>
-                    {logo && (
+                    {logo?.kind === "mono" && (
                       <svg
                         class="logo"
-                        viewBox="0 0 24 24"
+                        viewBox={logo.viewBox}
                         aria-hidden="true"
                         focusable="false"
                         style={`--logo-dark: ${logo.colorDark}; --logo-light: ${logo.colorLight}`}
                       >
-                        <path d={logo.path} fill="currentColor" />
+                        {logo.paths.map((d) => (
+                          <path d={d} fill="currentColor" />
+                        ))}
                       </svg>
+                    )}
+                    {logo?.kind === "multi" && (
+                      <svg
+                        class="logo logo--multi"
+                        viewBox={logo.viewBox}
+                        aria-hidden="true"
+                        focusable="false"
+                        set:html={logo.markup}
+                      />
                     )}
                     <span class="skill-name">
                       {skill.name}

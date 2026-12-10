@@ -1,9 +1,11 @@
 ---
+import ExternalLink from "./ExternalLink.astro";
+import type { CvLink } from "../lib/cv";
 import type { Profile } from "../lib/profile";
 
-type Props = Pick<Profile, "name" | "role" | "tagline">;
+type Props = Pick<Profile, "name" | "role" | "tagline"> & { cv?: CvLink };
 
-const { name, role, tagline } = Astro.props;
+const { name, role, tagline, cv } = Astro.props;
 ---
 
 <header class="site-header">
@@ -11,6 +13,20 @@ const { name, role, tagline } = Astro.props;
     <h1 class="name">{name}</h1>
     <p class="role">{role}</p>
     {tagline && <p class="tagline">{tagline}</p>}
+    {cv &&
+      (cv.local ? (
+        <p class="actions">
+          <a class="cv-link" href={cv.href} download>
+            {cv.label} <span class="cv-details">{cv.details}</span>
+          </a>
+        </p>
+      ) : (
+        <p class="actions">
+          <ExternalLink class="cv-link" href={cv.href}>
+            {cv.label} <span class="cv-details">{cv.details}</span>
+          </ExternalLink>
+        </p>
+      ))}
   </div>
 </header>
 
@@ -38,6 +54,32 @@ const { name, role, tagline } = Astro.props;
     margin-top: var(--space-4);
     max-width: var(--measure);
     color: var(--color-text-muted);
+  }
+
+  .actions {
+    margin-top: var(--space-6);
+  }
+
+  .cv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    padding-inline: var(--space-4);
+    background-color: var(--color-highlight);
+    color: var(--color-on-accent);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cv-link:hover {
+    text-decoration: underline;
+  }
+
+  .cv-details {
+    font-weight: 400;
+    font-size: var(--font-size-sm);
   }
 
   @media (min-width: 48rem) {

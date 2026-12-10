@@ -145,7 +145,19 @@ export const profileSchema = z
         icon: z.enum(linkIcons),
       }),
     ),
-    cvUrl: webUrl.optional(),
+    /** CV en PDF: ruta dentro de `public/` (p. ej. `cv/mi-cv.pdf`) o URL `https://`. */
+    cvUrl: z
+      .string()
+      .refine(
+        (value) =>
+          /^https:\/\/\S+$/.test(value) ||
+          /^[a-z0-9][a-z0-9/_-]*\.pdf$/.test(value),
+        {
+          error:
+            "debe ser una ruta dentro de public/ terminada en .pdf (p. ej. cv/mi-cv.pdf) o una URL https://",
+        },
+      )
+      .optional(),
   })
   .refine((profile) => !profile.photo || profile.photoAlt, {
     error: 'es obligatorio cuando hay "photo"',

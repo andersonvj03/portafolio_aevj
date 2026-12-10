@@ -13,3 +13,7 @@ _Checklist accionable derivada del `plan.md`. Tareas pequeñas y concretas; marc
 - [x] Ejecutar `npm run check` y `npm run build`.
 - [x] Validar contra los criterios de aceptación de `spec.md`.
 - [x] Mover la feature a "Hecho" en `../../constitution/roadmap.md`.
+
+## Medición tras el rediseño
+
+- Lighthouse (PageSpeed Insights, móvil, ejecutado por el autor el 2026-12-10): Rendimiento 100, Accesibilidad 100, Prácticas recomendadas 100, SEO 100. La fuente web (43 KB) no afectó al rendimiento.

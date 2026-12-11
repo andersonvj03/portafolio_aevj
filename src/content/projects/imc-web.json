@@ -4,6 +4,8 @@
   "summary": "Guía y calculadora del índice de masa corporal con los criterios de la OMS: calcula tu IMC, la categoría y el rango de peso saludable, todo en el navegador y sin guardar datos.",
   "contribution": "Nueva versión, hecha desde cero, de mi IMC Web de 2023: TypeScript y Vite con desarrollo guiado por especificaciones y apoyo de Claude Code, calculadora con validación, guía con índice de contenidos, tests con Vitest, comprobación de accesibilidad con axe y despliegue en GitHub Pages con Lighthouse en la integración continua.",
   "technologies": ["TypeScript", "HTML", "CSS", "Git", "Claude"],
+  "image": "../../assets/projects/imc-web.png",
+  "imageAlt": "Captura de IMC Web: titular «Calcula tu IMC y entiende qué significa» junto al formulario de peso y altura",
   "repoUrl": "https://github.com/andersonvj03/imc-web2026",
   "featured": false,
   "order": 3,

@@ -1,0 +1,13 @@
+{
+  "title": "Noticias Interactivas SV",
+  "slug": "noticias-interactivas-sv",
+  "summary": "Mapa en tiempo real de las noticias de El Salvador: cada noticia del día aparece sobre el departamento, municipio o distrito donde ocurre, con enlace al medio original.",
+  "contribution": "Lo desarrollé con especificaciones y apoyo de Claude Code: Next.js, React y TypeScript con un mapa en MapLibre, ingesta de los RSS de los medios cada 5 minutos, ubicación de cada noticia con reglas sobre un buscador de lugares y respaldo con IA, base PostgreSQL con PostGIS en Supabase y tests con Vitest y Playwright.",
+  "technologies": ["TypeScript", "CSS", "Git", "Claude"],
+  "image": "../../assets/projects/noticias-interactivas-sv.png",
+  "imageAlt": "Captura de Noticias Interactivas SV: mapa de El Salvador con las noticias del día agrupadas por departamento y la lista de titulares a la derecha",
+  "demoUrl": "https://noticias-websv.vercel.app/",
+  "repoUrl": "https://github.com/andersonvj03/noticias-websv",
+  "featured": false,
+  "order": 4
+}

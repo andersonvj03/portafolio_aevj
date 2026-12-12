@@ -20,15 +20,15 @@ const headingId = `${section.id}-titulo`;
 <section id={section.id} class="section" aria-labelledby={headingId}>
   <div class="container">
     <h2 id={headingId}>{section.title}</h2>
-    <ol class="rows">
+    <ol class="steps">
       {items.map((item) => (
-        <li class="row">
+        <li class="step">
           <div class="main">
             <h3 class="title">{item.title}</h3>
-            <p class="type">{experienceTypeLabels[item.type]}</p>
+            <p class="type eyebrow">{experienceTypeLabels[item.type]}</p>
+            <p class="organization">{item.organization}</p>
             {item.description && <p class="description">{item.description}</p>}
           </div>
-          <p class="organization">{item.organization}</p>
           <p class="dates">
             <time datetime={item.start}>{formatDate(item.start)}</time>
             {" – "}
@@ -45,21 +45,53 @@ const headingId = `${section.id}-titulo`;
 </section>
 
 <style>
-  /* Experiencia como tabla con líneas finas (feature 019): apilada en móvil,
-     tres columnas (cargo · organización · fechas) desde 48rem. */
-  .rows {
+  /* Experiencia y formación como pasos numerados (feature 020): un número en un
+     cuadro (contador CSS, no se lee) unido al siguiente por una línea vertical. */
+  .steps {
     margin-top: var(--space-8);
     padding: 0;
     list-style: none;
-    border-bottom: var(--border-width) solid var(--color-border);
+    counter-reset: step;
   }
 
-  .row {
+  .step {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
-    padding-block: var(--space-6);
-    border-top: var(--border-width) solid var(--color-border);
+    gap: var(--space-2);
+    padding-inline-start: calc(var(--step-size) + var(--space-4));
+    padding-bottom: var(--space-8);
+    counter-increment: step;
+  }
+
+  .step::before {
+    content: counter(step) / "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--step-size);
+    height: var(--step-size);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-text);
+    font-family: var(--font-display);
+  }
+
+  /* El primero (lo más reciente) en un cuadro relleno. */
+  .step:first-child::before {
+    background-color: var(--color-highlight);
+    border-color: var(--color-highlight);
+    color: var(--color-on-accent);
+  }
+
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: var(--step-size);
+    bottom: 0;
+    left: calc(var(--step-size) / 2);
+    border-inline-start: var(--border-width) solid var(--color-border);
   }
 
   .main {
@@ -70,13 +102,17 @@ const headingId = `${section.id}-titulo`;
   }
 
   .title {
+    font-family: var(--font-display);
     font-size: var(--font-size-lg);
+    font-weight: 700;
   }
 
   .type {
     order: -1;
     color: var(--color-accent);
-    font-size: var(--font-size-sm);
+  }
+
+  .organization {
     font-weight: 600;
   }
 
@@ -86,11 +122,6 @@ const headingId = `${section.id}-titulo`;
     color: var(--color-text-muted);
   }
 
-  .organization {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-
   .dates {
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
@@ -98,10 +129,11 @@ const headingId = `${section.id}-titulo`;
   }
 
   @media (min-width: 48rem) {
-    .row {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) var(--dates-column);
+    .step {
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: baseline;
-      gap: var(--space-6);
+      gap: var(--space-8);
+      padding-bottom: var(--space-12);
     }
 
     .dates {

@@ -27,8 +27,10 @@ const { name } = Astro.props;
 <style>
   .site-nav {
     z-index: 1;
-    background-color: var(--color-bg);
-    border-bottom: var(--border-width) solid var(--color-border);
+    background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    border-bottom: var(--border-width) solid var(--color-line);
+    -webkit-backdrop-filter: blur(var(--space-3));
+    backdrop-filter: blur(var(--space-3));
   }
 
   /* Fijo al hacer scroll solo si hay alto suficiente. `em` en la media query sigue al
@@ -64,11 +66,10 @@ const { name } = Astro.props;
   .home {
     align-items: center;
     min-height: var(--tap-min);
-    padding-inline: var(--space-1);
+    padding-inline: var(--space-2);
     border-radius: var(--radius);
     color: var(--color-text);
     font-size: var(--font-size-sm);
-    font-weight: 600;
     text-decoration: none;
   }
 
@@ -82,36 +83,43 @@ const { name } = Astro.props;
 
   @media (min-width: 48rem) {
     .inner {
+      padding-block: var(--space-2);
+    }
+
+    .links {
+      align-items: center;
+      column-gap: var(--space-4);
+    }
+
+    /* «Contacto» como píldora. */
+    .links li:last-child a {
+      margin-inline-start: var(--space-2);
+      padding-inline: var(--space-6);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .links li:last-child a:hover {
+      border-color: var(--color-text);
+      color: var(--color-text);
+    }
+  }
+
+  /* Nombre en la fuente ancha, como la marca de un producto (feature 020). Solo desde
+     64rem: en tableta no cabe en la misma fila que los enlaces. */
+  @media (min-width: 64rem) {
+    .inner {
       justify-content: space-between;
     }
 
     .home {
       display: flex;
       margin-inline-start: calc(var(--space-2) * -1);
-      color: var(--color-accent);
-    }
-
-    .links a,
-    .home {
-      padding-inline: var(--space-2);
-    }
-
-    .links {
-      align-items: center;
-      column-gap: var(--space-2);
-    }
-
-    /* «Contacto» como píldora (feature 019). */
-    .links li:last-child a {
-      min-height: calc(var(--tap-min) - var(--space-2));
-      margin-inline-start: var(--space-2);
-      padding-inline: var(--space-4);
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-pill);
-    }
-
-    .links li:last-child a:hover {
-      border-color: var(--color-accent);
+      font-family: var(--font-display);
+      font-size: var(--font-size-sm);
+      letter-spacing: var(--tracking-caps);
+      text-transform: uppercase;
     }
   }
 </style>

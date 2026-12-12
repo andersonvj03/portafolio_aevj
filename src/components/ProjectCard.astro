@@ -32,23 +32,15 @@ const links = [
 ].filter((link): link is { url: string; label: string } => Boolean(link.url));
 ---
 
-<article class="card" id={projectAnchor(slug)}>
-  {image && (
-    <Picture
-      src={image}
-      formats={["avif", "webp"]}
-      alt={imageAlt ?? ""}
-      widths={cardImageWidths}
-      sizes={cardImageSizes}
-      loading="lazy"
-      class="image"
-    />
-  )}
-  <div class="body">
+<article
+  class:list={["project", { "project--image": image }]}
+  id={projectAnchor(slug)}
+>
+  <div class="text">
     <h3>{title}</h3>
     <p class="summary">{summary}</p>
     <h4 class="label">{projectLabels.contribution}</h4>
-    <p>{contribution}</p>
+    <p class="contribution">{contribution}</p>
     <h4 class="label visually-hidden">{projectLabels.technologies}</h4>
     <ul class="techs">
       {technologies.map((tech) => (
@@ -57,74 +49,87 @@ const links = [
     </ul>
     {links.length > 0 && (
       <p class="links">
-        {links.map((link) => (
-          <ExternalLink href={link.url}>
-            {link.label}
-            <span class="visually-hidden">
-              {projectLabels.linkTarget(title)}
+        {links.map((link, index) => (
+          <ExternalLink
+            class:list={["pill", { "pill--primary": index === 0 }]}
+            href={link.url}
+          >
+            <span>
+              {link.label}
+              <span class="visually-hidden">
+                {projectLabels.linkTarget(title)}
+              </span>
             </span>
           </ExternalLink>
         ))}
       </p>
     )}
   </div>
+  {image && (
+    <div class="panel dotted">
+      <div class="frame glow-card">
+        <Picture
+          src={image}
+          formats={["avif", "webp"]}
+          alt={imageAlt ?? ""}
+          widths={cardImageWidths}
+          sizes={cardImageSizes}
+          loading="lazy"
+          class="image"
+        />
+      </div>
+    </div>
+  )}
 </article>
 
 <style>
-  .card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    /* Al saltar desde una habilidad, deja aire por encima de la tarjeta. */
+  /* Proyecto como fila (feature 020): texto a la izquierda y captura en un panel
+     punteado a la derecha, como los bloques de la referencia. */
+  .project {
+    display: grid;
+    gap: var(--space-8);
+    padding-block: var(--space-12);
+    border-bottom: var(--border-width) solid var(--color-line);
+    /* Al saltar desde una habilidad o el índice, deja aire por encima. */
     scroll-margin-top: calc(var(--nav-height) + var(--space-4));
   }
 
-  /* Tarjeta destino de un enlace «Usado en» de las habilidades. */
-  .card:target {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 var(--border-width) var(--color-accent);
+  /* Proyecto destino de un enlace «Usado en» o del índice. */
+  .project:target {
+    outline: var(--border-width) solid var(--color-accent);
+    outline-offset: var(--space-2);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .card {
-      transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-    }
-  }
-
-  .image {
-    width: 100%;
-    height: auto;
-    border-bottom: var(--border-width) solid var(--color-border);
-  }
-
-  .body {
+  .text {
     display: flex;
-    flex: 1;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-3);
-    padding: var(--space-6);
+    max-width: var(--measure);
   }
 
-  /* Título del proyecto en serif (feature 019). */
   h3 {
     font-family: var(--font-display);
-    font-size: var(--font-size-2xl);
-    font-weight: 400;
-    line-height: var(--line-height-tight);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    letter-spacing: var(--tracking-display);
   }
 
   .summary {
-    color: var(--color-text-muted);
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
   }
 
   .label {
     margin-top: var(--space-2);
-    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .contribution {
+    color: var(--color-text-muted);
   }
 
   .techs {
@@ -146,8 +151,37 @@ const links = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-4);
-    margin-top: auto;
-    padding-top: var(--space-3);
-    font-weight: 600;
+    margin-top: var(--space-4);
+  }
+
+  .panel {
+    display: grid;
+    place-items: center;
+    padding: var(--space-6) var(--space-4);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  .frame {
+    width: 100%;
+    padding: var(--space-2);
+  }
+
+  .image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 64rem) {
+    .project--image {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: var(--space-12);
+    }
+
+    .panel {
+      padding: var(--space-12) var(--space-8);
+    }
   }
 </style>

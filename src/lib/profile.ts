@@ -15,7 +15,19 @@ export const contactLabels = {
   /** Botón del encabezado que lleva al footer de contacto (feature 019). */
   cta: "Hablemos",
   copyright: (year: number, name: string) => `© ${year} ${name}`,
+  /** Tarjeta de perfiles de «Sobre mí» y columnas del footer (feature 020). */
+  profilesTitle: "Encuéntrame en",
+  sectionsColumn: "Secciones",
+  profilesColumn: "Perfiles",
 };
+
+/** `https://github.com/usuario` → `github.com/usuario` (sin `www.` ni barra final). */
+export function linkHandle(url: string): string {
+  const { hostname, pathname } = new URL(url);
+  return decodeURIComponent(
+    `${hostname.replace(/^www\./, "")}${pathname}`.replace(/\/$/, ""),
+  );
+}
 
 /** Convierte `["links", 0, "url"]` en `links[0].url`. */
 function formatPath(path: PropertyKey[]): string {

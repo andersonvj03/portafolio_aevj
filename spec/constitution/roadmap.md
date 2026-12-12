@@ -27,6 +27,7 @@ _Features completadas, en orden de implementación._
 17. **017 · Enlace al CV en PDF** — botón para descargar el currículum desde el encabezado. → `features/017-enlace-cv/`
 18. **018 · Logos de tecnologías** — logo de cada tecnología con su nombre en pequeño en Lenguajes, Frameworks y Herramientas. → `features/018-logos-tecnologias/`
 19. **019 · Rediseño visual** — tipografía serif en titulares, titular propio, marco de líneas, píldoras, experiencia en tabla y cierre grande. → `features/019-rediseno-visual/`
+20. **020 · Rediseño estilo Vault** — estética oscura con brillo azul, titulares anchos, captura destacada, celdas, filas de proyectos, pasos numerados y footer en columnas, con usevault.ai como referencia de estilo. → `features/020-rediseno-vault/`
 
 ## Siguiente 🔜
 

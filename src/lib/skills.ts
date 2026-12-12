@@ -15,6 +15,10 @@ export const categoryLabels: Record<SkillCategory, string> = {
 };
 
 /** Texto visible de cada nivel. */
+/** Número de habilidades de cada celda (feature 020). */
+export const countLabel = (count: number) =>
+  `${count} ${count === 1 ? "habilidad" : "habilidades"}`;
+
 export const levelLabels: Record<SkillLevel, string> = {
   basico: "Básico",
   intermedio: "Intermedio",

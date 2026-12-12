@@ -33,5 +33,7 @@ export const navItems: { href: string; label: string }[] = Object.values(
 /** Texto accesible del menú y del enlace con el nombre. */
 export const navLabels = {
   nav: "Principal",
+  /** Botón que despliega el menú en móvil (feature 021). */
+  menu: "Menú",
   home: (name: string) => `${name}, volver al inicio`,
 };

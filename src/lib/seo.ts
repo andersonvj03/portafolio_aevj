@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Profile } from "./profile";
 
 /** Rutas (relativas a la base del sitio) de los archivos de `public/` usados en el `<head>`. */
@@ -25,6 +28,24 @@ function truncate(text: string, max: number): string {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
+/**
+ * Añade a una ruta de `public/` una versión calculada con su contenido
+ * (`og-image.png?v=1a2b3c4d`). Si la imagen cambia, cambia la URL, y LinkedIn y los
+ * navegadores la vuelven a descargar en lugar de usar la copia en caché.
+ * Si el archivo no existe, rompe el build.
+ */
+export function versioned(path: string): string {
+  const file = join(process.cwd(), "public", path);
+  if (!existsSync(file)) {
+    throw new Error(`src/lib/seo.ts → seoAssets: no existe public/${path}.`);
+  }
+  const hash = createHash("sha256")
+    .update(readFileSync(file))
+    .digest("hex")
+    .slice(0, 8);
+  return `${path}?v=${hash}`;
+}
+
 export interface SeoData {
   title: string;
   description: string;
@@ -32,6 +53,8 @@ export interface SeoData {
   canonical: string;
   /** Convierte una ruta de `public/` en URL absoluta. */
   absolute: (path: string) => string;
+  /** Como `absolute`, con la versión según el contenido (imágenes del `<head>`). */
+  asset: (path: string) => string;
   /** Datos estructurados schema.org `Person`. */
   jsonLd: Record<string, unknown>;
 }
@@ -43,6 +66,7 @@ export interface SeoData {
 export function buildSeo(profile: Profile, site: URL, base: string): SeoData {
   const basePath = base.endsWith("/") ? base : `${base}/`;
   const absolute = (path: string) => new URL(`${basePath}${path}`, site).href;
+  const asset = (path: string) => absolute(versioned(path));
   const canonical = absolute("");
   const description =
     profile.description ?? truncate(profile.summary[0] ?? "", maxDescription);
@@ -52,6 +76,7 @@ export function buildSeo(profile: Profile, site: URL, base: string): SeoData {
     description,
     canonical,
     absolute,
+    asset,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Person",
@@ -59,7 +84,7 @@ export function buildSeo(profile: Profile, site: URL, base: string): SeoData {
       jobTitle: profile.role,
       description,
       url: canonical,
-      image: absolute(seoAssets.ogImage),
+      image: asset(seoAssets.ogImage),
       sameAs: profile.links.map((link) => link.url),
     },
   };

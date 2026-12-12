@@ -15,7 +15,7 @@ if (!Astro.site) {
 }
 
 const seo = buildSeo(profile, Astro.site, import.meta.env.BASE_URL);
-const ogImage = seo.absolute(seoAssets.ogImage);
+const ogImage = seo.asset(seoAssets.ogImage);
 const imageAlt = ogImageAlt(profile.name, profile.role);
 ---
 
@@ -23,18 +23,14 @@ const imageAlt = ogImageAlt(profile.name, profile.role);
 <meta name="description" content={seo.description} />
 <link rel="canonical" href={seo.canonical} />
 
+<link rel="icon" href={seo.asset(seoAssets.faviconSvg)} type="image/svg+xml" />
 <link
   rel="icon"
-  href={seo.absolute(seoAssets.faviconSvg)}
-  type="image/svg+xml"
-/>
-<link
-  rel="icon"
-  href={seo.absolute(seoAssets.faviconPng)}
+  href={seo.asset(seoAssets.faviconPng)}
   type="image/png"
   sizes="32x32"
 />
-<link rel="apple-touch-icon" href={seo.absolute(seoAssets.appleTouchIcon)} />
+<link rel="apple-touch-icon" href={seo.asset(seoAssets.appleTouchIcon)} />
 
 <meta property="og:type" content="profile" />
 <meta property="og:locale" content={ogLocale} />

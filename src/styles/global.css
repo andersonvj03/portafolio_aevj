@@ -113,8 +113,9 @@
   --index-min: 12rem;
   --gutter: var(--space-4);
   --section-gap: var(--space-16);
-  /* Alto del menú sticky (Nav.astro): 2 filas de enlaces en móvil, 1 desde 48rem. */
-  --nav-height: calc(var(--tap-min) * 2 + var(--border-width));
+  /* Alto del menú sticky (Nav.astro): una fila con el botón «Menú» en móvil
+     (feature 021) y una fila de enlaces desde 48rem. */
+  --nav-height: calc(var(--tap-min) + var(--space-2) + var(--border-width));
 }
 
 /* Modo claro (feature 016): solo si el visitante lo prefiere. Contraste AA comprobado:

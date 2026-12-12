@@ -28,6 +28,7 @@ _Features completadas, en orden de implementación._
 18. **018 · Logos de tecnologías** — logo de cada tecnología con su nombre en pequeño en Lenguajes, Frameworks y Herramientas. → `features/018-logos-tecnologias/`
 19. **019 · Rediseño visual** — tipografía serif en titulares, titular propio, marco de líneas, píldoras, experiencia en tabla y cierre grande. → `features/019-rediseno-visual/`
 20. **020 · Rediseño estilo Vault** — estética oscura con brillo azul, titulares anchos, captura destacada, celdas, filas de proyectos, pasos numerados y footer en columnas, con usevault.ai como referencia de estilo. → `features/020-rediseno-vault/`
+21. **021 · Menú hamburguesa en móvil** — barra fija de una fila con el nombre y un botón «Menú» que despliega los enlaces, sin JavaScript. → `features/021-menu-movil/`
 
 ## Siguiente 🔜
 

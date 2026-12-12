@@ -2,7 +2,7 @@
 import { navItems, navLabels } from "../lib/sections";
 
 interface Props {
-  /** Nombre del perfil: enlace para volver arriba en pantallas anchas. */
+  /** Nombre del perfil: enlace para volver arriba. */
   name: string;
 }
 
@@ -14,6 +14,21 @@ const { name } = Astro.props;
     <a class="home" href="#top" aria-label={navLabels.home(name)}>
       {name}
     </a>
+    {/* Móvil (feature 021): botón «Menú» con <details>, sin JavaScript. */}
+    <details class="menu">
+      <summary class="menu-button">
+        <span class="bars" aria-hidden="true"></span>
+        {navLabels.menu}
+      </summary>
+      <ul class="menu-panel">
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+    {/* Tableta y computadora: enlaces en línea. */}
     <ul class="links">
       {navItems.map((item) => (
         <li>
@@ -26,6 +41,7 @@ const { name } = Astro.props;
 
 <style>
   .site-nav {
+    position: relative;
     z-index: 1;
     background-color: color-mix(in srgb, var(--color-bg) 85%, transparent);
     border-bottom: var(--border-width) solid var(--color-line);
@@ -46,49 +62,162 @@ const { name } = Astro.props;
   .inner {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-1);
   }
 
-  /* En móvil el nombre ya está justo debajo, en el encabezado. */
-  .home {
-    display: none;
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 0;
-    list-style: none;
-  }
-
+  .home,
   .links a,
-  .home {
+  .menu-panel a {
+    display: flex;
     align-items: center;
     min-height: var(--tap-min);
-    padding-inline: var(--space-2);
     border-radius: var(--radius);
     color: var(--color-text);
-    font-size: var(--font-size-sm);
     text-decoration: none;
   }
 
-  .links a {
-    display: flex;
+  /* Nombre en la fuente ancha, como la marca de un producto (feature 020). */
+  .home {
+    min-width: 0;
+    margin-inline-start: calc(var(--space-2) * -1);
+    padding-inline: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
   }
 
-  .links a:hover {
+  /* ---------- Móvil: botón «Menú» y panel desplegable (feature 021) ---------- */
+  .menu-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    padding-inline: var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .menu-button::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-button:hover {
+    border-color: var(--color-text);
+  }
+
+  /* Tres líneas que se convierten en una ✕ al abrir. */
+  .bars,
+  .bars::before,
+  .bars::after {
+    display: block;
+    width: var(--icon-size);
+    height: calc(var(--border-width) * 2);
+    background-color: currentColor;
+    border-radius: var(--radius-pill);
+  }
+
+  .bars {
+    position: relative;
+  }
+
+  .bars::before,
+  .bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .bars::before {
+    top: calc(var(--space-2) * -0.75);
+  }
+
+  .bars::after {
+    top: calc(var(--space-2) * 0.75);
+  }
+
+  .menu[open] .bars {
+    background-color: transparent;
+  }
+
+  .menu[open] .bars::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .menu[open] .bars::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  /* Panel bajo la barra, a todo el ancho y con fondo opaco. */
+  .menu-panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+    padding: var(--space-2) var(--gutter) var(--space-4);
+    background-color: var(--color-bg);
+    border-bottom: var(--border-width) solid var(--color-border);
+    list-style: none;
+  }
+
+  .menu-panel li + li {
+    border-top: var(--border-width) solid var(--color-line);
+  }
+
+  .menu-panel a {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+  }
+
+  .menu-panel a:hover {
     color: var(--color-accent);
   }
 
+  /* La lista en línea solo existe desde 48rem. */
+  .links {
+    display: none;
+  }
+
+  /* ---------- Tableta y computadora ---------- */
   @media (min-width: 48rem) {
     .inner {
+      justify-content: center;
       padding-block: var(--space-2);
     }
 
+    /* Entre 48rem y 64rem el nombre no cabe en la fila de enlaces (feature 020). */
+    .home,
+    .menu {
+      display: none;
+    }
+
     .links {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       column-gap: var(--space-4);
+      padding: 0;
+      list-style: none;
+    }
+
+    .links a {
+      padding-inline: var(--space-2);
+      font-size: var(--font-size-sm);
+    }
+
+    .links a:hover {
+      color: var(--color-accent);
     }
 
     /* «Contacto» como píldora. */
@@ -106,8 +235,6 @@ const { name } = Astro.props;
     }
   }
 
-  /* Nombre en la fuente ancha, como la marca de un producto (feature 020). Solo desde
-     64rem: en tableta no cabe en la misma fila que los enlaces. */
   @media (min-width: 64rem) {
     .inner {
       justify-content: space-between;
@@ -115,11 +242,7 @@ const { name } = Astro.props;
 
     .home {
       display: flex;
-      margin-inline-start: calc(var(--space-2) * -1);
-      font-family: var(--font-display);
       font-size: var(--font-size-sm);
-      letter-spacing: var(--tracking-caps);
-      text-transform: uppercase;
     }
   }
 </style>

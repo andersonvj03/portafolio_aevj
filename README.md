@@ -50,7 +50,7 @@ Crea `src/content/projects/<slug>.json`; el nombre del archivo debe coincidir co
 
 - Necesita al menos una prueba: `demoUrl`, `repoUrl` o `image`.
 - Cada tecnología debe escribirse **exactamente** como un `name` de `skills.json`.
-- `featured: true` lo muestra primero; después se ordena por `order` (sin repetir).
+- `featured: true` lo muestra primero y, si tiene `image`, también bajo el encabezado como captura destacada; después se ordena por `order` (sin repetir).
 - Para una captura, guárdala en `src/assets/projects/` y añade la ruta relativa al JSON y su texto alternativo:
 
   ```json
@@ -91,7 +91,7 @@ Añade un objeto a `src/content/experience.json`; se ordenan solos por fecha de 
 
 ### El perfil
 
-`src/content/profile.json` contiene nombre, rol, frase, titular (`headline`: la parte entre `*asteriscos*` se resalta en amarillo), disponibilidad (`availability`), presentación (`summary`, un párrafo por elemento), correo y perfiles (`links`, con URL `https://` e icono `github`, `linkedin`, `email` o `web`). Para añadir una foto, guárdala en `src/assets/` y añade `"photo": "foto.webp"` y `"photoAlt": "…"` (se recorta en cuadrado, centrada).
+`src/content/profile.json` contiene nombre, rol, frase, titular (`headline`: se muestra como frase grande en mayúsculas tras la captura destacada y la parte entre `*asteriscos*` se resalta en azul), disponibilidad (`availability`), presentación (`summary`, un párrafo por elemento), correo y perfiles (`links`, con URL `https://` e icono `github`, `linkedin`, `email` o `web`). Para añadir una foto, guárdala en `src/assets/` y añade `"photo": "foto.webp"` y `"photoAlt": "…"` (se muestra recortada en círculo en la tarjeta de perfiles de «Sobre mí»).
 
 El botón «Descargar CV» sale de `"cvUrl": "cv/anderson-velasquez-cv.pdf"`: para actualizar el CV, reemplaza `public/cv/anderson-velasquez-cv.pdf` con el mismo nombre.
 

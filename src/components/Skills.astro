@@ -1,5 +1,5 @@
 ---
-import { levelLabels, type SkillGroup } from "../lib/skills";
+import { countLabel, levelLabels, type SkillGroup } from "../lib/skills";
 import type { Section } from "../lib/sections";
 import { usedInLabel, type ProjectRef } from "../lib/skill-projects";
 import { getTechIcon } from "../lib/tech-icons";
@@ -19,59 +19,61 @@ const headingId = `${section.id}-titulo`;
 <section id={section.id} class="section" aria-labelledby={headingId}>
   <div class="container">
     <h2 id={headingId}>{section.title}</h2>
-    <div class="groups">
+    <div class="cells">
       {groups.map((group) => {
         const groupId = `${section.id}-${group.category}`;
-        const hasLogos = group.skills.some((skill) => skill.icon);
         return (
-          <div class="group">
-            <h3 id={groupId}>{group.label}</h3>
-            <ul
-              class:list={["chips", { "chips--tiles": hasLogos }]}
-              aria-labelledby={groupId}
-            >
+          <div class="cell">
+            <h3 id={groupId} class="cell-title">
+              {group.label}
+              <span class="cell-count">{countLabel(group.skills.length)}</span>
+            </h3>
+            <ul class="list glow-card" aria-labelledby={groupId}>
               {group.skills.map((skill) => {
                 const logo = skill.icon ? getTechIcon(skill.icon) : undefined;
+                const refs = usage.get(skill.name) ?? [];
                 return (
-                  <li class:list={["chip", { "chip--logo": logo }]}>
-                    {logo?.kind === "mono" && (
-                      <svg
-                        class="logo"
-                        viewBox={logo.viewBox}
-                        aria-hidden="true"
-                        focusable="false"
-                        style={`--logo-dark: ${logo.colorDark}; --logo-light: ${logo.colorLight}`}
-                      >
-                        {logo.paths.map((d) => (
-                          <path d={d} fill="currentColor" />
-                        ))}
-                      </svg>
-                    )}
-                    {logo?.kind === "multi" && (
-                      <svg
-                        class="logo logo--multi"
-                        viewBox={logo.viewBox}
-                        aria-hidden="true"
-                        focusable="false"
-                        set:html={logo.markup}
-                      />
-                    )}
-                    <span class="skill-name">
-                      {skill.name}
-                      {skill.level && (
-                        <span class="level"> ({levelLabels[skill.level]})</span>
+                  <li class="row">
+                    <span class:list={["mark", { "mark--check": !logo }]}>
+                      {logo?.kind === "mono" && (
+                        <svg
+                          class="logo"
+                          viewBox={logo.viewBox}
+                          aria-hidden="true"
+                          focusable="false"
+                          style={`--logo-dark: ${logo.colorDark}; --logo-light: ${logo.colorLight}`}
+                        >
+                          {logo.paths.map((d) => (
+                            <path d={d} fill="currentColor" />
+                          ))}
+                        </svg>
+                      )}
+                      {logo?.kind === "multi" && (
+                        <svg
+                          class="logo"
+                          viewBox={logo.viewBox}
+                          aria-hidden="true"
+                          focusable="false"
+                          set:html={logo.markup}
+                        />
                       )}
                     </span>
-                    {(usage.get(skill.name) ?? []).length > 0 && (
-                      <span class="used-in">
-                        <span class="used-in-label">{usedInLabel}</span>{" "}
-                        {usage.get(skill.name)?.map((ref, index) => (
-                          <>
-                            {index > 0 && ", "}
-                            <a href={`#${ref.anchor}`}>{ref.title}</a>
-                          </>
-                        ))}
-                      </span>
+                    <span class="info">
+                      <span class="skill-name">{skill.name}</span>
+                      {refs.length > 0 && (
+                        <span class="used-in">
+                          <span class="used-in-label">{usedInLabel}</span>{" "}
+                          {refs.map((ref, index) => (
+                            <>
+                              {index > 0 && ", "}
+                              <a href={`#${ref.anchor}`}>{ref.title}</a>
+                            </>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                    {skill.level && (
+                      <span class="level">{levelLabels[skill.level]}</span>
                     )}
                   </li>
                 );
@@ -85,71 +87,68 @@ const headingId = `${section.id}-titulo`;
 </section>
 
 <style>
-  .groups {
+  /* Celdas por categoría separadas por líneas finas (feature 020), cada una con una
+     mini tarjeta de filas: logo, nombre, «Usado en» y nivel. */
+  .cells {
     display: grid;
-    gap: var(--space-8);
-    margin-top: var(--space-6);
+    gap: var(--border-width);
+    margin-top: var(--space-8);
+    background-color: var(--color-line);
+    border: var(--border-width) solid var(--color-line);
   }
 
-  .chips {
+  .cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-4);
+    background-color: var(--color-bg);
+  }
+
+  .cell-title {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
     gap: var(--space-2);
-    margin-top: var(--space-3);
-    padding: 0;
-    list-style: none;
-    align-items: flex-start;
   }
 
-  .chip {
-    padding: var(--space-1) var(--space-3);
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius);
-    font-size: var(--font-size-sm);
-    overflow-wrap: anywhere;
-  }
-
-  .level {
+  .cell-count {
     color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: 400;
   }
 
-  .chip:has(.used-in) {
+  .list {
+    padding: var(--space-2) var(--space-4);
+    list-style: none;
+  }
+
+  .row {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
   }
 
-  .skill-name {
-    font-weight: 600;
+  .row + .row {
+    border-top: var(--border-width) solid var(--color-border);
   }
 
-  /* Grupos con logos (feature 018): rejilla de mosaicos del mismo ancho. */
-  .chips--tiles {
+  /* Círculo con el logo, o con una marca ✓ si la habilidad no tiene logo. */
+  .mark {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(var(--logo-chip-min), 1fr));
-    align-items: stretch;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
   }
 
-  .chips--tiles .chip {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-1);
-    padding: var(--space-3) var(--space-2);
-    text-align: center;
-  }
-
-  /* Etiqueta con logo (feature 018): logo arriba y nombre en pequeño debajo. */
-  .chip--logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-1);
-    min-width: var(--logo-chip-min);
-    padding: var(--space-3);
-    text-align: center;
+  .mark--check::before {
+    content: "✓" / "";
+    color: var(--color-accent);
   }
 
   .logo {
@@ -164,20 +163,44 @@ const headingId = `${section.id}-titulo`;
     }
   }
 
-  .used-in {
-    color: var(--color-text-muted);
+  .info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-name {
+    font-weight: 600;
   }
 
   /* Enlaces en línea (no inline-block) para que la coma no se separe del nombre;
      el interlineado amplio les da altura táctil. */
   .used-in {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
     line-height: var(--line-height-loose);
   }
 
-  @media (min-width: 64rem) {
-    .groups {
+  /* Nivel en una pastilla verde, como un estado. */
+  .level {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    padding: 0 var(--space-2);
+    background-color: color-mix(in srgb, var(--color-success) 12%, transparent);
+    border-radius: var(--radius-pill);
+    color: var(--color-success);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .cells {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-8) var(--space-12);
+    }
+
+    .cell {
+      padding: var(--space-8);
     }
   }
 </style>

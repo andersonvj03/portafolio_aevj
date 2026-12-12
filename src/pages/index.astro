@@ -7,12 +7,13 @@ import Projects from "../components/Projects.astro";
 import Experience from "../components/Experience.astro";
 import Footer from "../components/Footer.astro";
 import Nav from "../components/Nav.astro";
+import Showcase from "../components/Showcase.astro";
 import { mainContentId } from "../lib/a11y";
 import { sections } from "../lib/sections";
 import { getCvLink } from "../lib/cv";
 import { getExperience } from "../lib/experience";
 import { getProfile } from "../lib/profile";
-import { getProjects } from "../lib/projects";
+import { getProjects, getShowcaseProject } from "../lib/projects";
 import { buildSkillIndex } from "../lib/skill-projects";
 import { getSkills, groupByCategory } from "../lib/skills";
 
@@ -35,6 +36,7 @@ const skills = await getSkills();
 const skillGroups = groupByCategory(skills);
 const projects = await getProjects();
 const skillUsage = buildSkillIndex(skills, projects);
+const showcase = getShowcaseProject(projects);
 
 const experience = await getExperience();
 ---
@@ -45,17 +47,20 @@ const experience = await getExperience();
     name={name}
     role={role}
     tagline={tagline}
-    headline={headline}
     availability={availability}
     cv={cv}
     contactHref={`#${sections.contact.id}`}
   />
   <main id={mainContentId} tabindex="-1">
+    {showcase && <Showcase project={showcase} />}
     <About
       section={sections.about}
       summary={summary}
       photo={photo}
       photoAlt={photoAlt}
+      headline={headline}
+      links={links}
+      role={role}
     />
     <Skills section={sections.skills} groups={skillGroups} usage={skillUsage} />
     <Projects section={sections.projects} projects={projects} />

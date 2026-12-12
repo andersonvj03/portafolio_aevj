@@ -1,0 +1,89 @@
+---
+import { Picture } from "astro:assets";
+import {
+  projectLabels,
+  showcaseImageSizes,
+  showcaseImageWidths,
+  type Project,
+} from "../lib/projects";
+import { projectAnchor } from "../lib/skill-projects";
+
+interface Props {
+  /** Proyecto destacado con captura (lo elige `getShowcaseProject()`). */
+  project: Project & { image: NonNullable<Project["image"]> };
+}
+
+const { project } = Astro.props;
+---
+
+<div class="showcase">
+  <div class="container">
+    <figure class="frame glow-card">
+      <Picture
+        src={project.image}
+        formats={["avif", "webp"]}
+        alt={project.imageAlt ?? ""}
+        widths={showcaseImageWidths}
+        sizes={showcaseImageSizes}
+        class="image"
+      />
+      <figcaption class="caption">
+        <span class="eyebrow">{projectLabels.featured}</span>
+        <a href={`#${projectAnchor(project.slug)}`}>{project.title}</a>
+      </figcaption>
+    </figure>
+  </div>
+</div>
+
+<style>
+  /* Captura del proyecto destacado bajo el hero (feature 020), como la ventana de
+     producto de la referencia: marco con borde azul y brillo. */
+  .showcase {
+    padding-bottom: var(--section-gap);
+  }
+
+  .frame {
+    overflow: hidden;
+    padding: var(--space-2);
+  }
+
+  .image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-3) var(--space-1);
+  }
+
+  .caption a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .caption a::after {
+    content: "→" / "";
+    margin-inline-start: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    .frame {
+      padding: var(--space-3);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .showcase > .container {
+      border-inline: var(--border-width) solid var(--color-line);
+    }
+  }
+</style>

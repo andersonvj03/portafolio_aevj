@@ -5,7 +5,7 @@
   "contribution": "Definí la misión, el roadmap y la especificación de cada feature, y desarrollé el sitio con Astro y TypeScript estricto con apoyo de Claude Code. El contenido vive en archivos JSON validados en el build, con diseño responsive en CSS propio y sin JavaScript en el cliente.",
   "technologies": ["Astro", "TypeScript", "HTML", "CSS", "Git", "Claude"],
   "image": "../../assets/projects/portafolio-personal.png",
-  "imageAlt": "Captura de este portafolio: encabezado con mi nombre, el titular resaltado y los botones para descargar el CV y contactar",
+  "imageAlt": "Captura de este portafolio: encabezado con mi nombre bajo un arco de luz azul, el rol y los botones para descargar el CV y contactar",
   "repoUrl": "https://github.com/andersonvj03/portafolio_aevj",
   "featured": true,
   "order": 1

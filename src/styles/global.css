@@ -5,69 +5,73 @@
  * Nota: los media queries no admiten variables CSS, por eso los breakpoints se escriben literales.
  */
 
-/* ---------- Fuente de titulares (feature 019) ----------
-   Instrument Serif, SIL Open Font License 1.1 (ver src/assets/fonts/OFL.txt). */
+/* ---------- Fuentes (feature 020) ----------
+   Archivo (instancia de ancho 125 % y peso 700) para titulares y Outfit variable para el
+   texto. Ambas con SIL Open Font License 1.1 (ver src/assets/fonts/OFL-*.txt). */
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Archivo Expanded";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
-  src: url("../assets/fonts/instrument-serif-latin-400-normal.woff2")
-    format("woff2");
+  src: url("../assets/fonts/archivo-expanded-latin-700.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2")
-    format("woff2");
+  src: url("../assets/fonts/outfit-latin-variable.woff2") format("woff2");
 }
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Colores: tema oscuro (feature 015). Contraste AA comprobado:
-     texto 9,9:1 y acento 9,0:1 sobre --color-bg; texto secundario 6,0:1 sobre
-     --color-bg y 5,2:1 sobre --color-surface; --color-on-accent 9,0:1 sobre el acento. */
+  /* Colores: tema oscuro (feature 020). Contraste AA comprobado:
+     texto 19:1, texto secundario 8,6:1 y acento 8,1:1 sobre --color-bg;
+     texto secundario 8,1:1 y acento 7,6:1 sobre --color-surface;
+     --color-on-accent 20,6:1 sobre --color-highlight. */
   color-scheme: dark;
-  --color-bg: #2b2d31;
-  --color-surface: #35373c;
-  --color-text: #d9dadc;
-  --color-text-muted: #a9abb0;
-  --color-accent: #ffc93c;
-  /* Fondo destacado (botones, «Saltar al contenido»): amarillo en ambos modos. */
-  --color-highlight: #ffc93c;
-  /* Texto sobre --color-highlight: 9,0:1. */
-  --color-on-accent: #2b2d31;
-  --color-border: #45474d;
-  /* Punto «Disponible» (decorativo: el texto lo dice). */
-  --color-success: #5bd38a;
+  --color-bg: #03020b;
+  --color-surface: #0c0b1c;
+  --color-text: #f5f5fa;
+  --color-text-muted: #a6a5b8;
+  --color-accent: #8e9aff;
+  /* Fondo de los botones principales y de «Saltar al contenido». */
+  --color-highlight: #ffffff;
+  --color-on-accent: #03020b;
+  /* Bordes de componentes (píldoras, tarjetas). */
+  --color-border: #2a2944;
+  /* Líneas del marco de la página: más tenues que los bordes. */
+  --color-line: #17162b;
+  /* Brillo azul decorativo (arco del encabezado, tarjetas, paneles). */
+  --color-glow: #2e43ff;
+  /* Punto «Disponible» y nivel de las habilidades. */
+  --color-success: #4ade80;
 
-  /* Tipografía: titulares en serif (feature 019), texto en sans del sistema. */
-  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  /* Tipografía: titulares anchos (Archivo Expanded) y texto en Outfit (feature 020). */
+  --font-display: "Archivo Expanded", "Arial Black", Arial, sans-serif;
   --font-sans:
-    -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Liberation Sans", system-ui, sans-serif;
+    "Outfit", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Liberation Sans", sans-serif;
+  --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
+  --font-size-base: 1.0625rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-size-2xl: 2rem;
-  --font-size-3xl: 2.75rem;
-  /* Nombre del encabezado: fluido entre celular y computadora (feature 019). */
-  --font-size-display: clamp(2.75rem, 1.5rem + 6vw, 6rem);
-  /* Titular del encabezado y «¿Hablamos?» del footer. */
-  --font-size-headline: clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
+  /* Nombre del encabezado: fluido entre celular y computadora. */
+  --font-size-hero: clamp(2.25rem, 1rem + 5.4vw, 4.5rem);
+  /* Frase grande en mayúsculas (titular) y cierre «¿Hablamos?». */
+  --font-size-statement: clamp(1.375rem, 0.85rem + 2.4vw, 2.75rem);
+  --font-size-display: clamp(2.5rem, 1rem + 6.4vw, 5.5rem);
   /* Títulos de sección. */
-  --font-size-section: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
-  --line-height-display: 1.05;
-  /* Interletraje de los titulares grandes en serif. */
-  --tracking-display: -0.02em;
-  --tracking-section: -0.01em;
+  --font-size-section: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+  --line-height-display: 1.1;
   --line-height-tight: 1.2;
   --line-height-base: 1.6;
   --line-height-loose: 1.9;
+  --tracking-display: 0.01em;
+  --tracking-caps: 0.08em;
 
   /* Espaciados */
   --space-1: 0.25rem;
@@ -78,49 +82,66 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --space-24: 6rem;
 
   /* Layout */
   --radius: 0.5rem;
   --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
   --radius-pill: 999px;
   --border-width: 1px;
-  --content-max: 72rem;
-  --measure: 65ch;
-  --photo-size: 10rem;
-  --card-min: 18rem;
+  --content-max: 76rem;
+  --measure: 62ch;
   --tap-min: 2.75rem; /* 44px: área táctil mínima */
   --icon-size: 1.25rem;
+  /* Círculo con flecha de las píldoras principales. */
+  --arrow-size: 1.75rem;
+  /* Números de los pasos de la experiencia. */
+  --step-size: 2.5rem;
+  /* Separación de los puntos de los paneles punteados. */
+  --dot-gap: 1rem;
   /* Logos de tecnologías (feature 018). */
-  --logo-size: 2rem;
-  --logo-chip-min: 8.5rem;
-  --dates-column: 13rem;
+  --logo-size: 1.75rem;
+  /* Marcas «+» del marco de líneas. */
+  --cross-size: 0.875rem;
+  /* Feature 020: ancho mínimo del arco del encabezado, forma brillante tras la frase
+     grande, ancho máximo de la tarjeta de perfiles y ancho mínimo de cada enlace del
+     índice de proyectos. */
+  --arc-min: 100rem;
+  --shape-size: 16rem;
+  --card-max: 24rem;
+  --index-min: 12rem;
   --gutter: var(--space-4);
-  --section-gap: var(--space-12);
+  --section-gap: var(--space-16);
   /* Alto del menú sticky (Nav.astro): 2 filas de enlaces en móvil, 1 desde 48rem. */
   --nav-height: calc(var(--tap-min) * 2 + var(--border-width));
 }
 
 /* Modo claro (feature 016): solo si el visitante lo prefiere. Contraste AA comprobado:
-   texto 12,3:1, texto secundario 6,5:1 y acento 5,9:1 sobre --color-bg. */
+   texto 18,3:1, texto secundario 7,9:1 y acento 7,2:1 sobre --color-bg; el verde de
+   --color-success, 5,9:1 sobre su pastilla de nivel (12 % de verde sobre blanco). */
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --color-bg: #f2f2f3;
+    --color-bg: #f7f7fb;
     --color-surface: #ffffff;
-    --color-text: #2b2d31;
-    --color-text-muted: #55575c;
-    --color-accent: #7a5600;
-    --color-border: #c9cacd;
-    --color-success: #15803d;
+    --color-text: #0b0a1a;
+    --color-text-muted: #4c4b60;
+    --color-accent: #2a3bd8;
+    --color-highlight: #0b0a1a;
+    --color-on-accent: #ffffff;
+    --color-border: #d6d6e4;
+    --color-line: #e4e4ee;
+    --color-glow: #4b5cff;
+    --color-success: #166534;
   }
 }
 
 @media (min-width: 48rem) {
   :root {
     --gutter: var(--space-8);
-    --section-gap: var(--space-16);
-    --photo-size: 16rem;
-    --nav-height: calc(var(--tap-min) + var(--border-width));
+    --section-gap: var(--space-24);
+    --nav-height: calc(var(--tap-min) + var(--space-4) + var(--border-width));
   }
 }
 
@@ -215,34 +236,21 @@ h3 {
   line-height: var(--line-height-tight);
 }
 
-/* Títulos de sección en serif (feature 019). */
+/* Titulares anchos (feature 020). */
+h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: var(--tracking-section);
-}
-
-h1 {
-  font-size: var(--font-size-2xl);
-}
-
-h2 {
-  font-size: var(--font-size-xl);
-}
-
-h3 {
-  font-size: var(--font-size-lg);
-}
-
-@media (min-width: 48rem) {
-  h1 {
-    font-size: var(--font-size-3xl);
-  }
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
 }
 
 h2 {
   font-size: var(--font-size-section);
-  line-height: var(--line-height-display);
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
 }
 
 a {
@@ -265,6 +273,15 @@ a {
 
 .section {
   padding-block: var(--section-gap);
+}
+
+/* Etiqueta pequeña en mayúsculas sobre un título. */
+.eyebrow {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }
 
 /* Oculta visualmente un texto pero lo mantiene para lectores de pantalla. */
@@ -299,14 +316,14 @@ a {
 }
 
 .skip-link:focus-visible {
-  outline-color: var(--color-text);
+  outline-color: var(--color-accent);
 }
 
-/* ---------- Píldoras (feature 019) ---------- */
+/* ---------- Píldoras (features 019 y 020) ---------- */
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-height: var(--tap-min);
   padding-inline: var(--space-6);
   border: var(--border-width) solid var(--color-border);
@@ -320,10 +337,28 @@ a {
   border-color: var(--color-text);
 }
 
+/* Principal: píldora clara con un anillo y un círculo con flecha (feature 020). */
 .pill--primary {
+  padding-inline-end: var(--space-2);
   background-color: var(--color-highlight);
   border-color: var(--color-highlight);
   color: var(--color-on-accent);
+  box-shadow: 0 0 0 calc(var(--border-width) * 4)
+    color-mix(in srgb, var(--color-highlight) 18%, transparent);
+}
+
+/* La flecha es decorativa: el texto alternativo vacío evita que se lea. */
+.pill--primary::after {
+  content: "→" / "";
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  background-color: var(--color-on-accent);
+  color: var(--color-highlight);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
 }
 
 .pill--primary:hover {
@@ -331,17 +366,26 @@ a {
   text-decoration: underline;
 }
 
-/* Indicador «Disponible para…» con un punto. */
-.status {
+/* Etiqueta con borde, p. ej. la disponibilidad del encabezado. */
+.badge {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  padding: var(--space-1) var(--space-3);
+  background-color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
 }
 
+/* Indicador «Disponible para…» con un punto. */
 .status::before {
   content: "";
+  flex-shrink: 0;
   width: var(--space-2);
   height: var(--space-2);
   background-color: var(--color-success);
@@ -350,28 +394,55 @@ a {
     color-mix(in srgb, var(--color-success) 25%, transparent);
 }
 
-/* ---------- Marco de líneas finas (feature 019) ----------
+/* ---------- Paneles y tarjetas (feature 020) ---------- */
+
+/* Panel con una rejilla de puntos tenues. */
+.dotted {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-text-muted) 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: var(--dot-gap) var(--dot-gap);
+}
+
+/* Tarjeta con borde azul y un brillo suave. */
+.glow-card {
+  background-color: var(--color-surface);
+  border: var(--border-width) solid
+    color-mix(in srgb, var(--color-glow) 55%, var(--color-border));
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 0 var(--space-8) color-mix(in srgb, var(--color-glow) 22%, transparent),
+    inset 0 var(--border-width) 0
+      color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+/* ---------- Marco de líneas finas (features 019 y 020) ----------
    Desde 64rem, cada sección se enmarca con líneas verticales y una horizontal,
-   con pequeñas cruces en las esquinas superiores. */
+   con marcas «+» en las esquinas superiores. */
 @media (min-width: 64rem) {
-  .section {
+  .section,
+  .framed {
     padding-block: 0;
-    border-top: var(--border-width) solid var(--color-border);
+    border-top: var(--border-width) solid var(--color-line);
   }
 
-  .section > .container {
+  .section > .container,
+  .framed > .container {
     position: relative;
     padding-block: var(--section-gap);
-    border-inline: var(--border-width) solid var(--color-border);
+    border-inline: var(--border-width) solid var(--color-line);
   }
 
   .section > .container::before,
-  .section > .container::after {
+  .section > .container::after,
+  .framed > .container::before,
+  .framed > .container::after {
     content: "";
     position: absolute;
-    top: calc(var(--space-2) * -1);
-    width: var(--space-4);
-    height: var(--space-4);
+    top: calc(var(--cross-size) / -2);
+    width: var(--cross-size);
+    height: var(--cross-size);
     background:
       linear-gradient(var(--color-text-muted), var(--color-text-muted)) center /
         100% var(--border-width) no-repeat,
@@ -379,12 +450,14 @@ a {
         var(--border-width) 100% no-repeat;
   }
 
-  .section > .container::before {
-    left: calc(var(--space-2) * -1);
+  .section > .container::before,
+  .framed > .container::before {
+    left: calc(var(--cross-size) / -2);
   }
 
-  .section > .container::after {
-    right: calc(var(--space-2) * -1);
+  .section > .container::after,
+  .framed > .container::after {
+    right: calc(var(--cross-size) / -2);
   }
 }
 

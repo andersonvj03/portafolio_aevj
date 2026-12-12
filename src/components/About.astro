@@ -1,15 +1,22 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Picture } from "astro:assets";
+import ExternalLink from "./ExternalLink.astro";
+import Icon from "./Icon.astro";
 import { loadAsset } from "../lib/assets";
+import { parseHeadline } from "../lib/headline";
 import type { Section } from "../lib/sections";
-import type { Profile } from "../lib/profile";
+import { contactLabels, linkHandle, type Profile } from "../lib/profile";
 
-type Props = Pick<Profile, "summary" | "photo" | "photoAlt"> & {
+type Props = Pick<
+  Profile,
+  "summary" | "photo" | "photoAlt" | "headline" | "links" | "role"
+> & {
   section: Section;
 };
 
-const { section, summary, photo, photoAlt } = Astro.props;
+const { section, summary, photo, photoAlt, headline, links, role } =
+  Astro.props;
 
 let photoSrc: ImageMetadata | undefined;
 if (photo) {
@@ -17,43 +24,126 @@ if (photo) {
   photoSrc = await loadAsset(photo, "src/content/profile.json → photo");
 }
 
+const segments = headline ? parseHeadline(headline) : [];
 const headingId = `${section.id}-titulo`;
+const cardTitleId = `${section.id}-perfiles`;
 ---
 
+{segments.length > 0 && (
+  <div class="framed statement-block">
+    <div class="container">
+      <p class="statement">
+        {segments.map((segment) =>
+          segment.highlight ? (
+            <em class="highlight">{segment.text}</em>
+          ) : (
+            segment.text
+          ),
+        )}
+      </p>
+    </div>
+  </div>
+)}
+
 <section id={section.id} class="section" aria-labelledby={headingId}>
-  <div class:list={["container", "about", { "about--photo": photoSrc }]}>
-    {photoSrc && (
-      <Picture
-        src={photoSrc}
-        formats={["avif", "webp"]}
-        alt={photoAlt ?? ""}
-        width={256}
-        height={256}
-        densities={[1.5, 2]}
-        priority
-        class="photo"
-      />
-    )}
+  <div class="container about">
     <div class="text">
       <h2 id={headingId}>{section.title}</h2>
       {summary.map((paragraph) => (
         <p>{paragraph}</p>
       ))}
     </div>
+    {links.length > 0 && (
+      <div class="panel dotted">
+        <div class="card glow-card">
+          {photoSrc && (
+            <Picture
+              src={photoSrc}
+              formats={["avif", "webp"]}
+              alt={photoAlt ?? ""}
+              width={96}
+              height={96}
+              densities={[1.5, 2]}
+              loading="lazy"
+              class="photo"
+            />
+          )}
+          <h3 id={cardTitleId} class="card-title">
+            {contactLabels.profilesTitle}
+            <span class="card-subtitle">{role}</span>
+          </h3>
+          <ul class="profiles" aria-labelledby={cardTitleId}>
+            {links.map((link) => (
+              <li>
+                <ExternalLink class="profile" href={link.url}>
+                  <span class="profile-icon">
+                    <Icon name={link.icon} />
+                  </span>
+                  <span class="profile-text">
+                    <span class="profile-label">{link.label}</span>
+                    <span class="profile-handle">{linkHandle(link.url)}</span>
+                  </span>
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )}
   </div>
 </section>
 
 <style>
-  .about {
-    display: grid;
-    gap: var(--space-6);
+  /* Frase grande en mayúsculas con una forma azul brillante detrás (feature 020). */
+  /* El recorte deja ver las marcas «+» del marco, que sobresalen por arriba. */
+  .statement-block {
+    overflow: clip;
+    overflow-clip-margin: var(--cross-size);
   }
 
-  .photo {
-    width: var(--photo-size);
+  .statement-block .container {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--section-gap);
+  }
+
+  .statement-block .container > :first-child::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(50%, var(--shape-size));
     aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--radius);
+    border: calc(var(--border-width) * 2) solid
+      color-mix(in srgb, var(--color-glow) 70%, transparent);
+    border-radius: var(--space-16);
+    box-shadow:
+      0 0 var(--space-6) color-mix(in srgb, var(--color-glow) 45%, transparent),
+      inset 0 0 var(--space-6)
+        color-mix(in srgb, var(--color-glow) 35%, transparent);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .statement {
+    max-width: 30ch;
+    margin-inline: auto;
+    font-family: var(--font-display);
+    font-size: var(--font-size-statement);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--tracking-display);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .highlight {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .about {
+    display: grid;
+    gap: var(--space-12);
   }
 
   .text {
@@ -62,13 +152,114 @@ const headingId = `${section.id}-titulo`;
 
   .text p {
     margin-top: var(--space-4);
+    color: var(--color-text-muted);
   }
 
-  @media (min-width: 48rem) {
-    .about--photo {
-      grid-template-columns: auto 1fr;
-      align-items: start;
-      gap: var(--space-12);
+  .text p:first-of-type {
+    margin-top: var(--space-6);
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
+  }
+
+  .panel {
+    display: grid;
+    place-items: center;
+    padding: var(--space-8) var(--space-4);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  .card {
+    width: min(100%, var(--card-max));
+    padding: var(--space-6);
+  }
+
+  .photo {
+    width: var(--space-16);
+    height: var(--space-16);
+    margin-bottom: var(--space-4);
+    object-fit: cover;
+    border-radius: var(--radius-pill);
+  }
+
+  .card-title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--font-size-base);
+  }
+
+  .card-subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+  }
+
+  .profiles {
+    display: grid;
+    margin-top: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .profiles li + li {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .profile::after {
+    content: "↗" / "";
+    margin-inline-start: auto;
+    color: var(--color-text-muted);
+  }
+
+  .profile:hover .profile-label {
+    text-decoration: underline;
+  }
+
+  .profile-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+
+  .profile-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .profile-label {
+    font-weight: 600;
+  }
+
+  .profile-handle {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 64rem) {
+    .about {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: var(--space-16);
+    }
+
+    .panel {
+      padding: var(--space-12);
     }
   }
 </style>

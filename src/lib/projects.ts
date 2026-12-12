@@ -8,14 +8,20 @@ export type Project = CollectionEntry<"projects">["data"];
 export const cardImageWidths = [320, 480, 640, 960, 1280];
 
 /**
- * Ancho que ocupa la captura según la rejilla de `Projects.astro`: 1 columna en móvil,
- * 2 desde 48rem y 3 (contenedor de 72rem) desde 64rem.
+ * Ancho que ocupa la captura en la fila del proyecto (feature 020): todo el ancho en
+ * móvil y tableta; la columna derecha (≈ 36rem) desde 64rem.
  */
-export const cardImageSizes =
-  "(min-width: 64rem) 22rem, (min-width: 48rem) 50vw, 100vw";
+export const cardImageSizes = "(min-width: 64rem) 36rem, 92vw";
+
+/** Anchos y tamaño de la captura destacada bajo el encabezado (feature 020). */
+export const showcaseImageWidths = [480, 800, 1280];
+export const showcaseImageSizes = "(min-width: 76rem) 72rem, 92vw";
 
 /** Textos visibles de las tarjetas de proyecto. */
 export const projectLabels = {
+  /** Etiqueta de la captura destacada y del índice de proyectos (feature 020). */
+  featured: "Proyecto destacado",
+  index: "Índice de proyectos",
   contribution: "Mi aporte",
   technologies: "Tecnologías",
   demo: "Ver demo",
@@ -58,4 +64,14 @@ export async function getProjects(): Promise<Project[]> {
     .sort(
       (a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order,
     );
+}
+
+/** Primer proyecto destacado con captura, para mostrarlo bajo el encabezado (feature 020). */
+export function getShowcaseProject(
+  projects: Project[],
+): (Project & { image: NonNullable<Project["image"]> }) | undefined {
+  return projects.find(
+    (project): project is Project & { image: NonNullable<Project["image"]> } =>
+      project.featured && Boolean(project.image),
+  );
 }

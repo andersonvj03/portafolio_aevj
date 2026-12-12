@@ -1,7 +1,8 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
-import type { Project } from "../lib/projects";
+import { projectLabels, type Project } from "../lib/projects";
 import type { Section } from "../lib/sections";
+import { projectAnchor } from "../lib/skill-projects";
 
 interface Props {
   section: Section;
@@ -16,7 +17,18 @@ const headingId = `${section.id}-titulo`;
 <section id={section.id} class="section" aria-labelledby={headingId}>
   <div class="container">
     <h2 id={headingId}>{section.title}</h2>
-    <div class="grid">
+    {projects.length > 1 && (
+      <nav class="index" aria-label={projectLabels.index}>
+        <ol>
+          {projects.map((project) => (
+            <li>
+              <a href={`#${projectAnchor(project.slug)}`}>{project.title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <div class="rows">
       {projects.map((project) => (
         <ProjectCard project={project} />
       ))}
@@ -25,13 +37,57 @@ const headingId = `${section.id}-titulo`;
 </section>
 
 <style>
-  .grid {
+  /* Índice de proyectos como la barra de pestañas de la referencia (feature 020),
+     pero con enlaces a anclas: sin JavaScript. */
+  .index {
+    margin-top: var(--space-8);
+    border-block: var(--border-width) solid var(--color-line);
+  }
+
+  .index ol {
     display: grid;
     grid-template-columns: repeat(
-      auto-fill,
-      minmax(min(var(--card-min), 100%), 1fr)
+      auto-fit,
+      minmax(min(var(--index-min), 100%), 1fr)
     );
-    gap: var(--space-6);
-    margin-top: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .index li + li {
+    border-top: var(--border-width) solid var(--color-line);
+  }
+
+  .index a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: var(--space-3) var(--space-4);
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .index a:hover {
+    color: var(--color-text);
+    box-shadow: inset 0 calc(var(--border-width) * -2) 0 var(--color-text);
+  }
+
+  .rows {
+    display: grid;
+  }
+
+  @media (min-width: 48rem) {
+    .index li + li {
+      border-top: 0;
+    }
+
+    .index li {
+      border-inline-start: var(--border-width) solid var(--color-line);
+    }
+
+    .index li:first-child {
+      border-inline-start: 0;
+    }
   }
 </style>

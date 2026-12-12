@@ -1,57 +1,44 @@
 ---
 import ExternalLink from "./ExternalLink.astro";
 import type { CvLink } from "../lib/cv";
-import { parseHeadline } from "../lib/headline";
 import { contactLabels, type Profile } from "../lib/profile";
 
-type Props = Pick<
-  Profile,
-  "name" | "role" | "tagline" | "headline" | "availability"
-> & {
+type Props = Pick<Profile, "name" | "role" | "tagline" | "availability"> & {
   cv?: CvLink;
   /** Ancla del footer de contacto, destino del botón «Hablemos». */
   contactHref: string;
 };
 
-const { name, role, tagline, headline, availability, cv, contactHref } =
-  Astro.props;
-const segments = headline ? parseHeadline(headline) : [];
+const { name, role, tagline, availability, cv, contactHref } = Astro.props;
 ---
 
 <header class="site-header">
   <div class="container inner">
     {availability && (
-      <p class="status rise-in" style="--rise-step: 0">
+      <p class="badge status rise-in" style="--rise-step: 0">
         {availability}
       </p>
     )}
     <h1 class="name rise-in" style="--rise-step: 1">
       {name}
     </h1>
-    {segments.length > 0 && (
-      <p class="headline rise-in" style="--rise-step: 2">
-        {segments.map((segment) =>
-          segment.highlight ? (
-            <em class="highlight">{segment.text}</em>
-          ) : (
-            segment.text
-          ),
-        )}
-      </p>
-    )}
-    <p class="role rise-in" style="--rise-step: 3">
+    <p class="role rise-in" style="--rise-step: 2">
       <span class="role-title">{role}</span>
       {tagline && <span class="tagline">{tagline}</span>}
     </p>
-    <p class="actions rise-in" style="--rise-step: 4">
+    <p class="actions rise-in" style="--rise-step: 3">
       {cv &&
         (cv.local ? (
           <a class="pill pill--primary" href={cv.href} download>
-            {cv.label} <span class="cv-details">{cv.details}</span>
+            <span>
+              {cv.label} <span class="cv-details">{cv.details}</span>
+            </span>
           </a>
         ) : (
           <ExternalLink class="pill pill--primary" href={cv.href}>
-            {cv.label} <span class="cv-details">{cv.details}</span>
+            <span>
+              {cv.label} <span class="cv-details">{cv.details}</span>
+            </span>
           </ExternalLink>
         ))}
       <a class="pill" href={contactHref}>
@@ -62,77 +49,83 @@ const segments = headline ? parseHeadline(headline) : [];
 </header>
 
 <style>
+  /* Hero con un arco de luz azul (feature 020): un círculo enorme del que solo se ve
+     el borde superior, con un halo por fuera y un brillo tenue por dentro. */
   .site-header {
-    /* Haz de luz amarillo, tenue (feature 019). Al 10 % el texto secundario mantiene
-       AA incluso en el centro del haz: 4,73:1 en oscuro y 6,1:1 en claro. */
-    background:
-      radial-gradient(
-        ellipse 60% 55% at 30% 0%,
-        color-mix(in srgb, var(--color-highlight) 10%, transparent),
-        transparent 70%
-      ),
-      var(--color-bg);
-    border-bottom: var(--border-width) solid var(--color-border);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .site-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: var(--space-8);
+    left: 50%;
+    width: max(160%, var(--arc-min));
+    aspect-ratio: 1;
+    border-top: var(--border-width) solid
+      color-mix(in srgb, var(--color-glow) 55%, var(--color-text));
+    border-radius: 50%;
+    box-shadow:
+      0 calc(var(--space-4) * -1) var(--space-16)
+        color-mix(in srgb, var(--color-glow) 30%, transparent),
+      inset 0 var(--space-8) var(--space-16)
+        color-mix(in srgb, var(--color-glow) 16%, transparent);
+    transform: translateX(-50%);
+  }
+
+  /* Horizonte: brillo en la parte inferior central. */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 50%;
+    background: radial-gradient(
+      ellipse 45% 70% at 50% 100%,
+      color-mix(in srgb, var(--color-glow) 22%, transparent),
+      transparent 70%
+    );
   }
 
   .inner {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
-    padding-block: var(--space-16) var(--space-12);
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: calc(var(--space-16) * 1.5) var(--space-16);
+    text-align: center;
   }
 
   .name {
-    font-family: var(--font-display);
-    font-size: var(--font-size-display);
-    font-weight: 400;
+    font-size: var(--font-size-hero);
     line-height: var(--line-height-display);
-    letter-spacing: var(--tracking-display);
-    overflow-wrap: anywhere;
-  }
-
-  .headline {
-    max-width: 24ch;
-    font-family: var(--font-display);
-    font-size: var(--font-size-headline);
-    line-height: var(--line-height-tight);
-    color: var(--color-text);
-  }
-
-  /* Frase resaltada: fondo amarillo con texto oscuro (9:1 en ambos modos). */
-  .highlight {
-    padding-inline: var(--space-1);
-    background-color: var(--color-highlight);
-    color: var(--color-on-accent);
-    border-radius: var(--radius);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
   }
 
   .role {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    margin-top: var(--space-2);
+    max-width: var(--measure);
   }
 
   .role-title {
-    color: var(--color-accent);
     font-size: var(--font-size-lg);
     font-weight: 600;
   }
 
   .tagline {
-    max-width: var(--measure);
     color: var(--color-text-muted);
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
   }
 
   .cv-details {
@@ -142,15 +135,14 @@ const segments = headline ? parseHeadline(headline) : [];
 
   @media (min-width: 48rem) {
     .inner {
-      padding-block: var(--space-16);
+      padding-block: calc(var(--space-24) * 1.25) var(--space-24);
     }
   }
 
-  /* Marco de líneas, como las secciones (feature 019). */
+  /* Marco de líneas, como las secciones. */
   @media (min-width: 64rem) {
     .inner {
-      border-inline: var(--border-width) solid var(--color-border);
-      padding-block: calc(var(--space-16) * 1.5) var(--space-16);
+      border-inline: var(--border-width) solid var(--color-line);
     }
   }
 </style>
